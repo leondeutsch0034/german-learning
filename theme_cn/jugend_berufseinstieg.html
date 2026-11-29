@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>简历写好了，却不敢投出去 | Leon 德语</title>
+<meta name="description" content="厨房桌上，笔记本电脑亮着，求职信写到了最后一行。19 岁的 Jonas 把手指放在「发送」上，停了很久，又收了回来。林夏端着茶坐在对面，看见屏幕上那封改了三天的申请，一个字都没动——不是不会写，是不敢点。">
+<meta property="og:title" content="简历写好了，却不敢投出去">
+<meta property="og:description" content="德国劳动局长说，很多年轻人把选职业当成一辈子的事，又怕 AI 抢饭碗；写好的简历宁可放着也不寄。从一个人的犹豫，看懂这代人的职场焦虑。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://leondeutsch.cn/images/og/t-jugend_berufseinstieg.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://leondeutsch.cn/theme/jugend_berufseinstieg.html">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --bg:#0a1428; --card:#0f1e3a; --gold:#f6d365; --gold-dim:#b8860b; --gold-light:#fde68a;
+          --text:#e2e8f0; --dim:#94a3b8; --muted:#64748b; --blue:#60a5fa; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
+         background:var(--bg); color:var(--text); line-height:1.8;
+         background-image:radial-gradient(circle at 20% 0%,rgba(246,211,101,.06),transparent 45%),
+                          radial-gradient(circle at 85% 15%,rgba(96,165,250,.06),transparent 40%); }
+  .topbar { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(10,20,40,0.92);
+            backdrop-filter:blur(12px); border-bottom:1px solid rgba(246,211,101,0.12);
+            padding:10px 18px; display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; }
+  .topbar .logo { color:var(--gold); font-weight:700; text-decoration:none; }
+  .topbar .logo span { color:var(--dim); font-weight:400; }
+  .page { max-width:760px; margin:0 auto; padding:0 20px 56px; }
+
+  .cover { margin:0 -20px 0; padding:104px 24px 44px; text-align:center;
+           background:linear-gradient(165deg,#16304f 0%,#0f1e3a 45%,#0a1428 100%);
+           border-bottom:1px solid rgba(246,211,101,.14); }
+  .cover .badge { display:inline-block; background:var(--gold); color:var(--bg); padding:5px 16px;
+                  border-radius:14px; font-size:0.76rem; font-weight:800; letter-spacing:.05em; margin-bottom:16px; }
+  .cover h1 { font-size:clamp(1.9rem,5.4vw,2.9rem); font-weight:900; color:#fff; line-height:1.18; margin-bottom:12px; }
+  .cover .sub { color:var(--gold-light); font-size:0.98rem; }
+  .cover .lead { color:var(--dim); font-size:0.9rem; margin-top:14px; max-width:560px; margin-left:auto; margin-right:auto; }
+
+  .act { margin:52px 0; }
+  .act-h { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .act-n { flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--gold); color:var(--bg);
+           font-weight:900; display:flex; align-items:center; justify-content:center; font-size:0.95rem; }
+  .act-h h2 { font-size:1.24rem; font-weight:800; color:var(--gold); }
+  .act-h .from { margin-left:auto; font-size:0.74rem; color:var(--muted); }
+  .act-lead { color:var(--dim); font-size:0.92rem; margin-bottom:16px; }
+
+  .dlg { background:var(--card); border:1px solid rgba(246,211,101,.12); border-radius:14px; padding:20px; }
+  .dlg .who { font-size:0.78rem; font-weight:800; color:var(--gold); margin-bottom:6px; }
+  .dlg .de { font-size:0.95rem; color:#bfdbfe; line-height:1.85; }
+  .dlg .zh { font-size:0.82rem; color:var(--dim); margin-top:4px; }
+  .dlg .line + .line { margin-top:18px; padding-top:18px; border-top:1px dashed rgba(148,163,184,.22); }
+
+  /* 故事里的示意小图（可选 hook_figure；手势/动作类主题用） */
+  .fig { background:var(--card); border:1px solid rgba(246,211,101,.12); border-radius:14px;
+         padding:18px 20px 14px; margin-top:22px; }
+  .fig svg { display:block; width:100%; height:auto; }
+  .fig .cap { font-size:0.82rem; color:var(--dim); margin-top:12px; line-height:1.75; }
+  .fig .cap b { color:var(--gold-light); }
+  @media (max-width:560px) { .fig { padding:14px 8px 12px; } }
+
+  .quiz { background:rgba(246,211,101,.05); border:1px solid rgba(246,211,101,.22);
+          border-radius:14px; padding:20px; margin-top:22px; }
+  .quiz .q { font-weight:700; color:var(--gold-light); margin-bottom:12px; font-size:0.95rem; }
+  .quiz button { display:block; width:100%; text-align:left; background:rgba(15,30,58,.9); color:var(--text);
+                 border:1px solid rgba(148,163,184,.25); border-radius:10px; padding:12px 16px;
+                 font-size:0.9rem; font-family:inherit; cursor:pointer; margin-bottom:9px; transition:.18s; }
+  .quiz button:hover { border-color:var(--gold); }
+  .quiz button.ok { background:rgba(34,197,94,.14); border-color:#22c55e; color:#bbf7d0; }
+  .quiz button.no { background:rgba(239,68,68,.12); border-color:#ef4444; color:#fecaca; }
+  .quiz .exp { display:none; font-size:0.86rem; color:var(--gold-light); background:rgba(10,20,40,.6);
+               border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:12px 16px; margin-top:12px; }
+
+  .fact { background:var(--card); border:1px solid rgba(246,211,101,.12); border-radius:14px;
+          padding:22px; margin-bottom:14px; }
+  .fact h3 { font-size:1.04rem; color:var(--gold); margin-bottom:8px; }
+  .fact p { font-size:0.92rem; margin-bottom:10px; }
+  .fact .fun { background:rgba(246,211,101,.06); border-left:3px solid var(--gold);
+               border-radius:0 8px 8px 0; padding:10px 16px; font-size:0.85rem; color:var(--gold-light); }
+
+  table.pairs { width:100%; border-collapse:collapse; background:var(--card);
+                border:1px solid rgba(246,211,101,.12); border-radius:14px; overflow:hidden; }
+  table.pairs th { background:rgba(246,211,101,.09); color:var(--gold); font-size:0.8rem;
+                   font-weight:800; padding:12px 14px; text-align:left; }
+  table.pairs td { padding:13px 14px; font-size:0.87rem; border-top:1px solid rgba(148,163,184,.14);
+                   vertical-align:top; }
+  table.pairs td.say { color:#fde68a; }
+  table.pairs td.write { color:#93c5fd; }
+  table.pairs td.zh { color:var(--dim); font-size:0.8rem; }
+
+  .gram { background:rgba(59,130,246,.07); border-left:3px solid rgba(96,165,250,.55);
+          border-radius:0 12px 12px 0; padding:18px 20px; margin-top:16px; }
+  .gram h3 { font-size:0.98rem; color:var(--blue); margin-bottom:8px; }
+  .gram p { font-size:0.88rem; color:rgba(191,219,254,.92); }
+  .gram .fun { font-size:0.84rem; color:var(--gold-light); margin-top:10px; }
+
+  .refs { display:grid; gap:12px; }
+  .ref { display:block; text-decoration:none; background:var(--card); border:1px solid rgba(246,211,101,.16);
+         border-radius:14px; padding:18px 20px; transition:.2s; }
+  .ref:hover { border-color:rgba(246,211,101,.5); transform:translateY(-2px); }
+  .ref .kind { font-size:0.72rem; font-weight:800; letter-spacing:.05em; color:var(--muted); }
+  .ref .t { font-size:1.02rem; font-weight:700; color:var(--text); margin:5px 0 4px; }
+  .ref .note { font-size:0.8rem; color:var(--dim); }
+  .ref .go { font-size:0.8rem; color:var(--gold-dim); margin-top:8px; }
+
+  /* ── 日常怎么说（主题包带来的 ECHT 对照）── */
+  .echt-teaser { display:grid; gap:12px; }
+  .et-card { background:var(--card); border:1px solid rgba(246,211,101,.12); border-radius:14px; padding:18px 20px; }
+  .et-cat { font-size:0.74rem; font-weight:800; letter-spacing:.06em; color:var(--gold); margin-bottom:10px; }
+  .et-row { display:flex; gap:10px; align-items:baseline; margin-bottom:8px; }
+  .et-tag { flex:0 0 auto; font-size:0.72rem; font-weight:800; border-radius:6px; padding:2px 9px; white-space:nowrap; }
+  .et-tag.book { background:rgba(148,163,184,.16); color:#cbd5e1; }
+  .et-tag.real { background:rgba(34,197,94,.16); color:#86efac; }
+  .et-txt { font-size:0.92rem; line-height:1.7; }
+  .et-txt.book { color:#cbd5e1; }
+  .et-txt.real { color:#eafff2; }
+  .et-note { font-size:0.83rem; color:var(--dim); margin-top:4px; }
+  .et-note b { color:var(--gold-light); }
+  .et-more { display:inline-block; margin-top:2px; font-size:0.84rem; color:var(--gold-dim); text-decoration:none; }
+  .et-more:hover { color:var(--gold); }
+
+  .soft-cta { background:linear-gradient(135deg,rgba(246,211,101,0.08),rgba(184,134,11,0.05));
+              border:1px solid rgba(246,211,101,0.22); border-radius:14px; padding:28px;
+              margin:44px 0; text-align:center; }
+  .soft-cta h3 { color:var(--gold); font-size:1.1rem; margin-bottom:6px; }
+  .soft-cta p { color:var(--dim); font-size:0.9rem; margin-bottom:16px; }
+  .soft-cta a.cta-btn { display:inline-block; background:linear-gradient(135deg,var(--gold-dim),var(--gold));
+                        color:var(--bg); font-weight:700; padding:11px 30px; border-radius:24px;
+                        text-decoration:none; font-size:0.92rem; transition:.2s; }
+  .soft-cta a.cta-btn:hover { opacity:.9; transform:translateY(-2px); box-shadow:0 4px 20px rgba(246,211,101,.3); }
+  .footer { text-align:center; padding:32px 0 20px; border-top:1px solid rgba(246,211,101,0.1); }
+  .footer p { color:var(--muted); font-size:0.78rem; }
+  .footer a { color:var(--gold-dim); text-decoration:none; }
+
+  @media (max-width:600px) {
+    .page { padding:0 14px 40px; }
+    .cover { padding:92px 18px 34px; }
+    .act { margin:40px 0; }
+    table.pairs th, table.pairs td { padding:10px 10px; font-size:0.8rem; }
+    table.pairs th:nth-child(1), table.pairs td:nth-child(1) { display:none; }
+    .et-row { flex-wrap:wrap; gap:6px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="https://leondeutsch.cn/" class="logo">Leon <span>德语学习中心</span></a>
+  <a href="https://leondeutsch.cn/k-list.html" class="logo" style="font-weight:400;font-size:.8rem">专栏目录 →</a>
+</div>
+<div class="page">
+
+<div class="cover">
+  <div class="badge">💼 Arbeitsagentur · 职业起步 · KI</div>
+  <h1>💼 简历写好了，<br>却按不下「发送」</h1>
+  <p class="sub">不是没岗位，是年轻人不敢开始</p>
+  <p class="lead">厨房桌上，笔记本电脑亮着，求职信写到了最后一行。19 岁的 Jonas 把手指放在「发送」上，停了很久，又收了回来。林夏端着茶坐在对面，看见屏幕上那封改了三天的申请，一个字都没动——不是不会写，是不敢点。</p>
+</div>
+
+<!-- ═══ 第一幕 · 故事 ═══ -->
+<div class="act">
+  <div class="act-h"><div class="act-n">1</div><h2>先看故事</h2>
+    <span class="from">林夏在德国 · 本期新写</span></div>
+  <p class="act-lead">Jonas 刚中学毕业，想申请一个 Ausbildungsplatz（双元制培训岗位）。申请材料改了三天，学校的职业指导老师也说没问题。可这封邮件在他电脑里躺了一周，他就是不点「发送」。</p>
+  <div class="dlg">
+    <div class="who" style="color:var(--gold-light);font-size:.95rem;margin-bottom:14px">📮 发送键上的手指</div>
+    <div class="line">
+      <div class="who">林夏</div>
+      <div class="de">Jonas, deine Bewerbung ist doch fertig. Warum schickst du sie nicht ab?</div>
+      <div class="zh">约纳斯，你的申请不是写好了吗？为什么不寄出去？</div>
+    </div>
+    <div class="line">
+      <div class="who">Jonas</div>
+      <div class="de">Ich weiß nicht … wenn ich sie jetzt abschicke, ist das für immer.</div>
+      <div class="zh">我也不知道……现在要是寄出去，那就一辈子定了。</div>
+    </div>
+    <div class="line">
+      <div class="who">林夏</div>
+      <div class="de">Für immer? Du kannst doch später noch wechseln.</div>
+      <div class="zh">一辈子？你以后不是还能换吗？</div>
+    </div>
+    <div class="line">
+      <div class="who">Jonas</div>
+      <div class="de">Meinst du? Alle sagen, man muss sich früh festlegen.</div>
+      <div class="zh">你觉得？大家都说，人得早点定下来。</div>
+    </div>
+    <div class="line">
+      <div class="who">林夏</div>
+      <div class="de">Und wenn es nicht passt? Dann suchst du eben etwas anderes.</div>
+      <div class="zh">那要是不合适呢？那就再找别的呗。</div>
+    </div>
+    <div class="line">
+      <div class="who">Jonas</div>
+      <div class="de">Dann bin ich zu alt. Und außerdem kommt noch die KI …</div>
+      <div class="zh">那我就太老了。再说还有 AI……</div>
+    </div>
+    <div class="line">
+      <div class="who">林夏</div>
+      <div class="de">Genau das sagt auch die Chefin der Arbeitsagentur: erst mal anfangen und Erfahrung sammeln. Ein Praktikum ist kein Vertrag fürs Leben.</div>
+      <div class="zh">劳动局长也这么说：先开始、攒经验。实习又不是终身合同。</div>
+    </div>
+    <div class="line">
+      <div class="who">Jonas</div>
+      <div class="de">Okay … vielleicht drücke ich heute wirklich auf „Senden“.</div>
+      <div class="zh">好吧……也许我今天真的会按下“发送”。</div>
+    </div>
+  </div>
+  <div class="quiz">
+    <div class="q">为什么 Jonas 一直不把简历寄出去？</div>
+      <button onclick="themeQuiz(this,true,'jugend_berufseinstieg-exp')">他怕一旦选了就一辈子改不了</button>
+      <button onclick="themeQuiz(this,false,'jugend_berufseinstieg-exp')">他还没写完简历</button>
+      <button onclick="themeQuiz(this,false,'jugend_berufseinstieg-exp')">他根本不想要这个岗位</button>
+    <div class="exp" id="jugend_berufseinstieg-exp">Jonas 的犹豫来自一个误会：以为职业选择<b>不可逆</b>。Nahles 说这不对——职业可以调整，先从实习和第一份工作开始积累经验。</div>
+  </div>
+</div>
+
+<!-- ═══ 第二幕 · 文化 ═══ -->
+<div class="act">
+  <div class="act-h"><div class="act-n">2</div><h2>再看背后的规则</h2>
+    <span class="from">你不知道的德国</span></div>
+  <p class="act-lead">Jonas 的犹豫不是个例。德国联邦劳动署署长 Nahles 说，这样的年轻人越来越多——卡住他们的不是能力，而是「不敢开始」。</p>
+  <div class="fact">
+    <h3>📮 写好了，却不敢寄</h3>
+    <p>Nahles 说，有些年轻人把申请写得妥妥当当，却因为<b>怕被拒</b>，迟迟不寄。巴伐利亚有个项目里，劳动局甚至替他们把写好的申请<b>贴好邮票、统一寄出</b>。</p>
+    <div class="fun">💡 拦在前面的不是能力，是「万一被拒」的想象。</div>
+  </div>
+  <div class="fact">
+    <h3>😰 疫情之后，焦虑更多</h3>
+    <p>她说，疫情之后年轻人的<b>焦虑发作和抑郁</b>明显增多，有些人因此连一份申请都不敢投出去。她的建议很直接：早点<b>实习</b>，学校也该更早介绍职业。</p>
+    <div class="fun">💡 心理负担会直接变成「不动手」，而不只是「心情不好」。</div>
+  </div>
+  <div class="fact">
+    <h3>🤖 怕 AI，也怕选错</h3>
+    <p>很多年轻人还在问：我的岗位会不会被 AI 取代？Nahles 预测，未来 15 年约 <b>80 万</b>个岗位可能因 AI 消失，但也会有<b>差不多数量的新岗位</b>出现。</p>
+    <div class="fun">💡 一边消失、一边新生——关键不是「怕」，而是「能不能转」。</div>
+  </div>
+</div>
+
+<!-- ═══ 第三幕 · 语言 ═══ -->
+<div class="act">
+  <div class="act-h"><div class="act-n">3</div><h2>带走这些说法</h2>
+    <span class="from">口语 ↔ 书面</span></div>
+  <p class="act-lead">同一个意思，Jonas 的口语和 Nahles 的官方说法差别很大。看下面五组对照。</p>
+  <table class="pairs">
+    <tr><th>故事里怎么说（口语）</th><th>文化篇怎么写（书面）</th><th>中文</th></tr>
+    <tr><td class="say">Ich schick das nicht ab.</td><td class="write">Die Bewerbung wird nicht abgeschickt.</td><td class="zh">我不寄了。／这份申请不予寄出。</td></tr>
+    <tr><td class="say">Das ist dann für immer.</td><td class="write">Die Entscheidung gilt als endgültig.</td><td class="zh">那就一辈子定了。／该决定被视为最终决定。</td></tr>
+    <tr><td class="say">Ich hab echt Angst vor der Absage.</td><td class="write">Die Furcht vor einer Absage ist groß.</td><td class="zh">我特别怕被拒。／对遭拒的恐惧很大。</td></tr>
+    <tr><td class="say">Ich mach erst mal ein Praktikum.</td><td class="write">Ein Praktikum schafft erste Praxiserfahrung.</td><td class="zh">我先做个实习。／实习带来最初的实践经验。</td></tr>
+    <tr><td class="say">Ich probier's einfach.</td><td class="write">Die Wahl lässt sich später korrigieren.</td><td class="zh">我先试试看。／这个选择以后可以修正。</td></tr>
+  </table>
+  <div class="gram">
+    <h3>🔤 顺带一个语法点：sich trauen + zu + 动词</h3>
+    <p><b>sich trauen</b> 是「敢、有勇气」。后面接另一个动作时用 <b>zu + 动词原形</b>，动词放句末：<br>例：<i>Sie trauen sich nicht, eine Bewerbung <u>abzuschicken</u>.</i>（他们不敢把申请寄出去。）<br>例：<i>Ich traue mich nicht, ihn <u>anzurufen</u>.</i>（我不敢给他打电话。）<br>否定更常用：<b>sich nicht trauen</b>。</p>
+    <div class="fun">✍️ 记忆：trauen 后面是「zu + 动词放句尾」；可分动词要合起来写（abschicken → abzuschicken，zu 放在前缀和动词之间）。</div>
+  </div>
+</div>
+
+<!-- ═══ 日常怎么说（主题包 · 地道德语对照）═══ -->
+<div class="act">
+  <div class="act-h"><div class="act-n">🗣️</div><h2>日常怎么说</h2>
+    <span class="from">课本 ↔ 日常</span></div>
+  <p class="act-lead">同一个意思，课本里一个说法、德国人日常另一个说法。下面是本站「地道德语」栏目的同款对照。</p>
+  <div class="echt-teaser">
+  <div class="et-card">
+    <div class="et-cat">说职业选择</div>
+    <div class="et-row"><span class="et-tag book">📘 课本这么教</span><span class="et-txt book">Die Berufswahl ist eine weitreichende Entscheidung.</span></div>
+    <div class="et-row"><span class="et-tag real">💬 日常更常说</span><span class="et-txt real">Ich muss mich jetzt für immer festlegen.</span></div>
+    <div class="et-note"><b>festlegen</b> 是「定下来、锁定」，口语里常带压力感；书面说 <b>weitreichende Entscheidung</b> 更中性、更像报道。</div>
+  </div>
+  <div class="et-card">
+    <div class="et-cat">说害怕</div>
+    <div class="et-row"><span class="et-tag book">📘 课本这么教</span><span class="et-txt book">Es bestehen erhebliche Unsicherheiten.</span></div>
+    <div class="et-row"><span class="et-tag real">💬 日常更常说</span><span class="et-txt real">Ich hab echt Angst davor.</span></div>
+    <div class="et-note">书面用 <b>Unsicherheit</b>（不确定）描述状态；口语直接说 <b>Angst haben vor + Dativ</b>。</div>
+  </div>
+  <div class="et-card">
+    <div class="et-cat">投简历</div>
+    <div class="et-row"><span class="et-tag book">📘 课本这么教</span><span class="et-txt book">Die Bewerbung wird eingereicht.</span></div>
+    <div class="et-row"><span class="et-tag real">💬 日常更常说</span><span class="et-txt real">Ich schick die Bewerbung ab.</span></div>
+    <div class="et-note"><b>einreichen</b> 是正式「提交」，用于公文、申请；日常就说 <b>abschicken</b>（寄出）。</div>
+  </div>
+  <div class="et-card">
+    <div class="et-cat">说实习</div>
+    <div class="et-row"><span class="et-tag book">📘 课本这么教</span><span class="et-txt book">Ein Praktikum ermöglicht erste Einblicke.</span></div>
+    <div class="et-row"><span class="et-tag real">💬 日常更常说</span><span class="et-txt real">Ich mach erst mal ein Praktikum.</span></div>
+    <div class="et-note"><b>ermöglichen</b> = 使……成为可能，书面常见；口语 <b>erst mal</b> 表示「先……再说」。</div>
+  </div>
+  <div class="et-card">
+    <div class="et-cat">怕被拒</div>
+    <div class="et-row"><span class="et-tag book">📘 课本这么教</span><span class="et-txt book">Die Furcht vor einer Absage ist groß.</span></div>
+    <div class="et-row"><span class="et-tag real">💬 日常更常说</span><span class="et-txt real">Ich hab Schiss vor der Absage.</span></div>
+    <div class="et-note"><b>Schiss</b> 是很口语的「害怕」（中性偏俏皮，正式场合别用）；书面用 <b>Furcht</b> 或 <b>Angst</b>。</div>
+  </div>
+  <div class="et-card">
+    <div class="et-cat">AI 焦虑</div>
+    <div class="et-row"><span class="et-tag book">📘 课本这么教</span><span class="et-txt book">Der Beruf könnte durch KI ersetzt werden.</span></div>
+    <div class="et-row"><span class="et-tag real">💬 日常更常说</span><span class="et-txt real">Ist mein Job noch sicher vor der KI?</span></div>
+    <div class="et-note">书面用被动 <b>ersetzt werden</b>（被取代）；口语直接问 <b>sicher vor + Dativ</b>。</div>
+  </div>
+    <a class="et-more" href="https://leondeutsch.cn/#echt">去「地道德语」看全部 →</a>
+  </div>
+</div>
+
+
+<!-- ═══ 延伸阅读 ═══ -->
+<div class="act">
+  <div class="act-h"><div class="act-n">📖</div><h2>去看原文</h2></div>
+  <div class="refs">
+    <a class="ref" href="https://leondeutsch.cn/serie/29.html">
+      <div class="kind">SERIE · 林夏在德国 · 第 29 集</div>
+      <div class="t">📝 申请实习</div>
+      <div class="note">林夏第一次写德国实习申请：Anschreiben、简历格式，和等回复的心情。</div>
+      <div class="go">打开全文 →</div>
+    </a>
+    <a class="ref" href="https://leondeutsch.cn/serie/43.html">
+      <div class="kind">SERIE · 林夏在德国 · 第 43 集</div>
+      <div class="t">💼 德国求职</div>
+      <div class="note">正式找工作时，德国公司看什么、面试怎么问——比实习再往前一步。</div>
+      <div class="go">打开全文 →</div>
+    </a>
+    <a class="ref" href="https://leondeutsch.cn/serie/44.html">
+      <div class="kind">SERIE · 林夏在德国 · 第 44 集</div>
+      <div class="t">🚪 入职第一天</div>
+      <div class="note">拿到 offer 之后：第一天上班的流程、怎么称呼同事、午饭怎么解决。</div>
+      <div class="go">打开全文 →</div>
+    </a>
+    <a class="ref" href="https://leondeutsch.cn/news/55.html">
+      <div class="kind">NEWS · 德语新闻 · 第 55 期</div>
+      <div class="t">德国调查：有心理疾病的人，近四成在职场被歧视</div>
+      <div class="note">本期讲年轻人因焦虑不敢投简历；这期讲已经在职场的人，心理疾病仍会带来歧视。</div>
+      <div class="go">打开全文 →</div>
+    </a>
+  </div>
+</div>
+
+<div class="soft-cta">
+  <h3>📚 想系统地学德语？</h3>
+  <p>A1–B2 全套课程 · 分级阅读 · 发音评测，都在 Leon 德语学习中心。</p>
+  <a class="cta-btn" href="https://leondeutsch.cn/" target="_blank" rel="noopener">进入网站</a>
+</div>
+
+<div class="footer">
+  <p>Leons Deutschzentrum · 通过故事讲文化，通过文化学语言</p>
+  <p style="margin-top:8px"><a href="https://leondeutsch.cn/k-list.html">你不知道的德国</a> ·
+     <a href="https://leondeutsch.cn/">返回首页</a></p>
+  <p style="margin-top:6px;font-size:.7rem;opacity:.65"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">赣ICP备2026022283号-1</a><a href="https://beian.mps.gov.cn/#/query/webSearch?code=36012102000917" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;margin-left:12px"><img src="/beian.png" alt="" style="height:13px;vertical-align:-2px;margin-right:4px">赣公网安备36012102000917号</a></p>
+</div>
+
+</div>
+<script>
+function themeQuiz(el, ok, expId) {
+  var box = el.parentNode, btns = box.querySelectorAll('button');
+  for (var i = 0; i < btns.length; i++) { btns[i].disabled = true; }
+  el.className = ok ? 'ok' : 'no';
+  var e = document.getElementById(expId);
+  if (e) { e.style.display = 'block'; }
+}
+
+(function(){
+  var hs = document.querySelectorAll('h2');
+  if (!hs.length) return;
+  var t = null;
+  window.addEventListener('scroll', function(){
+    if (t) return;
+    t = setTimeout(function(){
+      t = null;
+      var i = -1;
+      for (var k = 0; k < hs.length; k++) {
+        if (hs[k].getBoundingClientRect().top <= 120) i = k;
+      }
+      var h = i < 0 ? '' : ('#a=' + i);
+      if (location.hash === h) return;
+      try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {}
+    }, 350);
+  }, { passive: true });
+  var m = (location.hash || '').match(/^#a=(\d+)$/);
+  if (m) {
+    var n = parseInt(m[1], 10);
+    setTimeout(function(){ if (hs[n]) hs[n].scrollIntoView(); }, 250);
+  }
+})();
+</script>
+</body>
+</html>
