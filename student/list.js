@@ -4,8 +4,8 @@ window.STUDENT_LINKS = [
     "slug": "liaoxin",
     "name": "廖同学",
     "level": "A1",
-    "tagline": "介词 + 第三格：来处、住处、方位 + 练习册 9 组作业",
-    "updated": "2026-11-24"
+    "tagline": "双向介词静三动四 + 练习册 9 组讲评 + 物主冠词",
+    "updated": "2026-11-30"
   },
   {
     "slug": "yizimeng",
