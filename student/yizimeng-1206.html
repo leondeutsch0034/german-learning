@@ -2,158 +2,853 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>易同学 · 12/06 课后练习：在图书馆里问“在哪里” | Leons Deutschzentrum</title>
+<title>易同学 · 12/06 专属练习 | Leons Deutschzentrum</title>
 <style>
-:root{--gold:#f6d365;--gold2:#b8860b;--bg:#0a1428;--card:#0f1c33;--line:rgba(246,211,101,.2);--text:#e2e8f0;--muted:#94a3b8;--ok:#34d399;--bad:#f87171}
+:root{
+  --rot:#7c1d1d; --rot2:#a33; --gruen:#2f5d3a; --gold:#b8862b;
+  --papier:#fbf7ef; --karte:#fffdf8; --linie:#e6dccb; --text:#2b2622; --grau:#7a7066;
+}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:radial-gradient(1200px 600px at 50% -10%,#12264a 0%,#0a1428 60%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.65;min-height:100vh}
-.wrap{max-width:940px;margin:0 auto;padding:24px 16px 70px}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--muted);margin-bottom:22px;flex-wrap:wrap}
-.brand a{color:var(--gold);text-decoration:none}
-.gate{max-width:420px;margin:7vh auto 0;background:linear-gradient(160deg,#0f1e3a,#0a1428);border:1px solid var(--line);border-radius:20px;padding:34px 28px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 40px rgba(246,211,101,.08)}
-.gate .icon{font-size:2.2rem}
-.gate h1{font-size:1.3rem;margin:8px 0 6px;color:#fff8e8}
-.gate p{color:var(--muted);font-size:.86rem;margin:0 0 18px}
-.gate input{width:100%;background:rgba(246,211,101,.05);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px 14px;font-size:1rem;outline:none;margin-bottom:10px}
-.gate input:focus{border-color:var(--gold)}
-.btn{background:linear-gradient(100deg,var(--gold2),var(--gold));color:#1a202c;border:0;border-radius:10px;padding:11px 16px;font-size:.92rem;font-weight:800;cursor:pointer}
-.btn:hover{opacity:.92}
-.gate .btn{width:100%;font-size:1rem}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600}
-.btn.ghost:hover{color:var(--gold);border-color:var(--gold)}
-.err{color:#fca5a5;font-size:.82rem;min-height:20px;margin-top:8px}
-.hint{font-size:.72rem;color:rgba(148,163,184,.65);margin-top:14px;line-height:1.7}
-#app{display:none}
-.hero{background:linear-gradient(150deg,#13243f,var(--card));border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden}
-.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(100% 70% at 100% 0,rgba(246,211,101,.12),transparent 60%);pointer-events:none}
-.hero>*{position:relative;z-index:1}
-.eyebrow{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.9}
-.hero h1{margin:6px 0 4px;font-size:1.65rem;color:#fff8e8}
-.hero .sub{color:var(--muted);font-size:.84rem}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{display:inline-block;background:rgba(246,211,101,.1);border:1px solid rgba(246,211,101,.25);color:#ffe088;border-radius:999px;padding:3px 11px;font-size:.74rem;font-weight:700}
-.notice{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.22);color:#cbd5e1;font-size:.8rem;line-height:1.7}
-.progress{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.8rem;color:var(--muted)}
-.pbar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:99px;transition:width .3s}
-.sec-title{display:flex;align-items:center;gap:10px;font-size:.72rem;font-weight:800;letter-spacing:.12em;color:rgba(246,211,101,.75);margin:26px 0 12px}
-.sec-title::after{content:'';flex:1;height:1px;background:var(--line)}
-.checklist{background:linear-gradient(150deg,#13243f,var(--card));border:1px solid rgba(246,211,101,.15);border-radius:14px;padding:14px 16px}
-.checklist label{display:flex;align-items:flex-start;gap:9px;padding:7px 0;font-size:.84rem;color:#dbe4f0;cursor:pointer;border-bottom:1px dashed rgba(255,255,255,.06)}
-.checklist label:last-child{border-bottom:0}
-.checklist input{margin-top:4px;accent-color:var(--gold);flex-shrink:0}
-.checklist label.done span{color:var(--muted);text-decoration:line-through}
-.ex{background:linear-gradient(150deg,#13243f,var(--card));border:1px solid rgba(246,211,101,.15);border-left:3px solid var(--gold2);border-radius:14px;padding:16px 18px;margin-bottom:14px}
-.ex-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.ex-num{width:28px;height:28px;border-radius:9px;background:rgba(246,211,101,.14);color:#ffe088;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.86rem;flex-shrink:0}
-.ex h2{margin:0;font-size:1rem;color:#fff8e8}
-.ex-tag{font-size:.65rem;color:#93c5fd;margin-left:auto;white-space:nowrap}
-.ex-tip{color:var(--muted);font-size:.78rem;margin:7px 0 4px}
-.ex-text{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:12px 14px;margin:9px 0;font-size:.88rem;line-height:1.95;color:#dbe4f0;white-space:pre-line}
-@media print{.ex-text{background:#fafafa;border-color:#ccc;color:#111}}
-.ex-link{font-size:.72rem;color:#7dd3fc;text-decoration:none;border-bottom:1px dashed rgba(125,211,252,.35)}
-.ex-link:hover{color:#bae6fd}
-.ex-links{display:flex;flex-direction:column;gap:5px;margin-top:4px}
-.items{margin-top:10px}
-.item{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.07);position:relative}
-.item:last-child{border-bottom:0}
-.q{font-size:.92rem;color:#e8eef7;line-height:1.9}
-.blank{display:inline-block;min-width:74px;max-width:100%;width:90px;background:rgba(246,211,101,.07);border:1px solid rgba(246,211,101,.28);border-bottom:2px solid var(--gold2);color:#fff8e8;border-radius:6px;padding:1px 7px;font-size:.9rem;font-family:inherit;outline:none;text-align:center}
-.blank:focus{border-color:var(--gold);background:rgba(246,211,101,.12)}
-.blank.ok{border-color:var(--ok);background:rgba(52,211,153,.12);color:#d1fae5}
-.blank.bad{border-color:var(--bad);background:rgba(248,113,113,.12);color:#fee2e2}
-.blank-hint{font-size:.68rem;color:rgba(148,163,184,.75);margin-left:6px;white-space:nowrap}
-.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
-.opt{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13);color:#dbe4f0;border-radius:8px;padding:6px 13px;font-size:.86rem;cursor:pointer;font-family:inherit;transition:.15s}
-.opt:hover{border-color:rgba(246,211,101,.5);background:rgba(246,211,101,.07)}
-.opt.sel{border-color:var(--gold);background:rgba(246,211,101,.16);color:#fff3c4;font-weight:700}
-.opt.ok{border-color:var(--ok);background:rgba(52,211,153,.14);color:#d1fae5;font-weight:700}
-.opt.bad{border-color:var(--bad);background:rgba(248,113,113,.14);color:#fee2e2}
-.why{display:none;font-size:.76rem;color:#a7f3d0;background:rgba(52,211,153,.07);border-left:2px solid rgba(52,211,153,.5);border-radius:0 8px 8px 0;padding:6px 10px;margin-top:6px;line-height:1.65}
-.why.show{display:block}
-.why.bad{color:#fecaca;background:rgba(248,113,113,.07);border-left-color:rgba(248,113,113,.6)}
-.spk{background:none;border:0;color:#7dd3fc;cursor:pointer;font-size:.9rem;padding:0 4px;vertical-align:middle}
-.spk:hover{color:#bae6fd}
-.ex-foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
-.ex-foot .btn{padding:8px 14px;font-size:.8rem}
-.score{font-size:.78rem;color:var(--muted);margin-left:auto}
-.score b{color:var(--gold)}
-.score.all b{color:var(--ok)}
-.match{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.mcol{display:flex;flex-direction:column;gap:7px}
-.mbtn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.13);color:#dbe4f0;border-radius:9px;padding:9px 10px;font-size:.86rem;cursor:pointer;text-align:left;font-family:inherit;transition:.15s;display:flex;align-items:center;gap:6px}
-.mbtn:hover{border-color:rgba(246,211,101,.5)}
-.mbtn.sel{border-color:var(--gold);background:rgba(246,211,101,.14);color:#fff3c4}
-.mbtn.ok{border-color:var(--ok);background:rgba(52,211,153,.12);color:#d1fae5;cursor:default;opacity:.85}
-.mbtn.boom{border-color:var(--bad);background:rgba(248,113,113,.14);animation:boom .3s}
-@keyframes boom{0%,100%{transform:translateX(0)}30%{transform:translateX(-3px)}70%{transform:translateX(3px)}}
-.foot{margin-top:34px;padding-top:18px;border-top:1px solid rgba(246,211,101,.12);text-align:center;color:rgba(148,163,184,.55);font-size:.74rem;line-height:1.9}
-.foot a{color:var(--gold);text-decoration:none}
-.lockbar{display:flex;justify-content:flex-end;margin-bottom:10px}
-.lockbtn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:.72rem;cursor:pointer}
-.lockbtn:hover{color:var(--gold);border-color:var(--gold)}
-@media(max-width:560px){.wrap{padding:18px 12px 60px}.hero{padding:20px}.ex{padding:14px}.q{font-size:.88rem}.blank{min-width:62px;width:78px}.match{gap:6px}.mbtn{font-size:.8rem;padding:8px}}
-@media print{body{background:#fff;color:#111}.gate,.lockbar,.brand,.ex-foot{display:none}#app{display:block!important}.hero,.ex,.checklist{border-color:#ddd;background:#fff;color:#111}.hero h1,.ex h2,.q,.chip{color:#111}.notice,.ex-tip,.score{color:#444}.why{display:block!important;color:#333;background:#f7f7f7;border-color:#ccc}.blank{background:#fff;color:#111;border-color:#999}.opt,.mbtn{background:#fff;color:#111;border-color:#ccc}}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--papier); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75; font-size:16px;
+}
+header.hero{
+  background:linear-gradient(135deg,#7c1d1d 0%,#5c1414 60%,#3d0f0f 100%);
+  color:#fff; padding:34px 20px 28px; position:relative; overflow:hidden;
+}
+header.hero::after{
+  content:"6"; position:absolute; right:-10px; top:-40px; font-size:230px;
+  font-weight:800; color:rgba(255,255,255,.05); line-height:1;
+}
+.hero .inner{max-width:920px;margin:0 auto;position:relative;z-index:1}
+.hero .kicker{font-size:13px;letter-spacing:.22em;color:#e8c98d;text-transform:uppercase}
+.hero h1{margin:8px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+.hero p{margin:0;color:#f0dfc4;font-size:14.5px}
+.hero .tags{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .tags span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  padding:3px 10px;border-radius:20px;font-size:12.5px}
+nav.top{
+  position:sticky;top:0;z-index:20;background:rgba(251,247,239,.95);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--linie);
+}
+nav.top .wrap{max-width:920px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav.top a{flex:none;color:var(--rot);text-decoration:none;font-size:13.5px;font-weight:600;
+  padding:5px 11px;border-radius:18px;border:1px solid transparent;white-space:nowrap}
+nav.top a:hover{background:#f3e8d4;border-color:var(--linie)}
+main{max-width:920px;margin:0 auto;padding:26px 18px 80px}
+section{margin:34px 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--rot);padding-bottom:8px;margin-bottom:18px}
+.sec-head .num{font-size:13px;font-weight:800;color:#fff;background:var(--rot);padding:2px 9px;border-radius:4px;letter-spacing:.08em}
+.sec-head h2{margin:0;font-size:22px;color:var(--rot)}
+.sec-head .sub{margin-left:auto;font-size:12.5px;color:var(--grau)}
+.card{background:var(--karte);border:1px solid var(--linie);border-radius:10px;padding:18px 18px 16px;margin:14px 0;
+  box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.card h3{margin:0 0 4px;font-size:17px;color:#4a1a1a}
+.card h3 .src{font-weight:500;color:var(--grau);font-size:12.5px;margin-left:8px}
+.card .lead{color:#5a5048;font-size:14.5px;margin:2px 0 12px}
+.q{margin:12px 0;display:flex;gap:10px;align-items:flex-start}
+.q .no{flex:none;width:24px;height:24px;border-radius:50%;background:#f0e3cd;color:#7c1d1d;
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.q .body{flex:1;min-width:0}
+.q .zh{color:var(--grau);font-size:13px}
+input.blank{
+  border:none;border-bottom:1.6px solid #b9a98d;background:transparent;
+  font:inherit;font-size:15.5px;color:#1d2f6b;padding:1px 3px;min-width:0;
+  font-family:inherit;outline:none;
+}
+input.blank:focus{border-bottom-color:var(--rot);background:#fff8e8}
+input.blank.ok{border-bottom-color:#2f8f4e;background:#effaf1;color:#1c6b38}
+input.blank.bad{border-bottom-color:#c0392b;background:#fdf0ee}
+textarea{width:100%;min-height:88px;border:1px solid var(--linie);border-radius:8px;padding:10px;
+  font:inherit;font-size:15px;background:#fff;resize:vertical;color:#1d2f6b}
+.btn{
+  border:none;border-radius:8px;background:var(--rot);color:#fff;font:inherit;font-size:14px;
+  padding:7px 16px;cursor:pointer;font-weight:600;
+}
+.btn:hover{background:#611515}
+.btn.ghost{background:transparent;color:var(--rot);border:1.5px solid var(--rot)}
+.btn.ghost:hover{background:#f6e9e9}
+.score{font-size:13.5px;color:var(--rot);font-weight:700;margin-left:10px}
+details.sol{margin-top:10px;border:1px dashed #d8c8ac;border-radius:8px;background:#fdf8ee}
+details.sol summary{cursor:pointer;padding:7px 12px;font-size:13.5px;color:#8a6a2f;font-weight:700;list-style:none}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary::before{content:"▸ ";transition:.2s}
+details.sol[open] summary::before{content:"▾ "}
+details.sol .inner{padding:2px 14px 14px;font-size:14.5px;color:#4a4038}
+details.sol ol{margin:6px 0 0;padding-left:20px}
+.tabelle{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.tabelle th,.tabelle td{border:1px solid #e0d3bd;padding:7px 9px;text-align:left}
+.tabelle th{background:#f5ecdc;color:#5b3a20;font-size:13.5px}
+.tabelle td input.blank{width:100%;min-width:0}
+.given{color:#7c1d1d;font-style:italic}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.de{color:#1d2f6b}
+.de b{color:#7c1d1d}
+.zh-gloss{color:#7a7066;font-size:13.5px}
+.tipp{background:#f6efe1;border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;
+  font-size:14px;color:#5b4a33;margin:10px 0}
+.wort{display:inline-block;background:#f2e7d2;border-radius:4px;padding:0 6px;margin:1px 2px;font-size:14px}
+.mc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.opt{border:1.5px solid #d8c8ac;background:#fff;border-radius:20px;padding:4px 13px;font:inherit;font-size:14px;
+  cursor:pointer;color:#4a3a2a}
+.opt:hover{border-color:var(--rot)}
+.opt.correct{background:#e6f6ea;border-color:#2f8f4e;color:#1c6b38;font-weight:700}
+.opt.wrong{background:#fdecea;border-color:#c0392b;color:#a12b20;text-decoration:line-through}
+.karte-kultur{background:linear-gradient(180deg,#fffdf8,#fdf7ea);border:1px solid #e3d5bd;border-radius:12px;
+  padding:20px;margin:16px 0;position:relative}
+.karte-kultur .kn{position:absolute;right:16px;top:12px;font-size:34px;font-weight:800;color:#f0e3cd;line-height:1}
+.karte-kultur h3{margin:0 0 2px;color:var(--rot);font-size:18px}
+.karte-kultur .deko{font-size:13px;color:#8a6a2f;letter-spacing:.05em;margin-bottom:10px}
+.karte-kultur p{margin:8px 0;font-size:15px}
+.dui{width:100%;border-collapse:collapse;font-size:13.8px;margin:10px 0}
+.dui th,.dui td{border:1px solid #e6d9c2;padding:6px 8px;vertical-align:top}
+.dui th{background:#f7eddc;color:#5b3a20}
+.denken{background:#f3ece0;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:14.5px}
+.denken b{color:var(--rot)}
+.progressbar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,253,248,.97);
+  border-top:1px solid var(--linie);padding:8px 14px;display:flex;gap:12px;align-items:center;z-index:30;
+  font-size:13px;color:#5b4a33}
+.progressbar .track{flex:1;height:8px;background:#ece0cd;border-radius:6px;overflow:hidden}
+.progressbar .fill{height:100%;width:0;background:linear-gradient(90deg,#2f8f4e,#7cbf8e);transition:width .3s}
+.check-list{list-style:none;padding:0;margin:6px 0}
+.check-list li{padding:7px 0 7px 30px;position:relative;border-bottom:1px dashed #ece0cd;font-size:14.8px}
+.check-list li::before{content:"☐";position:absolute;left:4px;color:#b08a4a;font-size:17px}
+.footer-note{font-size:12.5px;color:#8a8074;border-top:1px solid var(--linie);margin-top:40px;padding-top:14px}
+.textblock{background:#fffefb;border:1px solid #e9ddc9;border-radius:8px;padding:14px 16px;font-size:15.2px;line-height:1.9;color:#23305c}
+.textblock p{margin:0 0 10px}
+.textblock p:last-child{margin-bottom:0}
+.homework td{vertical-align:top}
+.homework .no2{font-weight:800;color:var(--rot);white-space:nowrap}
+.homework .page{white-space:nowrap;font-weight:600;color:#4a1a1a}
+@media print{
+  nav.top,.progressbar,.btn,.score{display:none!important}
+  body{background:#fff;font-size:11.5pt}
+  section{page-break-inside:auto}
+  .card,.karte-kultur{break-inside:avoid;box-shadow:none}
+  header.hero{background:#7c1d1d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details.sol{display:none}
+}
+
+/* ---- 专属练习接入：品牌条 / 口令门 / 点读 ---- */
+.brandbar{position:relative;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:11px 18px;background:#fffdf8;border-bottom:1px solid var(--linie);font-size:13px;color:var(--grau)}
+.brandbar .bhome{font-weight:700;color:#4a1a1a;letter-spacing:.04em}
+.brandbar a{color:var(--rot);text-decoration:none;font-weight:600}
+.brandbar a:hover{text-decoration:underline}
+.brandbar .lockbtn{border:1px solid var(--linie);background:transparent;color:var(--grau);border-radius:999px;
+  padding:4px 11px;font:inherit;font-size:12px;cursor:pointer}
+.brandbar .lockbtn:hover{color:var(--rot);border-color:var(--rot)}
+body.locked .brandbar .lockbtn{display:none}
+.lockgate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:radial-gradient(900px 500px at 50% -10%,#fffaf0 0%,#f6efdf 55%,#efe4cf 100%)}
+body:not(.locked) .lockgate{display:none}
+body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progressbar{display:none}
+.gatecard{width:100%;max-width:420px;background:#fffdf8;border:1px solid var(--linie);border-top:4px solid var(--rot);
+  border-radius:14px;padding:30px 26px;text-align:center;box-shadow:0 20px 50px rgba(80,30,10,.12)}
+.gatecard .gicon{font-size:32px}
+.gatecard h1{margin:8px 0 4px;font-size:21px;color:#4a1a1a}
+.gatecard p{margin:0 0 16px;color:var(--grau);font-size:13.5px}
+.gatecard input{width:100%;border:1px solid var(--linie);border-radius:9px;padding:11px 13px;font:inherit;
+  font-size:15px;color:#2b2622;background:#fff;outline:none;margin-bottom:10px}
+.gatecard input:focus{border-color:var(--rot)}
+.gatecard .gbtn{width:100%;border:none;border-radius:9px;background:var(--rot);color:#fff;font:inherit;
+  font-size:15px;font-weight:700;padding:11px;cursor:pointer}
+.gatecard .gbtn:hover{background:#611515}
+.gatecard .gerr{min-height:20px;color:#b3261e;font-size:12.5px;margin-top:8px}
+.gatecard .ghint{font-size:11.5px;color:#9a9083;line-height:1.8;margin-top:8px}
+.audiobar{margin:8px 0 2px;text-align:right}
+.spk-light{border:1px solid #e0d3bd;background:#fbf5e8;color:#7c1d1d;border-radius:999px;
+  padding:4px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.spk-light:hover{background:#f3e8d4;border-color:var(--rot)}
+.wort{cursor:pointer}
+.wort:hover{background:#eaddc2}
+@media print{.brandbar,.lockgate{display:none!important}}
+
 </style>
 </head>
-<body>
-<div class="wrap">
-  <div class="brand">
-    <span>🎓 Leons Deutschzentrum</span>
-    <span><a href="yizimeng.html">← 我的专属练习</a> · <a href="../">主站</a></span>
-  </div>
+<body class="locked">
+<div class="brandbar">
+  <span class="bhome">🎓 Leons Deutschzentrum</span>
+  <span><a href="yizimeng.html">← 我的专属练习</a> · <a href="../">主站</a>
+    <button class="lockbtn" id="lockbtn">🔒 锁定</button></span>
+</div>
 
-  <div class="gate" id="gate">
-    <div class="icon">🔐</div>
-    <h1>易同学的 12/06 练习</h1>
+<div class="lockgate" id="lockgate">
+  <div class="gatecard">
+    <div class="gicon">🔐</div>
+    <h1>易同学的 12/06 专属练习</h1>
     <p>请输入老师发给你的口令</p>
     <input id="pw" type="password" autocomplete="off" placeholder="请输入口令" aria-label="口令">
-    <button class="btn" id="go">进入</button>
-    <div class="err" id="err"></div>
-    <div class="hint">口令只发给你本人，请不要转发。<br>忘记口令请联系老师。</div>
-  </div>
-
-  <div id="app">
-    <div class="lockbar"><button class="lockbtn" id="lock">🔒 锁定并退出</button></div>
-    <div class="hero">
-      <div class="eyebrow">2026-12-06 · 课后练习 · 第六单元 Orientierung</div>
-      <h1>易梓萌 · 在一栋楼里，学会问“在哪里”</h1>
-      <div class="sub">S.108 In der Unibibliothek · S.109 问路 · S.113 Leipzig · 板书 12/06 · 作业 10 项</div>
-      <div class="meta">
-        <span class="chip">19 组 · 55 题 + 13 对</span>
-        <span class="chip">做完点「检查本组」</span>
-        <span class="chip">错题下面有讲解</span>
-      </div>
-      <div class="notice">
-        今天只讲了三页书：S.108 大学图书馆（按楼层读）、S.109 问路（Wo ist …? / Wo finde ich …?）、S.113 莱比锡（巴赫、保时捷、书展）。<br>
-        板书四块：形容词词尾（linke/rechte Seite）、in welcher Etage、seit + 第三格、stattfinden 与 veranstalten。最后是今天留的 10 项作业，页面里逐项写了怎么做。
-      </div>
-      <div class="progress"><span id="pct">已完成 0 / 19</span><div class="pbar"><i id="pbar"></i></div></div>
-    </div>
-
-    <div class="sec-title">今天的作业清单</div>
-    <div class="checklist" id="checklist"></div>
-
-    <div class="sec-title">互动练习</div>
-    <div id="exercises"></div>
-
-    <div class="foot">
-      这是易梓萌的专属作业页 · 只有口令可以打开<br>
-      <a href="yizimeng.html">← 返回我的专属练习</a> · <a href="../">返回 Leons Deutschzentrum</a>
-    </div>
+    <button class="gbtn" id="go">进入</button>
+    <div class="gerr" id="err"></div>
+    <div class="ghint">口令只发给你本人，请不要转发。<br>忘记口令请联系老师。</div>
   </div>
 </div>
 
-<script>
-var DATA = {"checklist":["课本 S.115 第 4 题 a+b：填 wo / wann / wie，再把 1–6 和 a–f 连线（10 分钟）","课本 S.117 第 8 题：看答案写问句，6 句都用 Entschuldigung, wo …?（10 分钟）","课本 S.120 第 14 题：先回读 S.113，再做 5 道选择（10 分钟）","练习册 S.32 第 1 题 a + S.33 第 1 题 b：莱比锡小测验配图 + 8 道选择（20 分钟）","练习册 S.36 第 6 题：Goethe-Institut 楼层图，6 个回答（10 分钟）","练习册 S.37 第 9 题 a+b：in / neben / unter / zwischen + 看图写房间（15 分钟）","练习册 S.38 第 1 题 a（只做 a）：Dana 的日程，选动词（10 分钟）","练习册 S.39 第 3 题 a+b：租房广告缩写 + 按需求选房（15 分钟）","练习册 S.111 第 1、2、3 题：Test 6 前三题（20 分钟）","练习册 S.112 第 4、6 题：介词选择 + 慕尼黑文化活动配对（10 分钟）","朗读：S.108 课文读 3 遍，第 3 遍录音；S.109 两栏句子读熟","互动练习做完，错题看讲解，隔一天再做一遍"],"exercises":[{"id":"s108text","type":"note","tag":"先读一遍","title":"S.108 课文 · In der Unibibliothek","tip":"先不看题，把课文读一遍，用笔圈出所有“楼层”和“地点”。这篇是按楼层写的。","text":"Die „Albertina“ ist die Bibliothek der Universität Leipzig. Das Haus in der Beethovenstraße 6 ist alt, aber die Bibliothek ist sehr modern. Viele Studentinnen und Studenten arbeiten in den Lesesälen in der ersten Etage.\n\nDort sind auch die Garderobe und der Ausgang. In der zweiten Etage findet man die Wörterbücher und die Zeitungen. In der dritten Etage gibt es Gruppenarbeitsräume. Oben in der vierten Etage ist die Verwaltung. Hier ist auch das Büro von Frau Salewski. Sie arbeitet von 7.30 bis 16.00 Uhr.\n\nDie Bibliothek hat auch eine Internetseite. Der Katalog ist online. Unten in der „Cafébar“ im Erdgeschoss kann man Kaffee trinken und Sandwiches oder Suppe essen."},{"id":"s108q1","type":"fill","tag":"6 题","title":"S.108 第 1 题 · 补全回答","tip":"6 个答案全部藏在课文里。先自己找，再点“检查本组”。","items":[{"q":"Die „Albertina“ ist ___.","a":"in der Beethovenstraße 6","hint":"Straße / 街名","why":"课文第一句：Das Haus in der Beethovenstraße 6 ist alt, aber die Bibliothek ist sehr modern."},{"q":"Die Wörterbücher sind ___.","a":"in der zweiten Etage","why":"In der zweiten Etage findet man die Wörterbücher und die Zeitungen."},{"q":"Die Cafébar ist ___.","a":"im Erdgeschoss","why":"Unten in der „Cafébar“ im Erdgeschoss kann man Kaffee trinken."},{"q":"Das Büro von Frau Salewski ist ___.","a":"in der vierten Etage","why":"Oben in der vierten Etage ist die Verwaltung. Hier ist auch das Büro von Frau Salewski."},{"q":"Der Lesesaal ist ___.","a":"in der ersten Etage","why":"Viele Studentinnen und Studenten arbeiten in den Lesesälen in der ersten Etage."},{"q":"Der Gruppenarbeitsraum A ist ___.","a":"in der dritten Etage","why":"In der dritten Etage gibt es Gruppenarbeitsräume."}]},{"id":"redemittel","type":"note","tag":"板书 + 蓝框","title":"S.109 第 3 题 · 问路与指路的两列句子","tip":"先读三遍。问“在哪”和问“我去哪找”，冠词不一样：Wo ist der Ausgang? / Wo finde ich den Ausgang?","text":"nach dem Weg / der Person fragen\nWo ist / sind bitte …?\nIn welcher Etage ist / sind …?\nEntschuldigung, wo finde ich …?\n\nso kann man antworten\nIm Erdgeschoss.\nIn der ersten Etage.\nIn der zweiten Etage links.\nIn der dritten Etage rechts.\nIn der vierten Etage.\nVor / Hinter dem Haus.\n\n蓝框：der/den Ausgang · die Verwaltung · die Gruppenräume · die Toiletten · der/den Lesesaal\n\nWo ist der Ausgang?   → 第一格（sein 后面）\nWo finde ich den Ausgang?   → 第四格（finden 后面）"},{"id":"artikel","type":"fill","tag":"5 题","title":"蓝框 · der / die / den","tip":"看动词：ist / sind 后面用第一格；finde ich 后面用第四格。只有阳性名词在第四格会变。","items":[{"q":"Wo ist ___ Ausgang?","a":"der","why":"sein 后面第一格：der Ausgang（阳性）。"},{"q":"Wo finde ich ___ Ausgang?","a":"den","why":"finden 后面第四格：der → den。"},{"q":"Wo finde ich ___ Verwaltung?","a":"die","why":"die Verwaltung 是阴性，第四格不变。"},{"q":"Wo sind ___ Toiletten?","a":"die","why":"复数 die，第一格和第四格都不变。"},{"q":"Wo finde ich ___ Lesesaal?","a":"den","why":"der Lesesaal 是阳性，第四格 den。"}]},{"id":"weg","type":"choice","tag":"6 题","title":"问路对话 · 选正确的问句","tip":"先判断名词是单数还是复数、是第几格，再看 wo / wohin / woher 问的是位置还是方向。","items":[{"q":"Du suchst die Wörterbücher. Was sagst du?","opts":["Entschuldigung, wo ist die Wörterbücher?","Entschuldigung, wo sind die Wörterbücher?","Entschuldigung, wohin sind die Wörterbücher?"],"a":"Entschuldigung, wo sind die Wörterbücher?","why":"复数用 sind；wo 问位置，wohin 问方向。"},{"q":"Du suchst den Gruppenarbeitsraum A. Was sagst du?","opts":["Wo ist den Gruppenarbeitsraum A?","Wo finde ich der Gruppenarbeitsraum A?","Wo ist der Gruppenarbeitsraum A?"],"a":"Wo ist der Gruppenarbeitsraum A?","why":"ist 后面第一格 der；只有 finde ich 后面才用 den。"},{"q":"Du suchst die Toiletten. Was sagst du?","opts":["Wo ist die Toiletten?","Wo sind die Toiletten?","Wo sind der Toiletten?"],"a":"Wo sind die Toiletten?","why":"die Toiletten 是复数，动词用 sind，冠词还是 die。"},{"q":"Antwort: In der vierten Etage. Welche Frage passt?","opts":["In welcher Etage ist die Verwaltung?","In welchem Etage ist die Verwaltung?","In welche Etage ist die Verwaltung?"],"a":"In welcher Etage ist die Verwaltung?","why":"die Etage 是阴性，第三格用 welcher。"},{"q":"Antwort: Im Erdgeschoss links. Welche Frage passt?","opts":["Wohin ist die Garderobe?","Woher ist die Garderobe?","Wo ist die Garderobe?"],"a":"Wo ist die Garderobe?","why":"问位置用 wo；im Erdgeschoss = in dem Erdgeschoss（第三格）。"},{"q":"Was bedeutet „In welcher Etage ist …?“","opts":["去第几层？","在第几层？","从第几层来？"],"a":"在第几层？","why":"welcher Etage 是第三格，问的是静态位置。"}]},{"id":"s113text","type":"note","tag":"先读一遍","title":"S.113 课文 · Die Stadt Leipzig","tip":"第一遍只抓三样：年份、人名、城市名片。读的时候把 seit 后面的年份圈出来。","text":"Leipzig ist eine Großstadt mit Tradition. Seit 1497 finden hier Messen statt und seit 1409 gibt es die Leipziger Universität. Viele berühmte Leute waren in Leipzig: Johann Wolfgang von Goethe war hier Student. Der Komponist Richard Wagner war Schüler in der Nikolaischule. Johann Sebastian Bach war Kantor an der Thomaskirche und war Leiter vom Thomanerchor. Der Chor existiert auch heute noch und gibt international Konzerte.\n\nLeipzig ist auch eine Industriestadt. Porsche und BMW produzieren hier Autos. An der Universität studieren Studenten aus der ganzen Welt. Das Stadtzentrum mit Einkaufspassagen, alten Häusern und vielen Restaurants ist für Touristen attraktiv.\n\nMusikfans besuchen die Oper und das Gewandhaus oder ein Konzert von den Prinzen. Bücherfreunde kommen jedes Jahr im März zur Leipziger Buchmesse.\n\nUnd noch ein Tipp: Kommen Sie nach Leipzig mit der Bahn. Der Hauptbahnhof ist ein Shopping-Paradies!"},{"id":"s113check","type":"choice","tag":"7 题","title":"S.113 课文 · 判断对错","tip":"错的句子不用改，先能判断。做完回课文找依据。","items":[{"q":"Leipzig ist eine Großstadt mit Tradition.","opts":["richtig","falsch"],"a":"richtig","why":"课文第一句就是 Leipzig ist eine Großstadt mit Tradition."},{"q":"Die Universität Leipzig gibt es seit 1409.","opts":["richtig","falsch"],"a":"richtig","why":"seit 1409 gibt es die Leipziger Universität."},{"q":"Goethe war in Leipzig Komponist.","opts":["richtig","falsch"],"a":"falsch","why":"课文说 Goethe war hier Student，不是 Komponist。"},{"q":"Richard Wagner war Schüler in der Nikolaischule.","opts":["richtig","falsch"],"a":"richtig","why":"Der Komponist Richard Wagner war Schüler in der Nikolaischule."},{"q":"Porsche und BMW haben hier nur Büros, keine Fabriken.","opts":["richtig","falsch"],"a":"falsch","why":"课文说 Porsche und BMW produzieren hier Autos——是生产汽车。"},{"q":"Die Leipziger Buchmesse ist jedes Jahr im März.","opts":["richtig","falsch"],"a":"richtig","why":"Bücherfreunde kommen jedes Jahr im März zur Leipziger Buchmesse."},{"q":"Der Hauptbahnhof ist klein und ruhig.","opts":["richtig","falsch"],"a":"falsch","why":"课文最后一句：Der Hauptbahnhof ist ein Shopping-Paradies!——不是小而安静。"}]},{"id":"s113vocab","type":"match","tag":"8 对","title":"S.113 第 1 题 · Musik / Wirtschaft 词汇","tip":"左边是课文里的词，右边是中文。先按主题分：音乐词和工业/展会词。","items":[],"pairs":[["der Komponist","作曲家"],["der Kantor","教堂乐长"],["der Chor","合唱团"],["die Messe","博览会"],["die Buchmesse","书展"],["die Einkaufspassage","购物长廊"],["der Hauptbahnhof","中央火车站"],["produzieren","生产"]]},{"id":"adjtable","type":"note","tag":"板书 12/06","title":"板书 · 形容词词尾一张表","tip":"核心一句：冠词管性数格，形容词只管“跟不跟得上”。定冠词后只有单数第一格用 -e，其余 -en。","text":"形容词词尾（定冠词后 / 不定冠词后）\n\n格    阳性 der Vater            中性 das Kind              阴性 die Mutter            复数 die Kinder\n1     der gute / ein guter     das gute / ein gutes      die gute / eine gute      die guten / gute\n3     dem guten / einem guten  dem guten / einem guten   der guten / einer guten   den guten (+n)\n4     den guten / einen guten  das gute / ein gutes      die gute / eine gute      die guten / gute\n\n口诀：定冠词后面，只有单数第一格用 -e，其余全是 -en。\n不定冠词后面，形容词把冠词没说的补出来：ein guter Vater / ein gutes Kind / eine gute Mutter。\n\n板书原句：\ndie linke Seite / die rechte Seite\nIch sitze an der linken Seite.\nIch spiele mit einer schönen Mutter.\nIch spiele mit der schönen Mutter.\nIch spiele mit den schönen Müttern."},{"id":"adj","type":"fill","tag":"8 题","title":"形容词词尾 · 填空","tip":"先看冠词是定冠词还是不定冠词，再看是第几格。第三格里形容词几乎一律 -en。","items":[{"q":"Die ___ Seite ist frei.","a":"linke","hint":"link","why":"定冠词 die + 阴性第一格：形容词 -e → die linke Seite。"},{"q":"Ich sitze an der ___ Seite.","a":"linken","hint":"link","why":"an der 是第三格阴性：形容词 -en → an der linken Seite。"},{"q":"Das ist der ___ Lesesaal.","a":"neue","hint":"neu","why":"der + 阳性第一格：-e → der neue Lesesaal。"},{"q":"Wir treffen uns im ___ Gruppenraum.","a":"großen","hint":"groß","why":"im = in dem，第三格阳性：-en → im großen Gruppenraum。"},{"q":"Die ___ Bibliotheken haben lange Öffnungszeiten.","a":"modernen","hint":"modern","why":"定冠词 die + 复数第一格：-en → die modernen Bibliotheken。"},{"q":"Ich arbeite oft mit den ___ Büchern.","a":"alten","hint":"alt","why":"mit + 第三格复数：-en → mit den alten Büchern。"},{"q":"Ich spiele mit einer ___ Mutter.","a":"schönen","hint":"schön","why":"mit + 第三格阴性，不定冠词 einer：-en → mit einer schönen Mutter。"},{"q":"Ich spiele mit den ___ Müttern.","a":"schönen","hint":"schön","why":"mit + 第三格复数：-en → mit den schönen Müttern。"}]},{"id":"welch","type":"fill","tag":"4 题","title":"板书 · in welcher Etage?","tip":"welch- 跟着后面的名词变格：die Etage 阴性第三格 welcher；das Haus / das Land 中性第三格 welchem。","items":[{"q":"In ___ Etage ist die Verwaltung?","a":"welcher","why":"die Etage 阴性，第三格：in welcher Etage。"},{"q":"In ___ Haus wohnst du?","a":"welchem","why":"das Haus 中性，第三格：in welchem Haus。"},{"q":"In ___ Land liegt Leipzig?","a":"welchem","why":"das Land 中性，第三格：in welchem Land。"},{"q":"___ Sprache sprichst du?","a":"Welche","why":"die Sprache 阴性，第四格：welche Sprache（句首大写）。"}]},{"id":"wofinde","type":"fill","tag":"5 题","title":"板书 · Wo ist …? 还是 Wo finde ich …?","tip":"sein 后面第一格，finden 后面第四格。先看动词，再填冠词。","items":[{"q":"Wo ist ___ Lesesaal?","a":"der","why":"sein 后面第一格：der Lesesaal。"},{"q":"Wo finde ich ___ Lesesaal?","a":"den","why":"finden 后面第四格：den Lesesaal。"},{"q":"Wo ist ___ Garderobe?","a":"die","why":"die Garderobe 阴性，第一格不变。"},{"q":"Wo finde ich ___ Café?","a":"das","why":"das Café 中性，第四格不变。"},{"q":"Wo sind ___ Toiletten?","a":"die","why":"复数 die，第一格不变。"}]},{"id":"seit","type":"fill","tag":"4 题","title":"板书 · seit + 第三格","tip":"seit 后面永远第三格。年份本身不变；名词要变：das Jahr → einem Jahr，die Woche → einer Woche。","items":[{"q":"Seit 1497 ___ in Leipzig Messen statt.","a":"finden","hint":"finden","why":"主语 Messen 是复数，动词用 finden；可分动词 statt 在句末。"},{"q":"Seit 1409 ___ es die Leipziger Universität.","a":"gibt","hint":"geben","why":"es gibt 固定搭配：es gibt die Universität。"},{"q":"Ich lerne seit ___ Deutsch.","a":"einem Jahr","hint":"ein Jahr","why":"das Jahr 中性第三格：einem Jahr。"},{"q":"Sie wohnt seit ___ in Leipzig.","a":"einer Woche","hint":"eine Woche","why":"die Woche 阴性第三格：einer Woche。"}]},{"id":"statt","type":"choice","tag":"4 题","title":"板书 · stattfinden 还是 veranstalten?","tip":"活动自己举行用 stattfinden（物作主语）；人/机构举办用 veranstalten（人作主语）。","items":[{"q":"Die Messe ___ in Leipzig statt.","opts":["findet","veranstaltet","finden"],"a":"findet","why":"die Messe 是单数，可分动词 findet … statt。"},{"q":"Die Universität ___ im Sommer ein Fest.","opts":["findet statt","veranstalten","veranstaltet"],"a":"veranstaltet","why":"主语是机构 die Universität（人/机构），用 veranstalten；单数 veranstaltet。"},{"q":"Wann ___ das Konzert statt?","opts":["veranstaltet","findet","finden"],"a":"findet","why":"das Konzert 是活动本身，用 stattfinden；单数 findet。"},{"q":"Wir ___ einen Deutschkurs.","opts":["finden statt","veranstalten","veranstaltet"],"a":"veranstalten","why":"主语 wir 是人，用 veranstalten；wir 形式 veranstalten。"}]},{"id":"da","type":"match","tag":"5 对","title":"板书 · 方位词 da drüben / davor / da hinten","tip":"德语常用 da + 介词 指“那边、那前面”。先看中文，再配对。","items":[],"pairs":[["da drüben","对面、那边"],["davor","在……前面"],["da hinten","在后面（远处）"],["oben","上面"],["unten","下面"]]},{"id":"praep","type":"fill","tag":"6 题","title":"介词复习 · 作业要用","tip":"三格介词：mit / nach / aus / von / zu / bei / seit。方位介词表示“在哪里”时用第三格。","items":[{"q":"Ich wohne ___ der Nähe von Leipzig.","a":"in","why":"in der Nähe 是固定搭配，第三格。"},{"q":"Die Bibliothek ist ___ dem Lesesaal.","a":"neben","why":"在……旁边用 neben + 第三格：neben dem Lesesaal。"},{"q":"Das Buch liegt ___ dem Tisch.","a":"auf","why":"静态“在桌上”用 auf + 第三格：auf dem Tisch。"},{"q":"Die Toiletten sind ___ den Kursräumen.","a":"zwischen","why":"在……之间用 zwischen + 第三格复数：zwischen den Kursräumen。"},{"q":"Ich komme ___ China.","a":"aus","why":"来源用 aus + 第三格：aus China。"},{"q":"Wir fahren ___ dem Bus.","a":"mit","why":"交通方式用 mit + 第三格：mit dem Bus。"}]},{"id":"kultur","type":"note","tag":"4 张卡","title":"文化线 · 四张卡","tip":"不用背，读完每张卡的“想一想”，用中文写一句自己的判断。","text":"01 大学图书馆：不只是借书的地方\n课本里的 Bibliotheca Albertina 按楼层分工：一层阅览室，二层词典和报纸，三层小组讨论室，四层行政，底层咖啡吧。安静自习、查资料、小组讨论各占一层，互不打扰。\n课本照片上的开放时间：阅览区 Mo–Fr 8–22 Uhr，Sa 10–19 Uhr；借书处时间短一些。\n想一想：为什么德国图书馆要把“安静自习”和“小组讨论”分在不同楼层？\n\n02 EG 不是“一楼”：楼层和房间号怎么读\nEG（Erdgeschoss）= 中国的 1 楼；1. OG / 1. Etage = 中国的 2 楼；4. Etage = 中国的 5 楼。\nZimmer 405 = 四楼 05 号房；Zimmer 103 = 一楼 03 号房。\n想一想：别人说“zweite Etage”，你会走到中国的几楼？\n\n03 莱比锡：巴赫、保时捷和书展\n音乐：巴赫是托马斯教堂乐长、托马斯合唱团负责人；歌剧院、布商大厦音乐厅。\n工业：保时捷和宝马在这里生产汽车。\n展会：1497 年起办博览会；每年三月的莱比锡书展；中央火车站本身就是购物中心。\n想一想：如果让你用三张“名片”介绍自己的城市，你会选哪三样？\n\n04 问路的礼貌：Entschuldigung 和 bitte 不是客套\n对陌生人用 Sie，对朋友用 du。开口先说 Entschuldigung，问句里放 bitte。\n回答顺序：先楼层（Im Erdgeschoss / In der zweiten Etage），再左右（links / rechts），最后参照物（neben dem Lesesaal）。\n想一想：中文问路和德语问路，开口方式分别在“对陌生人说什么”？"},{"id":"hw","type":"note","tag":"10 项作业","title":"今天留的作业 · 怎么做","tip":"先做课本（今天刚讲过），再做练习册；练习册先做 Unit 6 的部分。全部约 2 小时，分两天。","text":"今天留的作业一共 10 项，全部做完大约 2 小时，建议分两天。\n\n课本（学生用书）· 约 30 分钟\n1. S.115 第 4 题 a+b：a 填疑问词 wo / wann / wie；b 把 1–6 和 a–f 连线；c 口头回答自己的情况。\n2. S.117 第 8 题：给答案写问句，6 句都用 Entschuldigung, wo ist / wo finde ich …? 写完检查冠词。\n3. S.120 第 14 题：先回读 S.113 课文，再选；每个选项都回原文找依据。\n\n练习册（A1 练习与测试）· 约 1 小时 40 分\n4. S.32 第 1 题 a + S.33 第 1 题 b：五段莱比锡介绍配图 a–e（e 已填），再做 8 道选择。\n5. S.36 第 6 题：Goethe-Institut 楼层图，答案用 in der … Etage / im Erdgeschoss + links / rechts。\n6. S.37 第 9 题 a+b：填 in / neben / unter / zwischen（后面全部第三格）；b 看图写 a–i 房间名。\n7. S.38 第 1 题 a（只做 a）：Dana 的日程，从词库选动词，注意变位。\n8. S.39 第 3 题 a+b：租房广告缩写连线；再按三个人的需求各选一套房。\n9. S.111 第 1、2、3 题：Camilla / Markus 配对、介词选择、Verlagshaus 楼层图。\n10. S.112 第 4、6 题：办公室物品介词选择 + 慕尼黑文化活动配对。\n\n交作业：做完拍照发老师，或下次课带来。拍之前检查：题号有没有漏、名词首字母有没有大写、第三格/第四格冠词有没有标出来。"},{"id":"lesen","type":"note","tag":"朗读线","title":"朗读 · 今天的三页书","tip":"每天 15 分钟：S.108 课文读 3 遍（第 3 遍录音）；S.109 两栏句子读熟；S.113 课文读 2 遍，圈出所有 seit。","text":"朗读顺序：\n1. S.108 课文：先跟 🔊 读一句，再自己读一句，最后整段连读。\n2. S.109 Redemittel：左边问句、右边答句，一问一答各读 2 遍。\n3. S.113 课文：先慢读，圈出 seit 1497 / seit 1409 / jedes Jahr im März；再正常速度读一遍。","links":[{"text":"站内复习：冠词 der / das / die →","href":"../?p=grammar&to=s7#grammar"},{"text":"站内复习：方位介词 静三动四 →","href":"../?p=grammar&to=s16b#grammar"},{"text":"站内复习：形容词词尾 第三格 →","href":"../?p=grammatik-schreiben&to=gs-k34#grammatik-schreiben"},{"text":"Klipp-Klapp · Stadt 指路场景 →","href":"../Klipp-Klapp-Sammlung.html#book-stadt"}]}],"audio":{"Das Buch liegt auf dem Tisch.":"891b21ca40ae.mp3","Das Büro von Frau Salewski ist in der vierten Etage.":"abdfdffe92bc.mp3","Das ist der neue Lesesaal.":"45586df3d63a.mp3","Der Gruppenarbeitsraum A ist in der dritten Etage.":"31f7e0f72e2d.mp3","Der Lesesaal ist in der ersten Etage.":"647e4c943c6b.mp3","Die Bibliothek ist neben dem Lesesaal.":"44861c964819.mp3","Die Cafébar ist im Erdgeschoss.":"80f9a7cfa4e7.mp3","Die Messe findet in Leipzig statt.":"23e4d91eb9cc.mp3","Die Toiletten sind zwischen den Kursräumen.":"f25debcdeb5c.mp3","Die Universität veranstaltet im Sommer ein Fest.":"29c0d6d815aa.mp3","Die Wörterbücher sind in der zweiten Etage.":"4ed069e227aa.mp3","Die linke Seite ist frei.":"34b91223f6c2.mp3","Die modernen Bibliotheken haben lange Öffnungszeiten.":"15a3ebd540d4.mp3","Die „Albertina“ ist die Bibliothek der Universität Leipzig. Das Haus in der Beethovenstraße 6 ist alt, aber die Bibliothek ist sehr modern. Viele Studentinnen und Studenten arbeiten in den Lesesälen in der ersten Etage.\n\nDort sind auch die Garderobe und der Ausgang. In der zweiten Etage findet man die Wörterbücher und die Zeitungen. In der dritten Etage gibt es Gruppenarbeitsräume. Oben in der vierten Etage ist die Verwaltung. Hier ist auch das Büro von Frau Salewski. Sie arbeitet von 7.30 bis 16.00 Uhr.\n\nDie Bibliothek hat auch eine Internetseite. Der Katalog ist online. Unten in der „Cafébar“ im Erdgeschoss kann man Kaffee trinken und Sandwiches oder Suppe essen.":"f41f72e3fd2f.mp3","Die „Albertina“ ist in der Beethovenstraße 6.":"c4c7b1772a4e.mp3","Entschuldigung, wo sind die Wörterbücher?":"992ea6c0f817.mp3","Ich arbeite oft mit den alten Büchern.":"a203a3e772a5.mp3","Ich komme aus China.":"9aa6be725361.mp3","Ich lerne seit einem Jahr Deutsch.":"4652439098de.mp3","Ich sitze an der linken Seite.":"7104bc5aa15f.mp3","Ich spiele mit den schönen Müttern.":"b400643a0004.mp3","Ich spiele mit einer schönen Mutter.":"5ff9b8a1363f.mp3","Ich wohne in der Nähe von Leipzig.":"8b8e51111951.mp3","In welchem Haus wohnst du?":"d2a85ce97803.mp3","In welchem Land liegt Leipzig?":"d9fc51d99c91.mp3","In welcher Etage ist die Verwaltung?":"583353dbb17d.mp3","Leipzig ist eine Großstadt mit Tradition. Seit 1497 finden hier Messen statt und seit 1409 gibt es die Leipziger Universität. Viele berühmte Leute waren in Leipzig: Johann Wolfgang von Goethe war hier Student. Der Komponist Richard Wagner war Schüler in der Nikolaischule. Johann Sebastian Bach war Kantor an der Thomaskirche und war Leiter vom Thomanerchor. Der Chor existiert auch heute noch und gibt international Konzerte.\n\nLeipzig ist auch eine Industriestadt. Porsche und BMW produzieren hier Autos. An der Universität studieren Studenten aus der ganzen Welt. Das Stadtzentrum mit Einkaufspassagen, alten Häusern und vielen Restaurants ist für Touristen attraktiv.\n\nMusikfans besuchen die Oper und das Gewandhaus oder ein Konzert von den Prinzen. Bücherfreunde kommen jedes Jahr im März zur Leipziger Buchmesse.\n\nUnd noch ein Tipp: Kommen Sie nach Leipzig mit der Bahn. Der Hauptbahnhof ist ein Shopping-Paradies!":"ebbd2067c4f6.mp3","Seit 1409 gibt es die Leipziger Universität.":"66576e8a3b5d.mp3","Seit 1497 finden in Leipzig Messen statt.":"4169c51edf02.mp3","Sie wohnt seit einer Woche in Leipzig.":"50ae9eb85aac.mp3","Wann findet das Konzert statt?":"021858c40ea0.mp3","Welche Sprache sprichst du?":"defc9a88871f.mp3","Wir fahren mit dem Bus.":"9a3a0633bf59.mp3","Wir treffen uns im großen Gruppenraum.":"c0c261dad8df.mp3","Wir veranstalten einen Deutschkurs.":"86f3decf7f47.mp3","Wo finde ich das Café?":"6dd0655cef83.mp3","Wo finde ich den Ausgang?":"65d1e34ae55c.mp3","Wo finde ich den Lesesaal?":"4816e4851038.mp3","Wo finde ich die Verwaltung?":"adc764ca1896.mp3","Wo ist der Ausgang?":"1389a8521a5c.mp3","Wo ist der Gruppenarbeitsraum A?":"47c15c0d12fa.mp3","Wo ist der Lesesaal?":"fdc5b92eab6b.mp3","Wo ist die Garderobe?":"c43e3510dc88.mp3","Wo sind die Toiletten?":"2e4a2e7e8d97.mp3","da drüben":"2aef461e8bca.mp3","da hinten":"e399ccdf89d7.mp3","davor":"eb12b37ff28d.mp3","der Chor":"f0a9183fcf1e.mp3","der Hauptbahnhof":"e40ca9fbe4f6.mp3","der Kantor":"e6cf92e3041e.mp3","der Komponist":"f622e345ef7b.mp3","die Buchmesse":"07fb86d72f1d.mp3","die Einkaufspassage":"6828c46a1ec6.mp3","die Messe":"cc41025316a6.mp3","falsch":"808bf60f1ab6.mp3","oben":"4f989f59efd2.mp3","produzieren":"f828b266b5c4.mp3","richtig":"81975f9a1f01.mp3","unten":"3cbd3b839b2f.mp3"}};
-var PASS_HASH = 'b00e0e1d7ff2c226b472653851bb83ae10fe2780297d5a4e9cf637169141b55b';
-var KEY = 'stu_unlock_yizimeng';
-var SAVE = 'yzm1206_v1';
 
-/* SHA-256（与专属练习页同款；只用于比对口令，不是加密） */
+<header class="hero">
+  <div class="inner">
+    <div class="kicker">Deutsch · A1 · 专属练习</div>
+    <h1>易梓萌 · 12月6日：在一栋楼里，学会问“在哪里”</h1>
+    <p>第六单元 Orientierung（课本 108–120 页）+ 今天板书（2026 12 06）+ 今天留的作业</p>
+    <div class="tags">
+      <span>In der Bibliothek</span><span>Wo ist …? / Wo finde ich …?</span>
+      <span>Es gibt &amp; finden</span><span>Adjektivendungen</span><span>seit + Dativ</span><span>Leipzig</span>
+    </div>
+  </div>
+</header>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="#start">先看地图</a>
+    <a href="#p108">课本 108</a>
+    <a href="#p109">课本 109</a>
+    <a href="#p113">课本 113</a>
+    <a href="#gram">板书语法</a>
+    <a href="#kultur">文化线</a>
+    <a href="#hw">作业</a>
+    <a href="#check">自检</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= 0 ================= -->
+<section id="start">
+  <div class="sec-head"><span class="num">00</span><h2>今天这节课，其实是一条线</h2><span class="sub">3 分钟读完</span></div>
+  <div class="card">
+    <p class="lead">今天只讲了三页书，但三页说的是一件事：<b>在一个陌生的地方，怎么开口问、怎么听懂回答。</b></p>
+    <p style="font-size:16.5px;color:#4a1a1a;font-weight:600;text-align:center;margin:16px 0">
+      第 108 页：看清一栋楼。<br>第 109 页：学会问一栋楼。<br>第 113 页：看懂一座城。
+    </p>
+    <div class="grid2">
+      <div>
+        <h3 style="font-size:15px">语言层</h3>
+        <p style="font-size:14.5px;margin:4px 0">
+          图书馆的楼层（108）→ 问路与指路（109）→ 莱比锡这座城市（113）。<br>
+          语法主线：<b>Es gibt / finden + 四格</b>、<b>方位介词 + 三格</b>、<b>形容词词尾</b>（linke/rechte）、<b>seit + 三格</b>、<b>stattfinden / veranstalten</b>。
+        </p>
+      </div>
+      <div>
+        <h3 style="font-size:15px">文化层</h3>
+        <p style="font-size:14.5px;margin:4px 0">
+          德国大学图书馆怎么用、EG 和“几楼”怎么对、莱比锡为什么靠巴赫、保时捷和书展被记住——都不是背常识，是理解<b>一栋楼、一座城怎么组织自己</b>。
+        </p>
+      </div>
+    </div>
+    <div class="tipp">做这份练习时，语言题按德语要求写；文化题的思考用中文写就行。今天最重要的是：把“在哪里”问清楚，把“在哪一层”听明白。</div>
+  </div>
+</section>
+
+<!-- ================= 1 课本 108 ================= -->
+<section id="p108">
+  <div class="sec-head"><span class="num">01</span><h2>课本 108 页 · In der Unibibliothek</h2><span class="sub">课文 + 第 1 题</span></div>
+
+  <div class="card">
+    <h3>先读课文<span class="src">课本 p108 · 第 1 题</span></h3>
+    <p class="lead">今天课上讲的就是这篇。先不看下面的题，把课文读一遍，用笔圈出所有“楼层”和“地点”。</p>
+    <div class="textblock">
+      <p>Die „Albertina“ ist die Bibliothek der Universität Leipzig. Das Haus in der Beethovenstraße 6 ist alt, aber die Bibliothek ist sehr modern. Viele Studentinnen und Studenten arbeiten in den Lesesälen in der ersten Etage.</p>
+      <p>Dort sind auch die Garderobe und der Ausgang. In der zweiten Etage findet man die Wörterbücher und die Zeitungen. In der dritten Etage gibt es Gruppenarbeitsräume. Oben in der vierten Etage ist die Verwaltung. Hier ist auch das Büro von Frau Salewski. Sie arbeitet von 7.30 bis 16.00 Uhr.</p>
+      <p>Die Bibliothek hat auch eine Internetseite. Der Katalog ist online. Unten in der „Cafébar“ im Erdgeschoss kann man Kaffee trinken und Sandwiches oder Suppe essen.</p>
+    </div>
+    <div class="audiobar"><button class="spk-light" data-audio="f41f72e3fd2f.mp3">🔊 朗读全文</button></div>
+    <div class="tipp">
+      生词：<span class="wort">die Bibliothek 图书馆</span>
+      <span class="wort">der Lesesaal 阅览室</span>
+      <span class="wort">die Garderobe 衣帽间</span>
+      <span class="wort">der Ausgang 出口</span>
+      <span class="wort">die Verwaltung 行政处</span>
+      <span class="wort">der Gruppenarbeitsraum 小组讨论室</span>
+      <span class="wort">das Erdgeschoss 底层（中国的一楼）</span>
+      <span class="wort">die Etage 楼层</span>
+      <span class="wort">der Katalog 目录</span>
+    </div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 1 · 补全问题和回答<span class="src">课本 p108 · 第 1 题</span></h3>
+    <p class="lead">这 6 个空，答案全部藏在课文里。先自己找，再点“对答案”。</p>
+    <div class="q"><div class="no">1</div><div class="body">Entschuldigung, wo ist die Unibibliothek? — Die „Albertina“ ist <input class="blank" data-a="in der Beethovenstraße 6|Beethovenstraße 6|in der Beethovenstrasse 6" placeholder="…" style="width:55%">.</div></div>
+    <div class="q"><div class="no">2</div><div class="body">Entschuldigung, wo sind hier die Wörterbücher? — <input class="blank" data-a="In der zweiten Etage|in der 2. Etage|zweite Etage" placeholder="…" style="width:35%">.</div></div>
+    <div class="q"><div class="no">3</div><div class="body"><input class="blank" data-a="Wo ist hier die Cafébar|Wo ist die Cafébar|Wo ist hier die Cafebar|Wo ist die Cafebar|Wo ist bitte die Cafébar" placeholder="____________?" style="width:45%"> — Im Erdgeschoss.</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Entschuldigung, wo finde ich Frau Salewski? — <input class="blank" data-a="Das Büro von Frau Salewski ist in der vierten Etage|in der vierten Etage|Frau Salewski ist in der vierten Etage|In der vierten Etage" placeholder="…" style="width:60%">.</div></div>
+    <div class="q"><div class="no">5</div><div class="body"><input class="blank" data-a="Wo ist der Lesesaal|Wo ist bitte der Lesesaal|In welcher Etage ist der Lesesaal" placeholder="____________?" style="width:45%"> — In der ersten Etage.</div></div>
+    <div class="q"><div class="no">6</div><div class="body"><input class="blank" data-a="Wo ist der Gruppenarbeitsraum A|Wo ist bitte der Gruppenarbeitsraum A|In welcher Etage ist der Gruppenarbeitsraum A" placeholder="____________?" style="width:45%"> — In der dritten Etage.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>这篇课文是按<b>楼层</b>写的，记住这条线，6 个答案自己就出来了：</p>
+      <ol>
+        <li>EG（Erdgeschoss）：Cafébar</li>
+        <li>1. Etage：Lesesäle、Garderobe、Ausgang</li>
+        <li>2. Etage：Wörterbücher、Zeitungen</li>
+        <li>3. Etage：Gruppenarbeitsräume</li>
+        <li>4. Etage：Verwaltung、Büro von Frau Salewski</li>
+      </ol>
+      <p>两个关键动词：<b>finden</b>（找到）和 <b>es gibt</b>（有）。课文里说 <i>In der zweiten Etage <b>findet man</b> die Wörterbücher</i>、<i>In der dritten Etage <b>gibt es</b> Gruppenarbeitsräume</i>——后面都跟<b>第四格</b>。</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= 2 课本 109 ================= -->
+<section id="p109">
+  <div class="sec-head"><span class="num">02</span><h2>课本 109 页 · 第 3 题：问路与指路</h2><span class="sub">Redemittel + 蓝框</span></div>
+
+  <div class="card">
+    <h3>先记这两列句子<span class="src">课本 p109 · 第 3 题 Redemittel</span></h3>
+    <p class="lead">今天课上标了 1 和 4 的地方，就是“问”和“答”的骨架。先读三遍，再做题。</p>
+    <table class="tabelle">
+      <tr><th style="width:50%">nach dem Weg / der Person fragen 问路 / 问人</th><th>so kann man antworten 可以这样回答</th></tr>
+      <tr>
+        <td>
+          Wo ist / sind bitte …?<br>
+          In welcher Etage ist / sind …?<br>
+          Entschuldigung, wo finde ich …?
+        </td>
+        <td>
+          Im Erdgeschoss.<br>
+          In der ersten Etage.<br>
+          In der zweiten Etage links.<br>
+          In der dritten Etage rechts.<br>
+          In der vierten Etage.<br>
+          Vor / Hinter dem Haus.
+        </td>
+      </tr>
+    </table>
+    <div class="tipp">
+      <b>蓝框里的 der / den 是今天的重点：</b>问“在哪”用 <b>Wo ist <u>der</u> Ausgang?</b>（第一格）；问“我去哪找”用 <b>Wo finde ich <u>den</u> Ausgang?</b>（第四格，因为 finden 后面跟四格）。同一栋楼，同一个出口，问法不同，冠词就变。
+    </div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 2 · 冠词填空：der / die / den<span class="src">课本 p109 · 蓝色框</span></h3>
+    <p class="lead">看句子里的动词：<b>ist / sind</b> 后面用第一格，<b>finde ich</b> 后面用第四格。</p>
+    <div class="q"><div class="no">1</div><div class="body">Wo ist <input class="blank" data-a="der" placeholder="…" style="width:70px"> Ausgang?</div></div>
+    <div class="q"><div class="no">2</div><div class="body">Wo finde ich <input class="blank" data-a="den" placeholder="…" style="width:70px"> Ausgang?</div></div>
+    <div class="q"><div class="no">3</div><div class="body">Wo finde ich <input class="blank" data-a="die" placeholder="…" style="width:70px"> Verwaltung?</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Wo sind <input class="blank" data-a="die" placeholder="…" style="width:70px"> Toiletten?</div></div>
+    <div class="q"><div class="no">5</div><div class="body">Wo finde ich <input class="blank" data-a="den" placeholder="…" style="width:70px"> Lesesaal?</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>只有<b>阳性名词</b>在第四格会变：der → den。阴性 die、中性 das、复数 die 都不变。</p>
+      <p>所以：der Ausgang → den Ausgang；der Lesesaal → den Lesesaal；die Verwaltung、die Toiletten 都不变。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 3 · 把对话补完整<span class="src">课本 p109 · 第 3 题 a/b</span></h3>
+    <p class="lead">根据中文提示，写出德语问句或回答。答案不唯一，意思对、冠词对就行。</p>
+    <div class="q"><div class="no">1</div><div class="body"><span class="zh">你找词典。</span> <input class="blank" data-a="Entschuldigung, wo sind die Wörterbücher|Wo sind die Wörterbücher|Entschuldigung, wo finde ich die Wörterbücher" placeholder="…" style="width:65%"> — In der zweiten Etage.</div></div>
+    <div class="q"><div class="no">2</div><div class="body"><span class="zh">你找 A 小组讨论室。</span> <input class="blank" data-a="Wo ist der Gruppenarbeitsraum A|Entschuldigung, wo ist der Gruppenarbeitsraum A|In welcher Etage ist der Gruppenarbeitsraum A" placeholder="…" style="width:65%"> — In der dritten Etage.</div></div>
+    <div class="q"><div class="no">3</div><div class="body"><span class="zh">你问厕所。</span> <input class="blank" data-a="Wo sind die Toiletten|Entschuldigung, wo sind die Toiletten|Wo sind bitte die Toiletten" placeholder="…" style="width:55%"> — Im Erdgeschoss und in der zweiten Etage.</div></div>
+    <div class="q"><div class="no">4</div><div class="body">In welcher Etage ist die Verwaltung? — <input class="blank" data-a="In der vierten Etage|in der 4. Etage" placeholder="…" style="width:45%">.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>问楼层有两个说法：<b>In welcher Etage ist …?</b>（第几层）和 <b>Wo ist …?</b>（在哪）。回答都可以用 <b>In der + 序数词 + Etage</b>。</p>
+      <p>问“人”的办公室：<b>Wo finde ich Frau Salewski?</b> 回答 <b>Das Büro von Frau Salewski ist in der vierten Etage.</b> 这里 von 表示“属于”。</p>
+      <p>顺便记住：<b>zu zweit</b> 两人一组、<b>zu dritt</b> 三人一组——课本第 109 页第 3 题 a 的指令就是 <i>Üben Sie zu zweit.</i></p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= 3 课本 113 ================= -->
+<section id="p113">
+  <div class="sec-head"><span class="num">03</span><h2>课本 113 页 · Die Stadt Leipzig</h2><span class="sub">课文 + 第 1、2 题</span></div>
+
+  <div class="card">
+    <h3>课文：莱比锡，在巴赫与保时捷之间<span class="src">课本 p113 · 第 5 课</span></h3>
+    <p class="lead">今天课上读的就是这篇。第一遍只抓三样：<b>年份、人名、城市名片</b>。</p>
+    <div class="textblock">
+      <p>Leipzig ist eine Großstadt mit Tradition. Seit 1497 finden hier Messen statt und seit 1409 gibt es die Leipziger Universität. Viele berühmte Leute waren in Leipzig: Johann Wolfgang von Goethe war hier Student. Der Komponist Richard Wagner war Schüler in der Nikolaischule. Johann Sebastian Bach war Kantor an der Thomaskirche und war Leiter vom Thomanerchor. Der Chor existiert auch heute noch und gibt international Konzerte.</p>
+      <p>Leipzig ist auch eine Industriestadt. Porsche und BMW produzieren hier Autos. An der Universität studieren Studenten aus der ganzen Welt. Das Stadtzentrum mit Einkaufspassagen, alten Häusern und vielen Restaurants ist für Touristen attraktiv.</p>
+      <p>Musikfans besuchen die Oper und das Gewandhaus oder ein Konzert von den Prinzen. Bücherfreunde kommen jedes Jahr im März zur Leipziger Buchmesse.</p>
+      <p>Und noch ein Tipp: Kommen Sie nach Leipzig mit der Bahn. Der Hauptbahnhof ist ein Shopping-Paradies!</p>
+    </div>
+    <div class="audiobar"><button class="spk-light" data-audio="ebbd2067c4f6.mp3">🔊 朗读全文</button></div>
+    <div class="tipp">
+      生词：<span class="wort">die Großstadt 大城市</span>
+      <span class="wort">die Messe 博览会</span>
+      <span class="wort">stattfinden 举行</span>
+      <span class="wort">berühmt 著名的</span>
+      <span class="wort">der Komponist 作曲家</span>
+      <span class="wort">der Kantor 教堂乐长</span>
+      <span class="wort">der Chor 合唱团</span>
+      <span class="wort">produzieren 生产</span>
+      <span class="wort">die Einkaufspassage 购物长廊</span>
+      <span class="wort">die Buchmesse 书展</span>
+      <span class="wort">der Hauptbahnhof 中央火车站</span>
+    </div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 4 · 读懂了没有？判断对错<span class="src">课本 p113 课文</span></h3>
+    <p class="lead">错的句子不用改，先能判断就行。做完再回课文找依据。</p>
+    <div class="q"><div class="no">1</div><div class="body">Leipzig ist eine Großstadt mit Tradition. <span class="mc"><button class="opt" data-ok="1">richtig</button><button class="opt" data-ok="0">falsch</button></span></div></div>
+    <div class="q"><div class="no">2</div><div class="body">Die Universität Leipzig gibt es seit 1409. <span class="mc"><button class="opt" data-ok="1">richtig</button><button class="opt" data-ok="0">falsch</button></span></div></div>
+    <div class="q"><div class="no">3</div><div class="body">Goethe war in Leipzig Komponist. <span class="mc"><button class="opt" data-ok="0">richtig</button><button class="opt" data-ok="1">falsch</button></span></div></div>
+    <div class="q"><div class="no">4</div><div class="body">Richard Wagner war Schüler in der Nikolaischule. <span class="mc"><button class="opt" data-ok="1">richtig</button><button class="opt" data-ok="0">falsch</button></span></div></div>
+    <div class="q"><div class="no">5</div><div class="body">Porsche und BMW haben hier nur Büros, keine Fabriken. <span class="mc"><button class="opt" data-ok="0">richtig</button><button class="opt" data-ok="1">falsch</button></span></div></div>
+    <div class="q"><div class="no">6</div><div class="body">Die Leipziger Buchmesse ist jedes Jahr im März. <span class="mc"><button class="opt" data-ok="1">richtig</button><button class="opt" data-ok="0">falsch</button></span></div></div>
+    <div class="q"><div class="no">7</div><div class="body">Der Hauptbahnhof ist klein und ruhig. <span class="mc"><button class="opt" data-ok="0">richtig</button><button class="opt" data-ok="1">falsch</button></span></div></div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 5 · 把课文压成两列词<span class="src">课本 p113 · 第 1 题</span></h3>
+    <p class="lead">课本让你按 Musik 和 Wirtschaft 两个主题收集词。下面是课上一起找的版本，先自己补，再对照。</p>
+    <table class="tabelle">
+      <tr><th style="width:50%">Musik 音乐</th><th>Wirtschaft 经济</th></tr>
+      <tr>
+        <td>der Komponist · der Kantor · der Chor · die Oper · das Gewandhaus · das Konzert · die Thomaskirche · die Nikolaischule</td>
+        <td>die Industrie · das Auto · produzieren · die Firma · die Messe · die Buchmesse · der Hauptbahnhof · die Einkaufspassage · das Stadtzentrum · der Tourismus</td>
+      </tr>
+    </table>
+    <div class="q"><div class="no">✎</div><div class="body"><span class="zh">再补三个课文里出现的词：</span>
+      1. <input class="blank" data-a="die Messe|Messe" placeholder="博览会">
+      2. <input class="blank" data-a="der Hauptbahnhof|Hauptbahnhof" placeholder="中央火车站">
+      3. <input class="blank" data-a="die Einkaufspassage|Einkaufspassage" placeholder="购物长廊">
+    </div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>课文其实给了三条“城市名片”：<b>音乐</b>（巴赫、托马斯合唱团、歌剧院、布商大厦音乐厅）、<b>工业</b>（保时捷、宝马）、<b>展会</b>（莱比锡博览会、书展）。</p>
+      <p>注意 <b>seit 1497</b> 和 <b>seit 1409</b>：seit 后面永远跟第三格。这里没有冠词，但年份本身不变。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 6 · Mein Tag in Leipzig<span class="src">课本 p113 · 第 2 题</span></h3>
+    <p class="lead">课本让你做一个“在莱比锡的一天”的计划。用下面的句式写 4–6 句，内容可以自由编。</p>
+    <div class="tipp">
+      句式：Um … Uhr …（几点做什么）· Am Vormittag / Nachmittag / Abend …（上午/下午/晚上）· Dann …（然后）· Am Ende …（最后）
+    </div>
+    <textarea placeholder="Um 9 Uhr besuche ich ... &#10;Am Mittag esse ich ... &#10;Am Nachmittag ..."></textarea>
+    <details class="sol"><summary>看范文（不要照抄）</summary><div class="inner">
+      <p>Um 9 Uhr besuche ich die Bibliotheca Albertina. Dort lese ich zwei Stunden. Am Mittag esse ich in der Cafébar eine Suppe. Am Nachmittag fahre ich mit der Bahn in die Stadt und besuche die Oper. Um 18 Uhr treffe ich meine Freunde im Restaurant. Am Abend gehen wir zusammen zum Hauptbahnhof.</p>
+      <p>范文里用了今天学的 <b>in der Cafébar / in die Stadt / mit der Bahn / zum Hauptbahnhof</b>——地点介词和冠词都跟着动词走。</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= 4 板书语法 ================= -->
+<section id="gram">
+  <div class="sec-head"><span class="num">04</span><h2>今天板书上的语法，一次练透</h2><span class="sub">2026 12 06 板书</span></div>
+
+  <div class="card">
+    <h3>1. 形容词词尾：冠词已经把“性数格”说清楚了<span class="src">板书 12/06</span></h3>
+    <p class="lead">今天板书中间那张大表，核心只有一句：<b>冠词管性数格，形容词只管“跟不跟得上”。</b></p>
+    <table class="tabelle">
+      <tr><th>格</th><th>阳性 der Vater</th><th>中性 das Kind</th><th>阴性 die Mutter</th><th>复数 die Kinder</th></tr>
+      <tr><td>1 格</td><td>der gut<b>e</b> Vater<br><span class="zh-gloss">ein gut<b>er</b> Vater</span></td><td>das gut<b>e</b> Kind<br><span class="zh-gloss">ein gut<b>es</b> Kind</span></td><td>die gut<b>e</b> Mutter<br><span class="zh-gloss">eine gut<b>e</b> Mutter</span></td><td>die gut<b>en</b> Kinder<br><span class="zh-gloss">— gute Kinder</span></td></tr>
+      <tr><td>3 格</td><td>dem gut<b>en</b> Vater<br><span class="zh-gloss">einem gut<b>en</b> Vater</span></td><td>dem gut<b>en</b> Kind<br><span class="zh-gloss">einem gut<b>en</b> Kind</span></td><td>der gut<b>en</b> Mutter<br><span class="zh-gloss">einer gut<b>en</b> Mutter</span></td><td>den gut<b>en</b> Kindern<br><span class="zh-gloss">— guten Kindern</span></td></tr>
+      <tr><td>4 格</td><td>den gut<b>en</b> Vater<br><span class="zh-gloss">einen gut<b>en</b> Vater</span></td><td>das gut<b>e</b> Kind<br><span class="zh-gloss">ein gut<b>es</b> Kind</span></td><td>die gut<b>e</b> Mutter<br><span class="zh-gloss">eine gut<b>e</b> Mutter</span></td><td>die gut<b>en</b> Kinder<br><span class="zh-gloss">— gute Kinder</span></td></tr>
+    </table>
+    <div class="tipp">
+      口诀：<b>定冠词后面，只有单数第一格（der/das/die）用 -e，其余全是 -en。</b>不定冠词后面，形容词要把冠词“没说的”补出来：ein gut<b>er</b> Vater、ein gut<b>es</b> Kind、eine gut<b>e</b> Mutter。
+    </div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 7 · 填形容词词尾<span class="src">板书 12/06 · linke/rechte Seite</span></h3>
+    <div class="q"><div class="no">1</div><div class="body">Die <input class="blank" data-a="linke" placeholder="…" style="width:80px"> Seite ist frei. <span class="zh">（左边）</span></div></div>
+    <div class="q"><div class="no">2</div><div class="body">Ich sitze an der <input class="blank" data-a="linken" placeholder="…" style="width:80px"> Seite.</div></div>
+    <div class="q"><div class="no">3</div><div class="body">Das ist der <input class="blank" data-a="neue" placeholder="…" style="width:80px"> Lesesaal.</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Wir treffen uns im <input class="blank" data-a="großen|grossen" placeholder="…" style="width:80px"> Gruppenraum.</div></div>
+    <div class="q"><div class="no">5</div><div class="body">Die <input class="blank" data-a="modernen" placeholder="…" style="width:80px"> Bibliotheken haben lange Öffnungszeiten.</div></div>
+    <div class="q"><div class="no">6</div><div class="body">Ich arbeite oft mit den <input class="blank" data-a="alten" placeholder="…" style="width:80px"> Büchern.</div></div>
+    <div class="q"><div class="no">7</div><div class="body">Ich spiele mit einer <input class="blank" data-a="schönen|schoenen" placeholder="…" style="width:80px"> Mutter.</div></div>
+    <div class="q"><div class="no">8</div><div class="body">Ich spiele mit den <input class="blank" data-a="schönen|schoenen" placeholder="…" style="width:80px"> Müttern.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>1、3、5 是第一格：定冠词后单数用 -e，复数用 -en。</p>
+      <p>2 是第三格阴性（an der … Seite），4 是第三格阳性（im = in dem），6 是第三格复数（mit den … Büchern），7 是第三格阴性不定冠词（mit einer … Mutter），8 是第三格复数（mit den … Müttern）。<b>第三格，形容词几乎一律 -en。</b></p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>2. in welcher Etage? 问“第几层”<span class="src">板书 12/06 · 课本 p109</span></h3>
+    <p class="lead">welch- 是“哪一个”，跟着后面的名词变格。Etage 是阴性，第三格就是 <b>welcher</b>。</p>
+    <div class="q"><div class="no">1</div><div class="body">In <input class="blank" data-a="welcher" placeholder="…" style="width:90px"> Etage ist die Verwaltung?</div></div>
+    <div class="q"><div class="no">2</div><div class="body">In <input class="blank" data-a="welchem" placeholder="…" style="width:90px"> Haus wohnst du?</div></div>
+    <div class="q"><div class="no">3</div><div class="body">In <input class="blank" data-a="welchem" placeholder="…" style="width:90px"> Land liegt Leipzig?</div></div>
+    <div class="q"><div class="no">4</div><div class="body"><input class="blank" data-a="Welche" placeholder="…" style="width:90px"> Sprache sprichst du?</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>die Etage（阴）→ in welcher Etage；das Haus（中）→ in welchem Haus；das Land（中）→ in welchem Land；die Sprache（阴，第四格）→ welche Sprache。</p>
+      <p>回答楼层：<b>im Erdgeschoss</b>（EG）、<b>in der ersten Etage</b>（1. OG）、<b>in der zweiten Etage</b>…… 注意 <b>im = in dem</b>，所以 EG 用 im，楼层用 in der。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>3. Wo ist …? 还是 Wo finde ich …?<span class="src">板书 12/06 · p109 蓝框</span></h3>
+    <p class="lead">同一件东西，问法不同，冠词不同。先判断句子用第一格还是第四格，再填。</p>
+    <div class="q"><div class="no">1</div><div class="body">Wo ist <input class="blank" data-a="der" placeholder="…" style="width:70px"> Lesesaal? — In der ersten Etage.</div></div>
+    <div class="q"><div class="no">2</div><div class="body">Wo finde ich <input class="blank" data-a="den" placeholder="…" style="width:70px"> Lesesaal? — In der ersten Etage.</div></div>
+    <div class="q"><div class="no">3</div><div class="body">Wo ist <input class="blank" data-a="die" placeholder="…" style="width:70px"> Garderobe? — Im Erdgeschoss.</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Wo finde ich <input class="blank" data-a="das" placeholder="…" style="width:70px"> Café? — Im Erdgeschoss.</div></div>
+    <div class="q"><div class="no">5</div><div class="body">Wo sind <input class="blank" data-a="die" placeholder="…" style="width:70px"> Toiletten? — Gleich hier rechts.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p><b>sein</b> 后面的名词是第一格：der Lesesaal、die Garderobe、das Café、die Toiletten。</p>
+      <p><b>finden</b> 后面的名词是第四格：den Lesesaal（阳性变了）、die Garderobe（不变）、das Café（不变）、die Toiletten（不变）。</p>
+      <p>这就是蓝框里写 <b>der/den Ausgang</b>、<b>der/den Lesesaal</b> 的原因：两种问法都成立，只是格不同。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>4. seit + 第三格：从某一年起<span class="src">板书 12/06 · 课本 p113</span></h3>
+    <p class="lead">seit 后面永远跟第三格。年份不变，但名词要变。</p>
+    <div class="q"><div class="no">1</div><div class="body">Seit 1497 <input class="blank" data-a="finden" placeholder="…" style="width:90px"> in Leipzig Messen statt.</div></div>
+    <div class="q"><div class="no">2</div><div class="body">Seit 1409 <input class="blank" data-a="gibt es" placeholder="…" style="width:90px"> die Leipziger Universität.</div></div>
+    <div class="q"><div class="no">3</div><div class="body">Ich lerne seit <input class="blank" data-a="einem Jahr|einem jahr" placeholder="…" style="width:90px"> Deutsch. <span class="zh">（一年）</span></div></div>
+    <div class="q"><div class="no">4</div><div class="body">Sie wohnt seit <input class="blank" data-a="einer Woche|einer woche" placeholder="…" style="width:90px"> in Leipzig. <span class="zh">（一周）</span></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>1、2 是课文原句：<b>Seit 1497 finden hier Messen statt</b>（主语 Messen 是复数，动词 finden）、<b>seit 1409 gibt es die Universität</b>（es gibt 固定搭配，后面四格）。</p>
+      <p>3、4：das Jahr → einem Jahr（中性三格）；die Woche → einer Woche（阴性三格）。<b>seit 20 Jahren</b> 这种复数形式，Jahr 要加 -n。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>5. stattfinden 还是 veranstalten?<span class="src">板书 12/06</span></h3>
+    <p class="lead">板书上写得很清楚：<b>stattfinden 物作主语</b>（活动自己举行）；<b>veranstalten 人作主语</b>（人举办活动）。</p>
+    <div class="q"><div class="no">1</div><div class="body">Die Messe <input class="blank" data-a="findet" placeholder="…" style="width:90px"> in Leipzig <input class="blank" data-a="statt" placeholder="…" style="width:80px">.</div></div>
+    <div class="q"><div class="no">2</div><div class="body">Die Universität <input class="blank" data-a="veranstaltet" placeholder="…" style="width:120px"> im Sommer ein Fest.</div></div>
+    <div class="q"><div class="no">3</div><div class="body">Wann <input class="blank" data-a="findet" placeholder="…" style="width:90px"> das Konzert <input class="blank" data-a="statt" placeholder="…" style="width:80px">?</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Wir <input class="blank" data-a="veranstalten" placeholder="…" style="width:120px"> einen Deutschkurs.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p><b>stattfinden</b> 是可分动词：findet … statt。主语是活动本身（die Messe、das Konzert）。</p>
+      <p><b>veranstalten</b> 是普通动词，主语是人或机构（die Universität、wir）。</p>
+      <p>一句话记：<b>活动 stattfinden，人 veranstalten。</b></p>
+    </div></details>
+  </div>
+
+  <div class="card">
+    <h3>6. 方位词：da drüben、davor、da hinten<span class="src">课本 p108 页边笔记</span></h3>
+    <p class="lead">今天课本边上记了一串：<b>über 上方 / unter 下方 / vor 前 / hinter 后</b>，还有 <b>da drüben 对面、davor 在前面、da hinten 在后面、oben 上面、unten 下面</b>。德语很喜欢用 <b>da + 介词</b> 指“那边/那前面”。</p>
+    <table class="tabelle">
+      <tr><th>德语</th><th>中文</th><th>例句</th></tr>
+      <tr><td>da drüben</td><td>对面、那边</td><td>Die Bibliothek ist da drüben.</td></tr>
+      <tr><td>davor</td><td>在……前面</td><td>Das Café ist davor.</td></tr>
+      <tr><td>da hinten</td><td>在后面（远处）</td><td>Der Ausgang ist da hinten.</td></tr>
+      <tr><td>oben / unten</td><td>上面 / 下面</td><td>Oben ist die Verwaltung.</td></tr>
+    </table>
+    <div class="tipp">课本边上的 <b>Deutschland von oben</b> 是“鸟瞰德国”的意思：von oben = 从上面看。以后看到 <b>von oben / nach unten</b> 这类词组，先想画面，再记意思。</div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 8 · 介词复习（作业要用）<span class="src">p109 页边 + 练习册 p37/p112</span></h3>
+    <p class="lead">今天作业里的介词题，靠的就是这三组：<b>三格介词</b>（mit, nach, aus, von, zu, bei, seit）、<b>四格介词</b>（durch, für, gegen, ohne, um）、<b>方位介词</b>（in, an, auf, über, unter, vor, hinter, neben, zwischen）。</p>
+    <div class="q"><div class="no">1</div><div class="body">Ich wohne <input class="blank" data-a="in" placeholder="…" style="width:70px"> der Nähe von Leipzig.</div></div>
+    <div class="q"><div class="no">2</div><div class="body">Die Bibliothek ist <input class="blank" data-a="neben" placeholder="…" style="width:80px"> dem Lesesaal.</div></div>
+    <div class="q"><div class="no">3</div><div class="body">Das Buch liegt <input class="blank" data-a="auf" placeholder="…" style="width:70px"> dem Tisch.</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Die Toiletten sind <input class="blank" data-a="zwischen" placeholder="…" style="width:90px"> den Kursräumen.</div></div>
+    <div class="q"><div class="no">5</div><div class="body">Ich komme <input class="blank" data-a="aus" placeholder="…" style="width:70px"> China.</div></div>
+    <div class="q"><div class="no">6</div><div class="body">Wir fahren <input class="blank" data-a="mit" placeholder="…" style="width:70px"> dem Bus.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>1 in der Nähe（固定搭配，三格）；2 neben dem Lesesaal（三格）；3 auf dem Tisch（三格，静态“在桌上”）；4 zwischen den Kursräumen（三格复数）；5 aus China（来源）；6 mit dem Bus（交通方式）。</p>
+      <p>作业里的 <b>in, neben, unter, zwischen</b> 都表示“在哪里”，所以后面一律<b>第三格</b>。等表示“去哪里”时才用第四格——这就是“静三动四”。</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= 5 文化线 ================= -->
+<section id="kultur">
+  <div class="sec-head"><span class="num">05</span><h2>文化线：四张卡，把今天的内容带到楼外</h2><span class="sub">每张卡：关键词 → 解读 → 中德对照 → 想一想</span></div>
+  <p class="lead" style="max-width:760px">这些不是“德国常识背诵”，而是今天课本里那栋楼、那座城背后的用法。思考题没有标准答案，用中文写自己的判断。</p>
+
+  <div class="karte-kultur">
+    <div class="kn">01</div>
+    <h3>大学图书馆：不只是借书的地方</h3>
+    <div class="deko">die Bibliothek · der Lesesaal · die Ausleihe · der Gruppenarbeitsraum · das Erdgeschoss</div>
+    <p>课本里的 <b>Bibliotheca Albertina</b> 是莱比锡大学图书馆。课文特意按楼层介绍：一层是阅览室，二层是词典和报纸，三层是小组讨论室，四层是行政和办公室，底层还有咖啡吧。这个顺序本身就在告诉你——<b>图书馆不是一间屋子，而是一套分层的功能</b>：安静自习、查资料、小组讨论、喝咖啡，各占一层，互不打扰。</p>
+    <p>课本照片上的开放时间也值得看一眼：阅览区周一到周五 8:00–22:00，周六 10:00–19:00；借书处时间短一些。德国的大学图书馆通常开到很晚，因为它是学生真正的“第二教室”。</p>
+    <table class="dui">
+      <tr><th></th><th>德国大学图书馆</th><th>中国大学图书馆</th></tr>
+      <tr><td>空间</td><td>分层：自习 / 查资料 / 小组讨论 / 咖啡吧</td><td>自习座位多，讨论室近年才普及</td></tr>
+      <tr><td>使用</td><td>开架为主，自己找书</td><td>开架 + 闭架都有</td></tr>
+      <tr><td>时间</td><td>开到晚上 22 点很常见</td><td>各校差异大，通常也到 22 点左右</td></tr>
+    </table>
+    <p class="de"><b>Mini-Text:</b> In der Bibliothek kann man lernen, Bücher lesen und in Gruppen arbeiten. Im Erdgeschoss gibt es ein Café.</p>
+    <p class="zh-gloss">在图书馆里可以学习、看书、小组讨论。底层有一家咖啡吧。</p>
+    <div class="denken"><b>想一想：</b>为什么德国图书馆要把“安静自习”和“小组讨论”分在不同楼层？如果放在同一层，会发生什么？</div>
+  </div>
+
+  <div class="karte-kultur">
+    <div class="kn">02</div>
+    <h3>EG 不是“一楼”：楼层和房间号怎么读</h3>
+    <div class="deko">das Erdgeschoss (EG) · die Etage · der erste Stock · Zimmer 405</div>
+    <p>今天最容易出错的地方，不是单词，是楼层。德语里 <b>EG（Erdgeschoss）</b> 是地面层，相当于中国的<b>一楼</b>；<b>1. Etage / 1. OG</b> 才是中国的<b>二楼</b>。所以别人说“in der vierten Etage”，你要走到中国的<b>五楼</b>。</p>
+    <p>房间号也按这个逻辑：<b>Zimmer 405</b> = 四楼 05 号房；<b>Zimmer 103</b> = 一楼 03 号房。课本第 109 页的对话里，Frau Salewski 的办公室就是“vierte Etage, Zimmer 405”。</p>
+    <table class="dui">
+      <tr><th>德语</th><th>中文对应</th><th>缩写</th></tr>
+      <tr><td>Erdgeschoss</td><td>一楼（地面层）</td><td>EG</td></tr>
+      <tr><td>erste Etage</td><td>二楼</td><td>1. OG</td></tr>
+      <tr><td>zweite Etage</td><td>三楼</td><td>2. OG</td></tr>
+      <tr><td>dritte Etage</td><td>四楼</td><td>3. OG</td></tr>
+      <tr><td>vierte Etage</td><td>五楼</td><td>4. OG</td></tr>
+    </table>
+    <p class="de"><b>Mini-Text:</b> Das Büro ist im Erdgeschoss. Die Bibliothek ist in der zweiten Etage. Der Lesesaal ist in der ersten Etage.</p>
+    <p class="zh-gloss">办公室在一楼。图书馆在三楼。阅览室在二楼。</p>
+    <div class="denken"><b>想一想：</b>如果德国朋友告诉你“zweite Etage”，你会走到中国的几楼？为什么这个差异容易让人走错？</div>
+  </div>
+
+  <div class="karte-kultur">
+    <div class="kn">03</div>
+    <h3>莱比锡：巴赫、保时捷和书展</h3>
+    <div class="deko">die Messe · der Komponist · die Buchmesse · der Hauptbahnhof</div>
+    <p>课本用一篇短文把莱比锡的三张名片摆在一起：<b>音乐</b>（巴赫是托马斯教堂的乐长、托马斯合唱团的负责人；歌剧院、布商大厦音乐厅）、<b>工业</b>（保时捷和宝马在这里生产汽车）、<b>展会</b>（1497 年起办博览会，每年三月的莱比锡书展）。</p>
+    <p>这三件事看起来不搭，其实是一座城市的“自我定位”：用历史（大学 1409 年、巴赫）建立身份，用工业（汽车）解决就业，用展会（书展、博览会）把人流拉进来。最后一句“中央火车站是购物天堂”，说的是它的交通枢纽地位——火车站本身就是一个商业中心。</p>
+    <table class="dui">
+      <tr><th>名片</th><th>德语关键词</th><th>为什么重要</th></tr>
+      <tr><td>音乐</td><td>Bach, Thomanerchor, Oper, Gewandhaus</td><td>八百年的合唱传统，城市的文化身份</td></tr>
+      <tr><td>工业</td><td>Porsche, BMW, produzieren</td><td>就业和税收，城市的现代面</td></tr>
+      <tr><td>展会</td><td>Messe, Buchmesse</td><td>把人流和名声带进城</td></tr>
+    </table>
+    <p class="de"><b>Mini-Text:</b> Leipzig ist eine Stadt mit Tradition und Industrie. Viele berühmte Musiker waren hier. Jedes Jahr im März kommen Bücherfreunde zur Buchmesse.</p>
+    <p class="zh-gloss">莱比锡是一座有传统也有工业的城市。很多著名音乐家在这里待过。每年三月，书友们都来参加书展。</p>
+    <div class="denken"><b>想一想：</b>如果让你用三张“名片”介绍自己的城市，你会选哪三样？为什么是这三样，而不是别的？</div>
+  </div>
+
+  <div class="karte-kultur">
+    <div class="kn">04</div>
+    <h3>问路的礼貌：Entschuldigung 和 bitte 不是客套</h3>
+    <div class="deko">Entschuldigung · bitte · Sie · Wo ist …?</div>
+    <p>今天课本里的问路句几乎都带 <b>Entschuldigung</b>（不好意思）和 <b>bitte</b>（请）。这不是多余的客套，而是德语里“开口前先降低打扰感”的固定动作。对陌生人用 <b>Sie</b>，对朋友用 <b>du</b>——用错了，比语法错更明显。</p>
+    <p>回答也有一套固定顺序：先给楼层（<b>Im Erdgeschoss / In der zweiten Etage</b>），再给左右（<b>links / rechts</b>），最后补参照物（<b>neben dem Lesesaal / vor dem Haus</b>）。这个顺序和中国人的指路习惯很像，差别在于德语会把“第几层”放在最前面。</p>
+    <table class="dui">
+      <tr><th>中文</th><th>德语</th><th>注意</th></tr>
+      <tr><td>请问，图书馆在哪儿？</td><td>Entschuldigung, wo ist bitte die Bibliothek?</td><td>Entschuldigung 开头，bitte 放句中</td></tr>
+      <tr><td>我去哪儿找出口？</td><td>Wo finde ich den Ausgang?</td><td>finden 后面四格</td></tr>
+      <tr><td>在第几层？</td><td>In welcher Etage ist das?</td><td>Etage 阴性，三格 welcher</td></tr>
+      <tr><td>在第二层（= 中国三楼）左边。</td><td>In der zweiten Etage links.</td><td>先楼层，后左右</td></tr>
+    </table>
+    <p class="de"><b>Mini-Text:</b> Entschuldigung, wo ist bitte die Bibliothek? — In der zweiten Etage links. — Vielen Dank!</p>
+    <p class="zh-gloss">不好意思，请问图书馆在哪儿？——三楼左边。——非常感谢！</p>
+    <div class="denken"><b>想一想：</b>中文问路常说“师傅，请问……”，德语用 Entschuldigung。两种“开口方式”分别在对陌生人说什么？</div>
+  </div>
+</section>
+
+<!-- ================= 6 作业 ================= -->
+<section id="hw">
+  <div class="sec-head"><span class="num">06</span><h2>今天留的作业</h2><span class="sub">课本 3 项 + 练习册 7 项</span></div>
+
+  <div class="card">
+    <h3>先看总量，再分两天做</h3>
+    <p class="lead">下面 10 项是今天课上留的全部作业，页码和题号都按你手上的书核对过。全部做完大约 <b>2 小时</b>，建议分两天，不要一次熬完。</p>
+    <div class="tipp">
+      <b>做作业的顺序：</b>先做课本（今天刚讲过，趁热），再做练习册；练习册里先做 Unit 6 的部分（p32–39、p111–112），最后做 p38–39 那个“Leben in Deutschland 2”的复习。
+    </div>
+  </div>
+
+  <div class="card homework">
+    <h3>一、课本（学生用书）<span class="src">共 3 项 · 约 30 分钟</span></h3>
+    <table class="tabelle">
+      <tr><th style="width:9%">序号</th><th style="width:16%">页码 / 题号</th><th>做什么</th><th style="width:12%">约用时</th></tr>
+      <tr>
+        <td class="no2">1</td>
+        <td class="page">p115 · 第 4 题<br>a + b</td>
+        <td><b>Wo wohnen Sie? Wie kommen Sie zur Arbeit?</b><br>
+          a) 填疑问词（wo / wann / wie），6 个句子。<br>
+          b) 把 1–6 和 a–f 连线。<br>
+          c) 口头回答你自己的情况：你住哪、在哪工作、怎么来上课。</td>
+        <td>10 分钟</td>
+      </tr>
+      <tr>
+        <td class="no2">2</td>
+        <td class="page">p117 · 第 8 题</td>
+        <td><b>Entschuldigung, wo finde ich …?</b><br>
+          这一题是“给答案，写问句”。6 个答案都用 <b>Entschuldigung, wo ist / wo finde ich …?</b> 开头。写完读一遍，检查冠词是 der / die / das 还是 den。</td>
+        <td>10 分钟</td>
+      </tr>
+      <tr>
+        <td class="no2">3</td>
+        <td class="page">p120 · 第 14 题</td>
+        <td><b>Leipzig. Lesen Sie den Text auf Seite 113 noch einmal.</b><br>
+          5 道选择题，全部来自 p113 课文。先回读课文，再做；每个选项都回原文找依据，不要凭印象。</td>
+        <td>10 分钟</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card homework">
+    <h3>二、练习册（A1 练习与测试）<span class="src">共 7 项 · 约 1 小时 40 分</span></h3>
+    <table class="tabelle">
+      <tr><th style="width:9%">序号</th><th style="width:16%">页码 / 题号</th><th>做什么</th><th style="width:12%">约用时</th></tr>
+      <tr>
+        <td class="no2">4</td>
+        <td class="page">p32 · 第 1 题 a<br>p33 · 第 1 题 b</td>
+        <td><b>Leipzig-Quiz</b><br>
+          a) 读五段莱比锡介绍，把图片 a–e 对上（e 已经填好）。<br>
+          b) 回读这五段，做 8 道选择题。先标出每段的关键词（人名、年份、地点），再选。</td>
+        <td>20 分钟</td>
+      </tr>
+      <tr>
+        <td class="no2">5</td>
+        <td class="page">p36 · 第 6 题</td>
+        <td><b>An der Information im Goethe-Institut</b><br>
+          看楼层图，补 6 个回答。答案用 <b>in der … Etage / im Erdgeschoss</b>，需要时加 <b>links / rechts</b>。</td>
+        <td>10 分钟</td>
+      </tr>
+      <tr>
+        <td class="no2">6</td>
+        <td class="page">p37 · 第 9 题<br>a + b</td>
+        <td><b>In einer Sprachschule</b><br>
+          a) 填方位介词 <b>in / neben / unter / zwischen</b>，注意后面全部第三格。<br>
+          b) 看图，把 a–i 写成房间名（Kursraum、Kantine、Sekretariat …）。</td>
+        <td>15 分钟</td>
+      </tr>
+      <tr>
+        <td class="no2">7</td>
+        <td class="page">p38 · 第 1 题<br>只做 a</td>
+        <td><b>Danas Terminkalender</b><br>
+          从词库里选动词填空，只做 a。注意动词按主语变位，情态动词和可分动词的位置别弄错。</td>
+        <td>10 分钟</td>
+      </tr>
+      <tr>
+        <td class="no2">8</td>
+        <td class="page">p39 · 第 3 题<br>a + b</td>
+        <td><b>Wohnungsanzeigen</b><br>
+          a) 把缩写和全称连线：OG、EG、Zi.、qm、NK、ZH、BK …<br>
+          b) 读三个人的需求，从四套房子里各选一套，写字母。</td>
+        <td>15 分钟</td>
+      </tr>
+      <tr>
+        <td class="no2">9</td>
+        <td class="page">p111 · 第 1、2、3 题</td>
+        <td><b>Test 6 Orientierung（前三题）</b><br>
+          第 1 题：Camilla 和 Markus 的话配对。<br>
+          第 2 题：介词选择（in / bei / mit / zu / am …）。<br>
+          第 3 题：Verlagshaus 楼层图，写 5 个回答。</td>
+        <td>20 分钟</td>
+      </tr>
+      <tr>
+        <td class="no2">10</td>
+        <td class="page">p112 · 第 4、6 题</td>
+        <td><b>第 4 题</b>：办公室物品的位置，选介词短语（auf / unter / vor / neben / hinter / zwischen）。<br>
+          <b>第 6 题</b>：慕尼黑文化活动配对，把 0–5 和 a–f 连起来。</td>
+        <td>10 分钟</td>
+      </tr>
+    </table>
+    <div class="tipp">
+      <b>交作业：</b>做完拍照发我，或下次课带来都行。拍之前检查三件事：① 题号有没有漏；② 德语名词首字母大写了没有；③ 第三格/第四格的冠词有没有标出来。
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7 自检 ================= -->
+<section id="check">
+  <div class="sec-head"><span class="num">07</span><h2>今天做到了吗</h2><span class="sub">打勾，不用发给我</span></div>
+  <div class="card">
+    <ul class="check-list">
+      <li>我能说出图书馆 EG、1–4 层各有什么</li>
+      <li>我能用 <b>Wo ist …?</b> 和 <b>Wo finde ich …?</b> 两种方式问路</li>
+      <li>我知道 <b>finden</b> 后面跟第四格，所以是 <b>den Ausgang</b></li>
+      <li>我能用 <b>In welcher Etage …?</b> 问楼层，并回答 <b>In der zweiten Etage links.</b></li>
+      <li>我能分清 <b>EG</b> 是中国的几楼、<b>1. OG</b> 是中国的几楼</li>
+      <li>我能用 <b>seit + 第三格</b> 说“从 1497 年起”“学了一年德语”</li>
+      <li>我能说出 <b>linke Seite / rechte Seite</b>，并说 <b>Ich sitze an der linken Seite.</b></li>
+      <li>我能区分 <b>stattfinden</b>（物作主语）和 <b>veranstalten</b>（人作主语）</li>
+      <li>我能说出莱比锡的三张名片：巴赫、保时捷、书展</li>
+      <li>我知道作业一共 10 项，并且知道先做哪几项</li>
+    </ul>
+  </div>
+</section>
+
+<div class="footer-note">
+  易梓萌 · 交际德语教程 A1 · 2026 年 12 月 6 日专属练习｜依据课本第 108、109、113 页、课堂板书（2026 12 06）与当天布置的作业整理。作业页码：课本 p115 第 4 题、p117 第 8 题、p120 第 14 题；练习册 p32 第 1 题、p33 第 1 题、p36 第 6 题、p37 第 9 题、p38 第 1 题 a、p39 第 3 题、p111 第 1–3 题、p112 第 4、6 题。答案与解析在每道题下方的“看解析”里。
+</div>
+
+</main>
+
+<div class="progressbar">
+  <span>填空进度</span>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <span id="pct">0 / 0</span>
+</div>
+
+<script>
+(function(){
+  const norm = s => (s||'').toLowerCase()
+    .replace(/\s*\/\s*/g,' ')
+    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+    .replace(/[.,!?;:„“"']/g,'').replace(/\s+/g,' ').trim();
+
+  window.checkGroup = function(btn){
+    const box = btn.closest('.ex') || btn.closest('section') || document;
+    let ok=0,total=0;
+    box.querySelectorAll('input.blank[data-a]').forEach(inp=>{
+      total++;
+      const alts = inp.dataset.a.split('|').map(norm);
+      const v = norm(inp.value);
+      const good = v && alts.includes(v);
+      inp.classList.toggle('ok', !!good);
+      inp.classList.toggle('bad', !good && v.length>0);
+      inp.dataset.good = good ? '1' : '0';
+      if(good) ok++;
+    });
+    const sc = box.querySelector('.score');
+    if(sc) sc.textContent = total ? `答对 ${ok} / ${total}` : '';
+    update();
+  };
+
+  document.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      const grp = opt.closest('.mc');
+      if(!grp || grp.dataset.done) return;
+      const ok = opt.dataset.ok === '1';
+      opt.classList.add(ok ? 'correct' : 'wrong');
+      if(ok){ grp.dataset.done='1'; }
+    });
+  });
+
+  function update(){
+    const all = [...document.querySelectorAll('input.blank[data-a]')];
+    const done = all.filter(i=>i.dataset.good==='1').length;
+    const pct = all.length ? Math.round(done/all.length*100) : 0;
+    document.getElementById('fill').style.width = pct+'%';
+    document.getElementById('pct').textContent = done+' / '+all.length;
+  }
+  document.querySelectorAll('input.blank').forEach(i=>i.addEventListener('input',update));
+  update();
+
+  const inputs=[...document.querySelectorAll('input.blank')];
+  inputs.forEach((inp,idx)=>inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){ e.preventDefault(); const n=inputs[idx+1]; if(n) n.focus(); }
+  }));
+})();
+</script>
+
+<script>
+/* ---- 专属练习接入：口令门 + 点读 ---- */
+var AUDIO = {"Die „Albertina“ ist die Bibliothek der Universität Leipzig. Das Haus in der Beethovenstraße 6 ist alt, aber die Bibliothek ist sehr modern. Viele Studentinnen und Studenten arbeiten in den Lesesälen in der ersten Etage.\n\nDort sind auch die Garderobe und der Ausgang. In der zweiten Etage findet man die Wörterbücher und die Zeitungen. In der dritten Etage gibt es Gruppenarbeitsräume. Oben in der vierten Etage ist die Verwaltung. Hier ist auch das Büro von Frau Salewski. Sie arbeitet von 7.30 bis 16.00 Uhr.\n\nDie Bibliothek hat auch eine Internetseite. Der Katalog ist online. Unten in der „Cafébar“ im Erdgeschoss kann man Kaffee trinken und Sandwiches oder Suppe essen.":"f41f72e3fd2f.mp3","Leipzig ist eine Großstadt mit Tradition. Seit 1497 finden hier Messen statt und seit 1409 gibt es die Leipziger Universität. Viele berühmte Leute waren in Leipzig: Johann Wolfgang von Goethe war hier Student. Der Komponist Richard Wagner war Schüler in der Nikolaischule. Johann Sebastian Bach war Kantor an der Thomaskirche und war Leiter vom Thomanerchor. Der Chor existiert auch heute noch und gibt international Konzerte.\n\nLeipzig ist auch eine Industriestadt. Porsche und BMW produzieren hier Autos. An der Universität studieren Studenten aus der ganzen Welt. Das Stadtzentrum mit Einkaufspassagen, alten Häusern und vielen Restaurants ist für Touristen attraktiv.\n\nMusikfans besuchen die Oper und das Gewandhaus oder ein Konzert von den Prinzen. Bücherfreunde kommen jedes Jahr im März zur Leipziger Buchmesse.\n\nUnd noch ein Tipp: Kommen Sie nach Leipzig mit der Bahn. Der Hauptbahnhof ist ein Shopping-Paradies!":"ebbd2067c4f6.mp3","die Bibliothek":"7480003632f6.mp3","der Lesesaal":"aaf859bede4a.mp3","die Garderobe":"f290c2c1c7cc.mp3","der Ausgang":"eb631d3b224a.mp3","die Verwaltung":"85be724f3d64.mp3","der Gruppenarbeitsraum":"b8fe353aa685.mp3","das Erdgeschoss":"7b5961bb41cc.mp3","die Etage":"0f59b1e81e44.mp3","der Katalog":"2db92696aeff.mp3","die Großstadt":"eb6c98afaf55.mp3","die Messe":"cc41025316a6.mp3","stattfinden":"be58f40b07f7.mp3","berühmt":"2104c394a962.mp3","der Komponist":"f622e345ef7b.mp3","der Kantor":"e6cf92e3041e.mp3","der Chor":"f0a9183fcf1e.mp3","produzieren":"f828b266b5c4.mp3","die Einkaufspassage":"6828c46a1ec6.mp3","die Buchmesse":"07fb86d72f1d.mp3","der Hauptbahnhof":"e40ca9fbe4f6.mp3"};
+var KEY = 'stu_unlock_yizimeng';
+var PASS_HASH = 'b00e0e1d7ff2c226b472653851bb83ae10fe2780297d5a4e9cf637169141b55b';
+var audioEl = null;
+
+function playFile(f){
+  if (!f) return;
+  if (audioEl){ try { audioEl.pause(); } catch(e){} }
+  audioEl = new Audio('audio/yizimeng-1206/' + f);
+  var p = audioEl.play();
+  if (p && p.catch) p.catch(function(){});
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.spk-light');
+  if (b){ playFile(b.dataset.audio); return; }
+  var w = e.target.closest('.wort');
+  if (w){
+    var t = w.textContent.split(/[一-鿿]/)[0].trim();
+    if (AUDIO[t]) playFile(AUDIO[t]);
+  }
+});
+
 function sha256(ascii){
   function rightRotate(value, amount){ return (value >>> amount) | (value << (32 - amount)); }
   var mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
@@ -213,381 +908,8 @@ function sha256(ascii){
   return result;
 }
 
-function esc(s){
-  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-  });
-}
-
-function loadState(){
-  try { return JSON.parse(localStorage.getItem(SAVE) || '{}') || {}; } catch(e){ return {}; }
-}
-var state = loadState();
-state.ans = state.ans || {};
-state.solved = state.solved || {};
-state.checked = state.checked || {};
-state.revealed = state.revealed || {};
-state.order = state.order || {};
-state.cb = state.cb || {};
-function save(){ try { localStorage.setItem(SAVE, JSON.stringify(state)); } catch(e){} }
-
-var audioEl = null;
-function speak(text){
-  if (!text) return;
-  if (audioEl){ try { audioEl.pause(); } catch(e){} audioEl = null; }
-  var f = (DATA.audio || {})[text];
-  if (f){
-    try {
-      audioEl = new Audio('audio/yizimeng-1203/' + f);
-      var p = audioEl.play();
-      if (p && p.catch) p.catch(function(){ audioEl = null; speakTTS(text); });
-      return;
-    } catch(e){}
-  }
-  speakTTS(text);
-}
-function speakTTS(text){
-  if (!('speechSynthesis' in window)) return;
-  try {
-    var synth = window.speechSynthesis;
-    synth.cancel();
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = 'de-DE'; u.rate = .85; u.volume = 1;
-    var vs = synth.getVoices() || [];
-    for (var i = 0; i < vs.length; i++){
-      if (/^de([-_]|$)/i.test(vs[i].lang) || /german|deutsch/i.test(vs[i].name)){
-        u.voice = vs[i]; break;
-      }
-    }
-    setTimeout(function(){ synth.speak(u); }, 60);
-  } catch(e){}
-}
-if ('speechSynthesis' in window){
-  try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = function(){}; } catch(e){}
-}
-
-function norm(s){
-  return String(s == null ? '' : s).trim().toLowerCase()
-    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
-    .replace(/\s+/g,' ');
-}
-
-function isCorrect(item, val){
-  if (val == null) return false;
-  if (item.cs) return String(val).trim() === item.a;
-  return norm(val) === norm(item.a);
-}
-
-function fullSentence(ex, i){
-  var it = ex.items[i];
-  if (it.say) return it.say;
-  var q = String(it.q || '').replace(/\s*\([^)]*\)\s*$/, '');
-  if (q.indexOf('___') >= 0) return q.replace('___', it.a);
-  return it.a;
-}
-
-function hasCJK(s){ return /[一-鿿]/.test(String(s == null ? '' : s)); }
-
-function renderChecklist(){
-  document.getElementById('checklist').innerHTML = DATA.checklist.map(function(t, i){
-    var on = !!state.cb[i];
-    return '<label class="' + (on ? 'done' : '') + '"><input type="checkbox" data-ci="' + i + '"' + (on ? ' checked' : '') + '><span>' + esc(t) + '</span></label>';
-  }).join('');
-}
-
-function renderFill(ex){
-  return '<div class="items">' + ex.items.map(function(it, i){
-    var parts = it.q.split('___');
-    var v = (state.ans[ex.id] && state.ans[ex.id][i]) || '';
-    var say = fullSentence(ex, i);
-    var w = Math.max(90, String(it.a || '').length * 10 + 28);
-    return '<div class="item" data-i="' + i + '">'
-      + '<div class="q">' + esc(parts[0])
-      + '<input class="blank" style="width:' + w + 'px" data-ex="' + ex.id + '" data-i="' + i + '" value="' + esc(v) + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第 ' + (i + 1) + ' 题">'
-      + esc(parts[1] || '')
-      + (it.hint ? '<span class="blank-hint">(' + esc(it.hint) + ')</span>' : '')
-      + (say && !hasCJK(say) ? '<button class="spk" type="button" data-say="' + esc(say) + '" title="朗读">🔊</button>' : '')
-      + '</div><div class="why" data-why="' + i + '">' + esc(it.why) + '</div></div>';
-  }).join('') + '</div>';
-}
-
-function renderChoice(ex){
-  return '<div class="items">' + ex.items.map(function(it, i){
-    var cur = state.ans[ex.id] && state.ans[ex.id][i];
-    var say = fullSentence(ex, i);
-    var qHtml = it.q.indexOf('___') >= 0
-      ? esc(it.q.split('___')[0]) + '<b style="color:var(--gold)">___</b>' + esc(it.q.split('___')[1] || '')
-      : esc(it.q);
-    return '<div class="item" data-i="' + i + '">'
-      + '<div class="q">' + qHtml
-      + (say && !hasCJK(say) ? '<button class="spk" type="button" data-say="' + esc(say) + '" title="朗读">🔊</button>' : '') + '</div>'
-      + '<div class="opts">' + it.opts.map(function(o){
-          return '<button type="button" class="opt' + (cur === o ? ' sel' : '') + '" data-ex="' + ex.id + '" data-i="' + i + '" data-opt="' + esc(o) + '">' + esc(o) + '</button>';
-        }).join('') + '</div>'
-      + '<div class="why" data-why="' + i + '">' + esc(it.why) + '</div></div>';
-  }).join('') + '</div>';
-}
-
-function renderMatch(ex){
-  var solved = state.solved[ex.id] || [];
-  var order = state.order[ex.id];
-  if (!order){
-    order = ex.pairs.map(function(_, i){ return i; });
-    for (var k = order.length - 1; k > 0; k--){
-      var r = Math.floor(Math.random() * (k + 1)), t = order[k]; order[k] = order[r]; order[r] = t;
-    }
-    state.order[ex.id] = order; save();
-  }
-  var left = ex.pairs.map(function(p, i){
-    return '<button type="button" class="mbtn' + (solved.indexOf(i) >= 0 ? ' ok' : '') + '" data-ex="' + ex.id + '" data-side="l" data-pair="' + i + '"' + (solved.indexOf(i) >= 0 ? ' disabled' : '') + '>'
-      + '<span>' + esc(p[0]) + '</span><span class="spk" role="button" tabindex="0" data-say="' + esc(p[0]) + '" title="朗读" style="margin-left:auto">🔊</span></button>';
-  }).join('');
-  var right = order.map(function(i){
-    return '<button type="button" class="mbtn' + (solved.indexOf(i) >= 0 ? ' ok' : '') + '" data-ex="' + ex.id + '" data-side="r" data-pair="' + i + '"' + (solved.indexOf(i) >= 0 ? ' disabled' : '') + '>' + esc(ex.pairs[i][1]) + '</button>';
-  }).join('');
-  return '<div class="items"><div class="match"><div class="mcol">' + left + '</div><div class="mcol">' + right + '</div></div></div>';
-}
-
-function renderGroup(ex, idx){
-  var note = ex.type === 'note';
-  var body = note ? '' : (ex.type === 'fill' ? renderFill(ex) : ex.type === 'choice' ? renderChoice(ex) : renderMatch(ex));
-  var btnCheck = (note || ex.type === 'match') ? '' : '<button class="btn" data-act="check" data-ex="' + ex.id + '">检查本组</button>';
-  var foot = note ? '' : '<div class="ex-foot">' + btnCheck
-    + '<button class="btn ghost" data-act="reveal" data-ex="' + ex.id + '">显示答案</button>'
-    + '<button class="btn ghost" data-act="redo" data-ex="' + ex.id + '">重做</button>'
-    + '<span class="score" id="score-' + ex.id + '"></span></div>';
-  return '<section class="ex" id="ex-' + ex.id + '">'
-    + '<div class="ex-head"><div class="ex-num">' + (idx + 1) + '</div><h2>' + esc(ex.title) + '</h2><span class="ex-tag">' + esc(ex.tag) + '</span></div>'
-    + '<div class="ex-tip">' + esc(ex.tip) + '</div>'
-    + (ex.link ? '<a class="ex-link" href="' + esc(ex.link.href) + '">' + esc(ex.link.text) + '</a>' : '')
-    + (ex.links ? '<div class="ex-links">' + ex.links.map(function(l){ return '<a class="ex-link" href="' + esc(l.href) + '">' + esc(l.text) + '</a>'; }).join('') + '</div>' : '')
-    + (ex.text ? '<div class="ex-text">' + esc(ex.text) + (note ? '' : ' <button class="spk" type="button" data-say="' + esc(ex.text) + '" title="朗读全文">🔊</button>') + '</div>' : '')
-    + body + foot
-    + '</section>';
-}
-
-function renderExercises(){
-  document.getElementById('exercises').innerHTML = DATA.exercises.map(renderGroup).join('');
-  DATA.exercises.forEach(function(ex){
-    if (ex.type === 'note') return;
-    if (state.checked[ex.id]) checkGroup(ex, true);
-    else if (ex.type === 'match') updateMatchScore(ex);
-    else updateScore(ex, null);
-  });
-}
-
-function markItem(itemEl, good, whyEl){
-  itemEl.classList.remove('ok','bad');
-  itemEl.classList.add(good ? 'ok' : 'bad');
-  if (whyEl){
-    if (good){ whyEl.classList.remove('show','bad'); }
-    else { whyEl.classList.add('show','bad'); }
-  }
-}
-
-function checkGroup(ex, silent){
-  var root = document.getElementById('ex-' + ex.id);
-  if (!root) return;
-  var good = 0, total = 0;
-  if (ex.type === 'fill' || ex.type === 'choice'){
-    ex.items.forEach(function(it, i){
-      var itemEl = root.querySelector('.item[data-i="' + i + '"]');
-      if (!itemEl) return;
-      total++;
-      var val = state.ans[ex.id] && state.ans[ex.id][i];
-      var ok = isCorrect(it, val);
-      if (ok) good++;
-      if (ex.type === 'fill'){
-        var inp = itemEl.querySelector('.blank');
-        if (inp){ inp.classList.remove('ok','bad'); inp.classList.add(ok ? 'ok' : 'bad'); }
-        if (state.revealed[ex.id]) inp.value = it.a;
-      } else {
-        var opts = itemEl.querySelectorAll('.opt');
-        for (var j = 0; j < opts.length; j++){
-          var o = opts[j];
-          o.classList.remove('ok','bad');
-          if (o.dataset.opt === it.a) o.classList.add('ok');
-          else if (o.dataset.opt === val) o.classList.add('bad');
-        }
-      }
-      var why = itemEl.querySelector('.why');
-      markItem(itemEl, ok, why);
-    });
-    state.checked[ex.id] = true;
-    updateScore(ex, good + '/' + total);
-  } else {
-    var solved = state.solved[ex.id] || [];
-    total = ex.pairs.length; good = solved.length;
-    if (good === total) state.checked[ex.id] = true;
-    updateMatchScore(ex);
-  }
-  save(); updateProgress();
-}
-
-function updateScore(ex, text){
-  var el = document.getElementById('score-' + ex.id);
-  if (!el) return;
-  if (text == null){
-    el.textContent = '';
-    return;
-  }
-  var parts = text.split('/');
-  var all = parts.length === 2 && parts[0] === parts[1];
-  el.className = 'score' + (all ? ' all' : '');
-  el.innerHTML = all ? '全对 <b>' + text + '</b>' : '答对 <b>' + text + '</b>';
-}
-
-function updateMatchScore(ex){
-  var el = document.getElementById('score-' + ex.id);
-  if (!el) return;
-  var solved = (state.solved[ex.id] || []).length, total = ex.pairs.length;
-  var all = solved === total;
-  el.className = 'score' + (all ? ' all' : '');
-  el.innerHTML = all ? '全部配对 <b>' + solved + '/' + total + '</b>' : '已配对 <b>' + solved + '/' + total + '</b>';
-}
-
-function revealGroup(ex){
-  var root = document.getElementById('ex-' + ex.id);
-  if (!root) return;
-  state.revealed[ex.id] = true;
-  state.checked[ex.id] = true;
-  if (ex.type === 'fill' || ex.type === 'choice'){
-    state.ans[ex.id] = state.ans[ex.id] || {};
-    ex.items.forEach(function(it, i){
-      state.ans[ex.id][i] = it.a;
-      if (ex.type === 'fill'){
-        var inp = root.querySelector('.blank[data-i="' + i + '"]');
-        if (inp) inp.value = it.a;
-      }
-    });
-    checkGroup(ex);
-    root.querySelectorAll('.why').forEach(function(w){ w.classList.add('show'); w.classList.remove('bad'); });
-  } else {
-    state.solved[ex.id] = ex.pairs.map(function(_, i){ return i; });
-    save();
-    renderExercises();
-  }
-  updateProgress();
-}
-
-function redoGroup(ex){
-  delete state.ans[ex.id];
-  delete state.solved[ex.id];
-  delete state.checked[ex.id];
-  delete state.revealed[ex.id];
-  delete state.order[ex.id];
-  save();
-  renderExercises();
-  updateProgress();
-}
-
-function updateProgress(){
-  var graded = DATA.exercises.filter(function(ex){ return ex.type !== 'note'; });
-  var done = graded.filter(function(ex){
-    if (ex.type === 'match') return (state.solved[ex.id] || []).length === ex.pairs.length;
-    return !!state.checked[ex.id];
-  }).length;
-  document.getElementById('pct').textContent = '已完成 ' + done + ' / ' + graded.length;
-  document.getElementById('pbar').style.width = (done / graded.length * 100) + '%';
-}
-
-/* 事件 */
-document.addEventListener('input', function(e){
-  var inp = e.target.closest('.blank');
-  if (!inp) return;
-  var ex = inp.dataset.ex, i = inp.dataset.i;
-  state.ans[ex] = state.ans[ex] || {};
-  state.ans[ex][i] = inp.value;
-  save();
-  var itemEl = inp.closest('.item');
-  if (itemEl){
-    inp.classList.remove('ok','bad');
-    var why = itemEl.querySelector('.why');
-    if (why){ why.classList.remove('show','bad'); }
-    itemEl.classList.remove('ok','bad');
-  }
-});
-
-document.addEventListener('click', function(e){
-  var spk = e.target.closest('.spk');
-  if (spk){
-    e.preventDefault(); e.stopPropagation();
-    var t = spk.dataset.say;
-    if (t) speak(t);
-    return;
-  }
-  var opt = e.target.closest('.opt');
-  if (opt){
-    var exId = opt.dataset.ex, idx = opt.dataset.i;
-    state.ans[exId] = state.ans[exId] || {};
-    state.ans[exId][idx] = opt.dataset.opt;
-    save();
-    var item = opt.closest('.item');
-    item.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','bad'); });
-    opt.classList.add('sel');
-    var why = item.querySelector('.why');
-    if (why){ why.classList.remove('show','bad'); }
-    item.classList.remove('ok','bad');
-    var ex = DATA.exercises.filter(function(x){ return x.id === exId; })[0];
-    if (ex && state.checked[exId]) checkGroup(ex);
-    return;
-  }
-  var m = e.target.closest('.mbtn');
-  if (m){
-    if (m.disabled) return;
-    var mex = m.dataset.ex, side = m.dataset.side, pair = m.dataset.pair;
-    var ex = DATA.exercises.filter(function(x){ return x.id === mex; })[0];
-    if (!ex) return;
-    var root = document.getElementById('ex-' + mex);
-    if (side === 'l'){
-      root.querySelectorAll('.mbtn[data-side="l"]').forEach(function(b){ b.classList.remove('sel'); });
-      m.classList.add('sel');
-      return;
-    }
-    var sel = root.querySelector('.mbtn[data-side="l"].sel');
-    if (!sel) return;
-    if (sel.dataset.pair === pair){
-      state.solved[mex] = state.solved[mex] || [];
-      if (state.solved[mex].indexOf(Number(pair)) < 0) state.solved[mex].push(Number(pair));
-      save();
-      renderExercises();
-      var s = state.solved[mex].length;
-      if (s === ex.pairs.length){ state.checked[mex] = true; save(); updateProgress(); }
-    } else {
-      m.classList.add('boom'); sel.classList.add('boom');
-      setTimeout(function(){ m.classList.remove('boom'); sel.classList.remove('boom'); sel.classList.remove('sel'); }, 340);
-    }
-    return;
-  }
-  var act = e.target.closest('[data-act]');
-  if (act){
-    var a = act.dataset.act;
-    var ex = DATA.exercises.filter(function(x){ return x.id === act.dataset.ex; })[0];
-    if (!ex) return;
-    if (a === 'check') checkGroup(ex);
-    else if (a === 'reveal') revealGroup(ex);
-    else if (a === 'redo') redoGroup(ex);
-    return;
-  }
-  var cb = e.target.closest('[data-ci]');
-  if (cb){
-    state.cb[cb.dataset.ci] = cb.checked;
-    cb.closest('label').classList.toggle('done', cb.checked);
-    save();
-  }
-});
-
-/* 口令门 */
-function showApp(){
-  document.getElementById('gate').style.display = 'none';
-  document.getElementById('app').style.display = 'block';
-  renderChecklist();
-  renderExercises();
-  updateProgress();
-  if (location.hash){
-    var el = document.getElementById(location.hash.slice(1));
-    if (el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 0);
-  }
+function unlock(){
+  document.body.classList.remove('locked');
 }
 var input = document.getElementById('pw');
 var err = document.getElementById('err');
@@ -597,7 +919,7 @@ function tryUnlock(){
   if (sha256(unescape(encodeURIComponent(v))) === PASS_HASH){
     try { localStorage.setItem(KEY, JSON.stringify({ts: Date.now()})); } catch(e){}
     err.textContent = '';
-    showApp();
+    unlock();
   } else {
     err.textContent = '口令不对，请向老师确认。';
     input.value = ''; input.focus();
@@ -605,15 +927,14 @@ function tryUnlock(){
 }
 document.getElementById('go').addEventListener('click', tryUnlock);
 input.addEventListener('keydown', function(e){ if (e.key === 'Enter') tryUnlock(); });
-document.getElementById('lock').addEventListener('click', function(){
+document.getElementById('lockbtn').addEventListener('click', function(){
   try { localStorage.removeItem(KEY); } catch(e){}
   location.reload();
 });
-
 (function(){
   try {
     var r = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (r && Date.now() - r.ts < 30 * 864e5) showApp();
+    if (r && Date.now() - r.ts < 30 * 864e5) unlock();
   } catch(e){}
 })();
 </script>
