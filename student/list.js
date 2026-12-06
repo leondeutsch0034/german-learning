@@ -11,8 +11,8 @@ window.STUDENT_LINKS = [
     "slug": "yizimeng",
     "name": "易同学",
     "level": "A1",
-    "tagline": "A1 第 1–6 单元 · Termine / Orientierung + 读书百遍",
-    "updated": "2026-12-03"
+    "tagline": "A1 第 1–6 单元 · Orientierung / 问路与方位 + 读书百遍",
+    "updated": "2026-12-06"
   },
   {
     "slug": "lixiangqin",
