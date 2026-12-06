@@ -4,8 +4,8 @@ window.STUDENT_LINKS = [
     "slug": "liaoxin",
     "name": "廖同学",
     "level": "A1",
-    "tagline": "双向介词静三动四 + 练习册 9 组讲评 + 物主冠词",
-    "updated": "2026-11-30"
+    "tagline": "第三单元收尾 + 第四单元开篇 · 房间词 · 文化线八卡",
+    "updated": "2026-12-06"
   },
   {
     "slug": "yizimeng",
