@@ -174,6 +174,15 @@
   window.addEventListener('pagehide', flushBeacon);
 
   /* ── 拉取并合并 ─────────────────────────────────────── */
+  function hasWork(st) {
+    if (!st || typeof st !== 'object') return false;
+    var keys = ['ans', 'solved', 'cb', 'checked', 'revealed', 'v'];
+    for (var i = 0; i < keys.length; i++) {
+      var o = st[keys[i]];
+      if (o && typeof o === 'object' && Object.keys(o).length) return true;
+    }
+    return false;
+  }
   function hydrate(page, state, saveKey, render) {
     if (!state || typeof state !== 'object') return;
     if (!enabled()) { if (render) render(); return; }
@@ -197,8 +206,8 @@
         if (changed && (res.updated || 0) < (state.__ts || 0)) push(page, state, saveKey, metaFor(page, state));
       } else {
         if (!done) { done = true; if (render) render(); }
-        // 首次：把本地已有进度传上去
-        if (state.__ts || Object.keys(state).length) push(page, state, saveKey, metaFor(page, state));
+        // 首次：本地已经有作答才上传（空页面不占记录位）
+        if (hasWork(state)) push(page, state, saveKey, metaFor(page, state));
       }
       release(page);
     }).catch(function () {
