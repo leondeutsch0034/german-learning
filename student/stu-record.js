@@ -119,7 +119,12 @@
       if (D && D.exercises) {
         var total = 0, answered = 0, correct = 0;
         D.exercises.forEach(function (ex) { if (ex && ex.items) total += ex.items.length; });
-        if (state && state.ans) answered = Object.keys(state.ans).length;
+        if (state && state.ans) {
+          Object.keys(state.ans).forEach(function (k) {
+            var o = state.ans[k];
+            answered += (o && typeof o === 'object') ? Object.keys(o).length : 1;
+          });
+        }
         if (state && state.correct && typeof state.correct === 'object') correct = Object.keys(state.correct).length;
         m.total = total; m.answered = answered; m.correct = correct;
       }
