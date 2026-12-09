@@ -51,6 +51,14 @@ body{background:radial-gradient(1200px 600px at 50% -10%,#12264a 0%,#0a1428 60%)
 .item-links a::after{content:" ›";opacity:.7}
 .tag{font-size:.66rem;color:#93c5fd;margin-left:auto;white-space:nowrap}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.recs{display:flex;flex-direction:column;gap:8px}
+.rec{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;background:rgba(255,255,255,.03);border:1px solid rgba(246,211,101,.15);border-radius:12px;padding:11px 14px;transition:.18s}
+.rec:hover{border-color:rgba(246,211,101,.45);background:rgba(246,211,101,.06)}
+.rec-t{font-size:.88rem;font-weight:700;color:#f1f5f9;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec-m{font-size:.72rem;color:#ffe088;white-space:nowrap}
+.rec-d{font-size:.7rem;color:var(--muted);white-space:nowrap}
+.rec-empty{font-size:.8rem;color:var(--muted);padding:10px 2px;line-height:1.7}
+.rec-hint{font-size:.7rem;color:rgba(148,163,184,.6);margin-top:8px;line-height:1.7}
 .foot{margin-top:34px;padding-top:18px;border-top:1px solid rgba(246,211,101,.12);text-align:center;color:rgba(148,163,184,.55);font-size:.74rem;line-height:1.9}
 .foot a{color:var(--gold);text-decoration:none}
 .lockbar{display:flex;justify-content:flex-end;margin-bottom:10px}
@@ -93,6 +101,10 @@ body{background:radial-gradient(1200px 600px at 50% -10%,#12264a 0%,#0a1428 60%)
       <div class="grid" id="history"></div>
     </div>
 
+    <div class="sec-title">练习记录 · 云端保存</div>
+    <div class="recs" id="records"><div class="rec-empty">加载中…</div></div>
+    <div class="rec-hint">打开任意一次作业，做过的题会自动存到云端；换手机、换浏览器再登录也还在，点开就能接着做、核对答案。</div>
+
     <div class="sec-title">每周计划</div>
     <div id="weeks"></div>
 
@@ -106,6 +118,7 @@ body{background:radial-gradient(1200px 600px at 50% -10%,#12264a 0%,#0a1428 60%)
   </div>
 </div>
 
+<script src="stu-record.js"></script>
 <script>
 var D = {"slug":"lixiangqin","name":"李同学","publicName":"李同学","level":"A1","levelLabel":"A1 · 发音专项","tagline":"发音专项：-t · -d · -en 词尾朗读训练","updated":"2026-10-25","goal":"把德语词尾读清楚","redirect":"../?p=lixiangqin&bare=1#lixiangqin","history":[],"weeks":[],"library":[],"passHash":"0816a0ef6c2241c095b80bd9158d0a4a5cc689ab868cdb56ce89c0bde19b06d4"};
 var PASS_HASH = '0816a0ef6c2241c095b80bd9158d0a4a5cc689ab868cdb56ce89c0bde19b06d4';
@@ -216,6 +229,7 @@ function show(){
   document.getElementById('app').style.display = 'block';
   (function(){var tn=document.getElementById('testnote');if(tn&&tn.textContent.trim())tn.hidden=false;})();
   render();
+  if (window.StuRecord) StuRecord.renderList(document.getElementById('records'), D.slug, PASS_HASH);
 }
 
 var input = document.getElementById('pw');

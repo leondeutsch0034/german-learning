@@ -260,6 +260,9 @@ body{background:radial-gradient(1200px 600px at 50% -10%,#12264a 0%,#0a1428 60%)
 .lockbtn:hover{color:var(--gold);border-color:var(--gold)}
 @media(max-width:680px){.rules,.stress,.diag{grid-template-columns:1fr}.npractice{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
 </style>
+<!-- stu-record:config -->
+<script>window.STU_SLUG='liaoxin';window.STU_TOKEN='fc1e4ec93c5818727b0ebdcabe7d7ae673ccbd78690a624767780e87f23586f4';window.STU_PAGE='liaoxin-1124';</script>
+<script src="stu-record.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -480,7 +483,7 @@ function loadState(){
 }
 var state = loadState();
 ['cb','listen','stress','sent','read','inton','gramsolved','gramans'].forEach(function(k){ state[k] = state[k] || (k === 'gramans' ? {} : {}); });
-function save(){ try { localStorage.setItem(SAVE, JSON.stringify(state)); } catch(e){} }
+function save(){ try { localStorage.setItem(SAVE, JSON.stringify(state)); } catch(e){} if (window.StuRecord) StuRecord.push(window.STU_PAGE, state, SAVE); }
 
 var curAudio = null;
 function speak(text){
@@ -1069,6 +1072,30 @@ document.getElementById('playRec').addEventListener('click', function(){
     var r = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (r && Date.now() - r.ts < 30 * 864e5) showApp();
   } catch(e){}
+})();
+</script>
+<!-- stu-record:engine -->
+<script>
+(function(){
+  if (!window.StuRecord) return;
+  var booted = false;
+  function boot(){
+    if (booted) return;
+    var app = document.getElementById('app');
+    if (!app || app.style.display !== 'block') return;
+    booted = true;
+    StuRecord.hydrate(window.STU_PAGE, state, SAVE, function(){ showApp(); });
+  }
+  function later(){ setTimeout(boot, 0); }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.closest && t.closest('#go')) later();
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && e.target && e.target.id === 'pw') later();
+  }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later);
+  else later();
 })();
 </script>
 </body>

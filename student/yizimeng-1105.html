@@ -97,6 +97,9 @@ body{background:radial-gradient(1200px 600px at 50% -10%,#12264a 0%,#0a1428 60%)
 @media(max-width:560px){.wrap{padding:18px 12px 60px}.hero{padding:20px}.ex{padding:14px}.q{font-size:.88rem}.blank{min-width:62px;width:78px}.match{gap:6px}.mbtn{font-size:.8rem;padding:8px}}
 @media print{body{background:#fff;color:#111}.gate,.lockbar,.brand,.ex-foot{display:none}#app{display:block!important}.hero,.ex,.checklist{border-color:#ddd;background:#fff;color:#111}.hero h1,.ex h2,.q,.chip{color:#111}.notice,.ex-tip,.score{color:#444}.why{display:block!important;color:#333;background:#f7f7f7;border-color:#ccc}.blank{background:#fff;color:#111;border-color:#999}.opt,.mbtn{background:#fff;color:#111;border-color:#ccc}}
 </style>
+<!-- stu-record:config -->
+<script>window.STU_SLUG='yizimeng';window.STU_TOKEN='b00e0e1d7ff2c226b472653851bb83ae10fe2780297d5a4e9cf637169141b55b';window.STU_PAGE='yizimeng-1105';</script>
+<script src="stu-record.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -228,7 +231,7 @@ state.checked = state.checked || {};
 state.revealed = state.revealed || {};
 state.order = state.order || {};
 state.cb = state.cb || {};
-function save(){ try { localStorage.setItem(SAVE, JSON.stringify(state)); } catch(e){} }
+function save(){ try { localStorage.setItem(SAVE, JSON.stringify(state)); } catch(e){} if (window.StuRecord) StuRecord.push(window.STU_PAGE, state, SAVE); }
 
 var audioEl = null;
 function speak(text){
@@ -612,6 +615,30 @@ document.getElementById('lock').addEventListener('click', function(){
     var r = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (r && Date.now() - r.ts < 30 * 864e5) showApp();
   } catch(e){}
+})();
+</script>
+<!-- stu-record:engine -->
+<script>
+(function(){
+  if (!window.StuRecord) return;
+  var booted = false;
+  function boot(){
+    if (booted) return;
+    var app = document.getElementById('app');
+    if (!app || app.style.display !== 'block') return;
+    booted = true;
+    StuRecord.hydrate(window.STU_PAGE, state, SAVE, function(){ showApp(); });
+  }
+  function later(){ setTimeout(boot, 0); }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.closest && t.closest('#go')) later();
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && e.target && e.target.id === 'pw') later();
+  }, true);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', later);
+  else later();
 })();
 </script>
 </body>
