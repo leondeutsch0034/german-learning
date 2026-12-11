@@ -38,7 +38,9 @@
 /* 每一页：定宽 100%，吸附；scroll-snap-stop 保证一次只翻一页 */
 .nl-page{flex:0 0 100%;width:100%;min-width:100%;box-sizing:border-box;
   scroll-snap-align:start;scroll-snap-stop:always;
-  position:relative;padding:34px 4px 58px;display:flex;flex-direction:column}
+  position:relative;padding:14px 4px 58px;display:flex;flex-direction:column}
+/* 封面页顶到语言切换下面，别留一大截空白 */
+.nl-pg-cover{padding-top:2px}
 /* 页脚页码，杂志味 */
 .nl-pn{position:absolute;right:4px;bottom:20px;font-size:.68rem;letter-spacing:.22em;
   color:var(--nl-dim2);opacity:.7;font-variant-numeric:tabular-nums}
@@ -117,7 +119,7 @@
 .nl-dot.is-on{background:var(--nl-gold);color:#12244a;border-color:var(--nl-gold)}
 
 /* ── 语言切换（德语 / 英语各一套完整结构）── */
-.nl-langbar{display:flex;gap:8px;margin:0 0 6px;padding-bottom:20px;
+.nl-langbar{--nl-gold:#f6d365;--nl-line:#1e3a5f;display:flex;gap:8px;margin:0 0 4px;padding-bottom:10px;
   border-bottom:1px solid var(--nl-line)}
 .nl-lang{background:transparent;color:#a9bcd6;border:1px solid var(--nl-line);
   border-radius:10px;padding:9px 30px;font:inherit;font-weight:700;font-size:.92rem;
@@ -139,7 +141,8 @@
 .nl-issue.is-on{display:block}
 
 @media(max-width:600px){
-  .nl-page{padding:26px 2px 52px}
+  .nl-page{padding:10px 2px 52px}
+  .nl-pg-cover{padding-top:0}
   .nl-page+.nl-page{border-left:none}
   .nl-line{padding-left:0;margin-bottom:22px}
   .nl-no{position:static;display:block;margin-bottom:4px}
@@ -10966,7 +10969,7 @@
     </div>
   </section>
 
-  <section class="nl-issue is-on" data-ep="99">
+  <section class="nl-issue" data-ep="99">
     <div class="nl-track">
 
       <article class="nl-page nl-pg-cover">
@@ -10995,7 +10998,7 @@
           <span class="nl-lvbadge">A1</span>
           <span class="nl-lvnote">A1 · 最短的句子，零基础也能读</span>
         </div>
-        
+        <div class="nl-audio"><span class="nl-audio-t">🎧 听这一版</span><audio controls preload="none" src="/audio/news/de-99-A1.mp3"></audio></div>
         <div class="nl-body"><div class="nl-line"><span class="nl-no">01</span><p class="nl-de">Mercedes-Benz ist ein großer Auto-Hersteller.</p><p class="nl-zh">奔驰是一家大型汽车制造商。</p></div><div class="nl-line"><span class="nl-no">02</span><p class="nl-de">Die Firma hat Probleme und verdient weniger Geld.</p><p class="nl-zh">公司遇到问题，赚的钱变少了。</p></div><div class="nl-line"><span class="nl-no">03</span><p class="nl-de">Die Mitarbeiter arbeiten normalerweise 35 Stunden pro Woche.</p><p class="nl-zh">员工通常每周工作 35 小时。</p></div><div class="nl-line"><span class="nl-no">04</span><p class="nl-de">Jetzt sollen sie 37,5 Stunden arbeiten.</p><p class="nl-zh">现在他们要工作 37,5 小时。</p></div><div class="nl-line"><span class="nl-no">05</span><p class="nl-de">Sie bekommen aber nicht mehr Geld.</p><p class="nl-zh">但他们不会多拿钱。</p></div><div class="nl-line"><span class="nl-no">06</span><p class="nl-de">Die Mitarbeiter haben Ja gesagt.</p><p class="nl-zh">员工们投了赞成票。</p></div><div class="nl-line"><span class="nl-no">07</span><p class="nl-de">Dafür bleiben alle Fabriken in Deutschland offen.</p><p class="nl-zh">作为交换，德国所有工厂都保留。</p></div><div class="nl-line"><span class="nl-no">08</span><p class="nl-de">Die Firma will viel Geld in die Fabriken investieren.</p><p class="nl-zh">公司想向工厂投入很多钱。</p></div><div class="nl-line"><span class="nl-no">09</span><p class="nl-de">Das gilt bis Ende 2031.</p><p class="nl-zh">这有效到 2031 年底。</p></div><div class="nl-line"><span class="nl-no">10</span><p class="nl-de">Auch die Chefs bekommen weniger Bonus.</p><p class="nl-zh">管理层也少拿奖金。</p></div></div>
         <span class="nl-pn">02 / 08</span>
       </article>
@@ -11074,6 +11077,126 @@
           <span class="nl-w"><b>die Zusatzleistung, die Zusatzleistungen</b>附加福利</span>
           <span class="nl-w"><b>befristet</b>有期限的</span>
           <span class="nl-w"><b>der Gewinn</b>利润</span>
+          </div>
+        </div>
+        <div class="nl-src">Quelle: nachrichtenleicht.de (Deutschlandfunk) · 2026-12-10 · 2026-12-10<br>
+        本条为自主改写，仅取新闻事实，非逐句翻译。</div>
+        <span class="nl-pn">08 / 08</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="nl-issue is-on" data-ep="100">
+    <div class="nl-track">
+
+      <article class="nl-page nl-pg-cover">
+        <div class="nl-hero" style="background-image:url('news/og/src/100.jpg')">
+          <div class="nl-hero-txt">
+            <div class="nl-hook">2030 年起<br>不反对就捐</div>
+            <div class="nl-hook-sub">德国器官捐献从「主动说愿意」改成「不吭声就算同意」</div>
+          </div>
+        </div>
+        <div class="nl-kicker">DEUTSCHE NACHRICHTEN · NACH NIVEAU</div>
+        <h1 class="nl-cover-de">Bundestag beschließt Widerspruchslösung bei der Organspende</h1>
+        <div class="nl-cover-zh">德国器官捐献新规：2030 年起默认同意，除非本人反对</div>
+        <div class="nl-meta">
+          <span class="k">第 100 期</span>
+          <span>2026-12-10</span>
+          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-10</span>
+          <span>A1 · A2 · B1 · B2 · C1 · C2</span>
+        </div>
+        <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
+        <a class="nl-theme" href="/theme/organspende_widerspruch.html">🧵 相关内容及周边知识 →</a>
+        <span class="nl-pn">01 / 08</span>
+      </article>
+
+      <article class="nl-page" data-lv="A1">
+        <div class="nl-lvhead">
+          <span class="nl-lvbadge">A1</span>
+          <span class="nl-lvnote">A1 · 最短的句子，零基础也能读</span>
+        </div>
+        
+        <div class="nl-body"><div class="nl-line"><span class="nl-no">01</span><p class="nl-de">Der Bundestag hat ein neues Gesetz für Organspenden gemacht.</p><p class="nl-zh">联邦议院通过了器官捐献的新法律。</p></div><div class="nl-line"><span class="nl-no">02</span><p class="nl-de">Ab dem Jahr 2030 sind alle Erwachsenen mögliche Organspender.</p><p class="nl-zh">从 2030 年起，所有成年人都是潜在的器官捐献者。</p></div><div class="nl-line"><span class="nl-no">03</span><p class="nl-de">Das heißt: Man muss nicht mehr Ja sagen.</p><p class="nl-zh">也就是说：人们不必再主动说「愿意」。</p></div><div class="nl-line"><span class="nl-no">04</span><p class="nl-de">Man muss Nein sagen, wenn man das nicht will.</p><p class="nl-zh">如果不想捐，就必须说「不」。</p></div><div class="nl-line"><span class="nl-no">05</span><p class="nl-de">Viele kranke Menschen warten auf ein neues Organ.</p><p class="nl-zh">很多病人等待一个新的器官。</p></div><div class="nl-line"><span class="nl-no">06</span><p class="nl-de">Ein Organ ist zum Beispiel das Herz oder die Niere.</p><p class="nl-zh">器官比如心脏或肾脏。</p></div><div class="nl-line"><span class="nl-no">07</span><p class="nl-de">Wer nicht widerspricht, ist dann ein Spender.</p><p class="nl-zh">谁不反对，那时就是捐献者。</p></div><div class="nl-line"><span class="nl-no">08</span><p class="nl-de">Man kann seinen Widerspruch aufschreiben.</p><p class="nl-zh">人们可以把自己的反对意见写下来。</p></div><div class="nl-line"><span class="nl-no">09</span><p class="nl-de">Viele Menschen finden die neue Regel gut.</p><p class="nl-zh">很多人觉得新规好。</p></div><div class="nl-line"><span class="nl-no">10</span><p class="nl-de">Andere Menschen finden die neue Regel nicht gut.</p><p class="nl-zh">另一些人觉得新规不好。</p></div><div class="nl-line"><span class="nl-no">11</span><p class="nl-de">Der Bundestag hat am 9. Dezember abgestimmt.</p><p class="nl-zh">联邦议院在 12 月 9 日进行了表决。</p></div></div>
+        <span class="nl-pn">02 / 08</span>
+      </article>
+
+      <article class="nl-page" data-lv="A2">
+        <div class="nl-lvhead">
+          <span class="nl-lvbadge">A2</span>
+          <span class="nl-lvnote">A2 · 完整短句，加了连接词</span>
+        </div>
+        <div class="nl-audio"><span class="nl-audio-t">🎧 听这一版</span><audio controls preload="none" src="/audio/news/de-100-A2.mp3"></audio></div>
+        <div class="nl-body"><div class="nl-line"><span class="nl-no">01</span><p class="nl-de">Der Bundestag hat am 9. Dezember 2026 über die Organspende abgestimmt.</p><p class="nl-zh">联邦议院于 2026 年 12 月 9 日就器官捐献进行了表决。</p></div><div class="nl-line"><span class="nl-no">02</span><p class="nl-de">355 Abgeordnete haben Ja gesagt, 211 haben Nein gesagt.</p><p class="nl-zh">355 名议员投了赞成票，211 名投了反对票。</p></div><div class="nl-line"><span class="nl-no">03</span><p class="nl-de">Ab dem 1. Januar 2030 gilt die neue Widerspruchslösung.</p><p class="nl-zh">从 2030 年 1 月 1 日起，新的「反对规则」生效。</p></div><div class="nl-line"><span class="nl-no">04</span><p class="nl-de">Dann ist jeder einwilligungsfähige Erwachsene ein möglicher Organspender.</p><p class="nl-zh">届时，每位有能力表达意愿的成年人都是潜在的器官捐献者。</p></div><div class="nl-line"><span class="nl-no">05</span><p class="nl-de">Das gilt aber nur, wenn die Person zu Lebzeiten nicht widersprochen hat.</p><p class="nl-zh">但这只适用于生前没有明确表示反对的人。</p></div><div class="nl-line"><span class="nl-no">06</span><p class="nl-de">Bisher musste man ausdrücklich Ja sagen, zum Beispiel mit einem Organspendeausweis.</p><p class="nl-zh">此前必须明确表示同意，比如通过器官捐献卡。</p></div><div class="nl-line"><span class="nl-no">07</span><p class="nl-de">Wer Nein sagen will, kann das im Organspende-Register aufschreiben.</p><p class="nl-zh">想说不的人，可以在器官捐献登记册里写明。</p></div><div class="nl-line"><span class="nl-no">08</span><p class="nl-de">Im letzten Jahr sind 633 Menschen gestorben, weil sie kein Organ bekommen haben.</p><p class="nl-zh">去年有 633 人因为没等到器官而去世。</p></div><div class="nl-line"><span class="nl-no">09</span><p class="nl-de">Rund 8.000 Menschen stehen auf der Warteliste.</p><p class="nl-zh">大约 8000 人在等待名单上。</p></div><div class="nl-line"><span class="nl-no">10</span><p class="nl-de">Patientenschützer kritisieren das neue Gesetz.</p><p class="nl-zh">患者保护组织批评这项新法律。</p></div></div>
+        <span class="nl-pn">03 / 08</span>
+      </article>
+
+      <article class="nl-page" data-lv="B1">
+        <div class="nl-lvhead">
+          <span class="nl-lvbadge">B1</span>
+          <span class="nl-lvnote">B1 · 完整新闻报道的写法</span>
+        </div>
+        <div class="nl-audio"><span class="nl-audio-t">🎧 听这一版</span><audio controls preload="none" src="/audio/news/de-100-B1.mp3"></audio></div>
+        <div class="nl-body"><div class="nl-line"><span class="nl-no">01</span><p class="nl-de">Der Bundestag hat die Widerspruchslösung mit 355 zu 211 Stimmen beschlossen.</p><p class="nl-zh">联邦议院以 355 票对 211 票通过了反对规则。</p></div><div class="nl-line"><span class="nl-no">02</span><p class="nl-de">Bei der Abstimmung gab es keinen Fraktionszwang; die Abgeordneten entschieden nach ihrem Gewissen.</p><p class="nl-zh">表决时没有党团纪律约束，议员们按良心做决定。</p></div><div class="nl-line"><span class="nl-no">03</span><p class="nl-de">Ab 2030 gilt jeder einwilligungsfähige Erwachsene als potenzieller Organspender, sofern er nicht ausdrücklich widersprochen hat.</p><p class="nl-zh">从 2030 年起，每位有能力表达意愿的成年人只要没有明确反对，就被视为潜在的器官捐献者。</p></div><div class="nl-line"><span class="nl-no">04</span><p class="nl-de">Der Widerspruch kann jederzeit im Organspende-Register oder auf dem Organspendeausweis festgehalten werden.</p><p class="nl-zh">反对意见可以随时记录在器官捐献登记册或器官捐献卡上。</p></div><div class="nl-line"><span class="nl-no">05</span><p class="nl-de">Befürworter erhoffen sich mehr Spenderorgane, weil sich viele Menschen bisher nicht entschieden haben.</p><p class="nl-zh">支持者希望获得更多捐献器官，因为此前很多人没有做出决定。</p></div><div class="nl-line"><span class="nl-no">06</span><p class="nl-de">Gegner halten es für falsch, Schweigen als Zustimmung zu werten.</p><p class="nl-zh">反对者认为把沉默当作同意是错误的。</p></div><div class="nl-line"><span class="nl-no">07</span><p class="nl-de">Der Patientenschützer Eugen Brysch sagte, der Staat dürfe nicht über den Körper der Menschen entscheiden.</p><p class="nl-zh">患者保护人士欧根·布里施说，国家不该替人决定身体的事。</p></div><div class="nl-line"><span class="nl-no">08</span><p class="nl-de">Bis 2030 soll eine Informationskampagne die Bevölkerung aufklären.</p><p class="nl-zh">到 2030 年之前，将通过一场宣传行动向公众说明。</p></div><div class="nl-line"><span class="nl-no">09</span><p class="nl-de">Für das Jahr 2028 ist eine Übergangsregelung vorgesehen.</p><p class="nl-zh">2028 年安排了过渡性规定。</p></div><div class="nl-line"><span class="nl-no">10</span><p class="nl-de">Gesundheitsminister Carsten Linnemann nannte 633 Todesfälle auf der Warteliste im vergangenen Jahr.</p><p class="nl-zh">卫生部长卡尔斯滕·林内曼提到去年等待名单上有 633 人死亡。</p></div></div>
+        <span class="nl-pn">04 / 08</span>
+      </article>
+
+      <article class="nl-page" data-lv="B2">
+        <div class="nl-lvhead">
+          <span class="nl-lvbadge">B2</span>
+          <span class="nl-lvnote">B2 · 书面语的复杂结构（被动、分词定语、名词化）</span>
+        </div>
+        <div class="nl-audio"><span class="nl-audio-t">🎧 听这一版</span><audio controls preload="none" src="/audio/news/de-100-B2.mp3"></audio></div>
+        <div class="nl-body"><div class="nl-line"><span class="nl-no">01</span><p class="nl-de">Mit der beschlossenen Widerspruchsregelung kehrt sich die bisherige Logik um: Nicht mehr die Zustimmung, sondern der Widerspruch entscheidet über eine mögliche Organspende.</p><p class="nl-zh">随着反对规则获得通过，原有逻辑被颠倒过来：决定是否可能捐献的不再是同意，而是反对。</p></div><div class="nl-line"><span class="nl-no">02</span><p class="nl-de">Der Beschluss fiel fraktionsübergreifend und ohne Fraktionszwang; 355 Abgeordnete stimmten zu, 211 lehnten ab, 14 enthielten sich.</p><p class="nl-zh">这项决议跨党派作出，且没有党团纪律约束；355 名议员赞成，211 名反对，14 名弃权。</p></div><div class="nl-line"><span class="nl-no">03</span><p class="nl-de">Die Regelung tritt erst am 1. Januar 2030 in Kraft; bis dahin gilt weiterhin das Erfordernis einer ausdrücklichen Zustimmung.</p><p class="nl-zh">该规则要到 2030 年 1 月 1 日才生效；在此之前仍需明确表示同意。</p></div><div class="nl-line"><span class="nl-no">04</span><p class="nl-de">Minderjährige und nicht einwilligungsfähige Personen bleiben von der Neuregelung ausgenommen; für sie gelten weiterhin besondere Schutzvorschriften.</p><p class="nl-zh">未成年人和无能力表达意愿者不受新规影响，仍适用特别的保护规定。</p></div><div class="nl-line"><span class="nl-no">05</span><p class="nl-de">Kritiker bezweifeln, dass eine automatische Spender-Eigenschaft dem Recht auf Selbstbestimmung gerecht wird, da viele Menschen aus Unwissenheit nicht widersprechen würden.</p><p class="nl-zh">批评者怀疑，自动成为捐献者是否符合自主决定权，因为很多人会因不了解而不去反对。</p></div><div class="nl-line"><span class="nl-no">06</span><p class="nl-de">Befürworter verweisen auf den anhaltenden Organmangel und darauf, dass jährlich Hunderte Menschen auf der Warteliste sterben.</p><p class="nl-zh">支持者指出器官长期短缺，每年有数百人在等待名单上去世。</p></div></div>
+        <span class="nl-pn">05 / 08</span>
+      </article>
+
+      <article class="nl-page" data-lv="C1">
+        <div class="nl-lvhead">
+          <span class="nl-lvbadge">C1</span>
+          <span class="nl-lvnote">C1 · 长句、名词化，报刊评论的笔法</span>
+        </div>
+        <div class="nl-audio"><span class="nl-audio-t">🎧 听这一版</span><audio controls preload="none" src="/audio/news/de-100-C1.mp3"></audio></div>
+        <div class="nl-body"><div class="nl-line"><span class="nl-no">01</span><p class="nl-de">Nach jahrelanger Debatte hat der Bundestag am 9. Dezember 2026 die Einführung der Widerspruchslösung bei der Organspende beschlossen – ein Paradigmenwechsel, der die Beweislast vom Spender auf den Nicht-Spender verschiebt.</p><p class="nl-zh">经过多年辩论，联邦议院于 2026 年 12 月 9 日通过引入器官捐献的反对规则——这是一次范式转变，把举证责任从捐献者转向不捐献者。</p></div><div class="nl-line"><span class="nl-no">02</span><p class="nl-de">Künftig gilt grundsätzlich jeder einwilligungsfähige Erwachsene als potenzieller Organspender, solange er zu Lebzeiten nicht ausdrücklich Widerspruch eingelegt hat; die bisherige Zustimmungslösung wird damit zum 1. Januar 2030 abgelöst.</p><p class="nl-zh">今后，凡是生前没有明确提出反对的有能力表达意愿的成年人，原则上都被视为潜在器官捐献者；现行同意规则将于 2030 年 1 月 1 日被取代。</p></div><div class="nl-line"><span class="nl-no">03</span><p class="nl-de">Befürworter argumentieren, die bisherigen Aufklärungskampagnen hätten den Organmangel nicht beheben können; allein im vergangenen Jahr seien 633 Menschen auf der Warteliste gestorben.</p><p class="nl-zh">支持者主张，此前的宣传行动未能解决器官短缺；仅去年就有 633 人在等待名单上去世。</p></div><div class="nl-line"><span class="nl-no">04</span><p class="nl-de">Patientenschützer hingegen halten den Beschluss für einen Eingriff in das Selbstbestimmungsrecht: Schweigen dürfe nicht als Einverständnis gedeutet werden, zumal viele Menschen die Regelung nicht kennen dürften.</p><p class="nl-zh">患者保护组织则认为该决议侵犯了自主决定权：沉默不应被解读为同意，何况很多人可能并不了解这项规定。</p></div><div class="nl-line"><span class="nl-no">05</span><p class="nl-de">Mit der für 2028 vorgesehenen Übergangsregelung und einer breit angelegten Informationskampagne will der Gesetzgeber sicherstellen, dass die Neuregelung nicht auf Unwissenheit, sondern auf einer bewussten Entscheidung beruht.</p><p class="nl-zh">立法者希望通过 2028 年的过渡安排和一场广泛的宣传行动，确保新规建立在有意识的决定而非无知之上。</p></div></div>
+        <span class="nl-pn">06 / 08</span>
+      </article>
+
+      <article class="nl-page" data-lv="C2">
+        <div class="nl-lvhead">
+          <span class="nl-lvbadge">C2</span>
+          <span class="nl-lvnote">C2 · 接近母语者，正式书面语与高密度信息</span>
+        </div>
+        <div class="nl-audio"><span class="nl-audio-t">🎧 听这一版</span><audio controls preload="none" src="/audio/news/de-100-C2.mp3"></audio></div>
+        <div class="nl-body"><div class="nl-line"><span class="nl-no">01</span><p class="nl-de">Der am Mittwoch im Bundestag gefasste Beschluss, die Organspende künftig nach dem Prinzip der Widerspruchslösung zu regeln, markiert einen der weitreichendsten Eingriffe des Gesetzgebers in Fragen der körperlichen Selbstbestimmung der vergangenen Jahre.</p><p class="nl-zh">联邦议院周三通过的今后按反对规则管理器官捐献的决议，是近年来立法者在身体自主问题上最深远的一次介入。</p></div><div class="nl-line"><span class="nl-no">02</span><p class="nl-de">Dass die Entscheidung bei aufgehobenem Fraktionszwang mit 355 zu 211 Stimmen bei 14 Enthaltungen zustande kam, unterstreicht den Charakter einer Gewissensfrage, die quer zu den üblichen Lagern verlief.</p><p class="nl-zh">在取消党团纪律的情况下，该决定以 355 对 211 票、14 票弃权作出，凸显其作为良心问题的性质——它跨越了惯常的阵营。</p></div><div class="nl-line"><span class="nl-no">03</span><p class="nl-de">Die Neuregelung, die zum 1. Januar 2030 in Kraft treten soll, kehrt das bisher geltende Prinzip um: Wer nicht ausdrücklich widersprochen hat, gilt als Spender – ein Schritt, den Befürworter als Beitrag zur Behebung des chronischen Organmangels begrüßen.</p><p class="nl-zh">定于 2030 年 1 月 1 日生效的新规颠倒了现行原则：没有明确反对的人被视为捐献者——支持者称赞这是缓解长期器官短缺的一步。</p></div><div class="nl-line"><span class="nl-no">04</span><p class="nl-de">Skeptiker halten dem entgegen, dass die Gleichsetzung von Schweigen und Zustimmung dem Grundsatz informierter Selbstbestimmung widerspreche und insbesondere bildungsferne oder sprachlich benachteiligte Bevölkerungsgruppen benachteiligen könne.</p><p class="nl-zh">怀疑者反驳说，把沉默等同于同意违背了知情自主的原则，尤其可能不利于受教育程度较低或语言上处于劣势的群体。</p></div><div class="nl-line"><span class="nl-no">05</span><p class="nl-de">Ob die erhoffte Entlastung der Wartelisten eintritt, wird nicht zuletzt davon abhängen, ob die angekündigte Informationskampagne und die Übergangsregelung bis 2028 das Wissen über Widerspruchsmöglichkeiten tatsächlich in der Breite verankern.</p><p class="nl-zh">等待名单能否如其所愿地得到缓解，关键之一在于所宣布的宣传行动和 2028 年前的过渡安排能否真正让广大公众了解提出反对的途径。</p></div></div>
+        <span class="nl-pn">07 / 08</span>
+      </article>
+
+      <article class="nl-page nl-pg-words">
+        <div class="nl-words">
+          <h3>生词表 · Wortschatz</h3>
+          <div class="nl-wgrid">
+          <span class="nl-w"><b>die Organspende</b>器官捐献</span>
+          <span class="nl-w"><b>der Organspender, die Organspender</b>器官捐献者</span>
+          <span class="nl-w"><b>das Organ, die Organe</b>器官</span>
+          <span class="nl-w"><b>die Widerspruchslösung</b>反对规则（不反对即视为同意）</span>
+          <span class="nl-w"><b>der Widerspruch</b>反对、异议</span>
+          <span class="nl-w"><b>widersprechen</b>提出反对</span>
+          <span class="nl-w"><b>die Zustimmung</b>同意</span>
+          <span class="nl-w"><b>zustimmen</b>同意</span>
+          <span class="nl-w"><b>der Bundestag</b>联邦议院</span>
+          <span class="nl-w"><b>die Abstimmung</b>表决</span>
+          <span class="nl-w"><b>der Fraktionszwang</b>党团纪律约束</span>
+          <span class="nl-w"><b>die Mehrheit</b>多数</span>
+          <span class="nl-w"><b>das Gesetz</b>法律</span>
+          <span class="nl-w"><b>in Kraft treten</b>生效</span>
+          <span class="nl-w"><b>der Empfänger, die Empfänger</b>接受者（这里指接受器官者）</span>
+          <span class="nl-w"><b>die Warteliste</b>等待名单</span>
+          <span class="nl-w"><b>die Transplantation</b>移植</span>
+          <span class="nl-w"><b>der Hirntod</b>脑死亡</span>
+          <span class="nl-w"><b>der Organspendeausweis</b>器官捐献卡</span>
+          <span class="nl-w"><b>das Register</b>登记册</span>
+          <span class="nl-w"><b>einwilligungsfähig</b>有能力表达意愿的</span>
+          <span class="nl-w"><b>die Selbstbestimmung</b>自主决定</span>
+          <span class="nl-w"><b>die Aufklärung</b>说明、宣传教育</span>
           </div>
         </div>
         <div class="nl-src">Quelle: nachrichtenleicht.de (Deutschlandfunk) · 2026-12-10 · 2026-12-10<br>
@@ -11287,7 +11410,8 @@
         <option value="96">第 96 期 · 德国融入调查：工作最顺，学校最卡，租房最难</option>
         <option value="97">第 97 期 · 德国孩子写作业：83% 的 10–18 岁已经在用 AI</option>
         <option value="98">第 98 期 · AfD 新政府要改学校：残障孩子单独上课，合法吗？</option>
-        <option value="99" selected>第 99 期 · 奔驰每周多干 2,5 小时：换来工厂不关到 2031 年</option>
+        <option value="99">第 99 期 · 奔驰每周多干 2,5 小时：换来工厂不关到 2031 年</option>
+        <option value="100" selected>第 100 期 · 德国器官捐献新规：2030 年起默认同意，除非本人反对</option>
         <option value="x1">加读 01 · 澳大利亚海军营救横渡太平洋的划船者</option>
       </select>
       <div class="nl-ctl">
@@ -19397,7 +19521,7 @@
     </div>
   </section>
 
-  <section class="nl-issue is-on" data-ep="99">
+  <section class="nl-issue" data-ep="99">
     <div class="nl-track">
 
       <article class="nl-page nl-pg-cover">
@@ -19476,6 +19600,87 @@
           </div>
         </div>
         <div class="nl-src">Quelle: nachrichtenleicht.de (Deutschlandfunk) / tagesschau, IG Metall（自主改写） · 2026-12-10<br>
+        本条为自主改写，仅取新闻事实，非逐句翻译。</div>
+        <span class="nl-pn">05 / 05</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="nl-issue is-on" data-ep="100">
+    <div class="nl-track">
+
+      <article class="nl-page nl-pg-cover">
+        <div class="nl-hero" style="background-image:url('news/og/src/100.jpg')">
+          <div class="nl-hero-txt">
+            <div class="nl-hook">2030 年起<br>不反对就捐</div>
+            <div class="nl-hook-sub">德国器官捐献从「主动说愿意」改成「不吭声就算同意」</div>
+          </div>
+        </div>
+        <div class="nl-kicker">ENGLISH NEWS · NACH NIVEAU</div>
+        <h1 class="nl-cover-de">Germany Switches to Opt-Out Organ Donation from 2030</h1>
+        <div class="nl-cover-zh">德国器官捐献新规：2030 年起默认同意，除非本人反对</div>
+        <div class="nl-meta">
+          <span class="k">第 100 期</span>
+          <span>2026-12-10</span>
+          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, Deutschlandfunk, Ärzteblatt（自主改写）</span>
+          <span>A2 · B1 · B2</span>
+        </div>
+        <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
+        <a class="nl-theme" href="/theme/organspende_widerspruch.html">🧵 相关内容及周边知识 →</a>
+        <span class="nl-pn">01 / 05</span>
+      </article>
+
+      <article class="nl-page" data-lv="A2">
+        <div class="nl-lvhead">
+          <span class="nl-lvbadge">A2</span>
+          <span class="nl-lvnote">A2 · 短句为主，最常用的词</span>
+        </div>
+        <div class="nl-audio"><span class="nl-audio-t">🎧 听这一版</span><audio controls preload="none" src="/audio/news/en-100-A2.mp3"></audio></div>
+        <div class="nl-body"><div class="nl-line"><span class="nl-no">01</span><p class="nl-de">The German parliament has passed a new law on organ donation. <button class="nl-say" type="button" aria-label="读这一句" data-say="The German parliament has passed a new law on organ donation." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">德国议会通过了器官捐献的新法律。</p></div><div class="nl-line"><span class="nl-no">02</span><p class="nl-de">From 2030, every adult is a possible organ donor by default. <button class="nl-say" type="button" aria-label="读这一句" data-say="From 2030, every adult is a possible organ donor by default." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">从 2030 年起，每个成年人默认都是潜在的器官捐献者。</p></div><div class="nl-line"><span class="nl-no">03</span><p class="nl-de">People do not have to say yes anymore. <button class="nl-say" type="button" aria-label="读这一句" data-say="People do not have to say yes anymore." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">人们不必再主动说「愿意」。</p></div><div class="nl-line"><span class="nl-no">04</span><p class="nl-de">If you do not want to donate, you must say no. <button class="nl-say" type="button" aria-label="读这一句" data-say="If you do not want to donate, you must say no." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">如果不想捐献，就必须说「不」。</p></div><div class="nl-line"><span class="nl-no">05</span><p class="nl-de">Many sick people are waiting for a new organ. <button class="nl-say" type="button" aria-label="读这一句" data-say="Many sick people are waiting for a new organ." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">很多病人等待一个新的器官。</p></div><div class="nl-line"><span class="nl-no">06</span><p class="nl-de">An organ can be a heart or a kidney. <button class="nl-say" type="button" aria-label="读这一句" data-say="An organ can be a heart or a kidney." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">器官可以是心脏或肾脏。</p></div><div class="nl-line"><span class="nl-no">07</span><p class="nl-de">The vote was on 9 December. <button class="nl-say" type="button" aria-label="读这一句" data-say="The vote was on 9 December." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">表决是在 12 月 9 日。</p></div><div class="nl-line"><span class="nl-no">08</span><p class="nl-de">You can write down your objection in a register. <button class="nl-say" type="button" aria-label="读这一句" data-say="You can write down your objection in a register." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">你可以把反对意见写在登记册里。</p></div></div>
+        <span class="nl-pn">02 / 05</span>
+      </article>
+
+      <article class="nl-page" data-lv="B1">
+        <div class="nl-lvhead">
+          <span class="nl-lvbadge">B1</span>
+          <span class="nl-lvnote">B1 · 完整句子，加了连接词和从句</span>
+        </div>
+        <div class="nl-audio"><span class="nl-audio-t">🎧 听这一版</span><audio controls preload="none" src="/audio/news/en-100-B1.mp3"></audio></div>
+        <div class="nl-body"><div class="nl-line"><span class="nl-no">01</span><p class="nl-de">The Bundestag passed the opt-out rule with 355 votes to 211. <button class="nl-say" type="button" aria-label="读这一句" data-say="The Bundestag passed the opt-out rule with 355 votes to 211." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">联邦议院以 355 票对 211 票通过了「不反对即同意」规则。</p></div><div class="nl-line"><span class="nl-no">02</span><p class="nl-de">There was no party whip, so MPs voted according to their conscience. <button class="nl-say" type="button" aria-label="读这一句" data-say="There was no party whip, so MPs voted according to their conscience." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">没有党团纪律约束，议员按良心投票。</p></div><div class="nl-line"><span class="nl-no">03</span><p class="nl-de">From 2030, an adult counts as a possible donor unless they have objected. <button class="nl-say" type="button" aria-label="读这一句" data-say="From 2030, an adult counts as a possible donor unless they have objected." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">从 2030 年起，成年人只要没有反对，就被视为可能的捐献者。</p></div><div class="nl-line"><span class="nl-no">04</span><p class="nl-de">People can record their objection in the organ donation register at any time. <button class="nl-say" type="button" aria-label="读这一句" data-say="People can record their objection in the organ donation register at any time." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">人们可以随时在器官捐献登记册中记录反对意见。</p></div><div class="nl-line"><span class="nl-no">05</span><p class="nl-de">Supporters hope the new rule will lead to more donor organs. <button class="nl-say" type="button" aria-label="读这一句" data-say="Supporters hope the new rule will lead to more donor organs." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">支持者希望新规能带来更多捐献器官。</p></div><div class="nl-line"><span class="nl-no">06</span><p class="nl-de">Critics say silence should not be treated as consent. <button class="nl-say" type="button" aria-label="读这一句" data-say="Critics say silence should not be treated as consent." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">批评者说，沉默不应被当作同意。</p></div><div class="nl-line"><span class="nl-no">07</span><p class="nl-de">633 people died on the waiting list last year. <button class="nl-say" type="button" aria-label="读这一句" data-say="633 people died on the waiting list last year." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">去年有 633 人在等待名单上去世。</p></div><div class="nl-line"><span class="nl-no">08</span><p class="nl-de">About 8,000 people are currently waiting for an organ. <button class="nl-say" type="button" aria-label="读这一句" data-say="About 8,000 people are currently waiting for an organ." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">目前约有 8000 人在等待器官。</p></div></div>
+        <span class="nl-pn">03 / 05</span>
+      </article>
+
+      <article class="nl-page" data-lv="B2">
+        <div class="nl-lvhead">
+          <span class="nl-lvbadge">B2</span>
+          <span class="nl-lvnote">B2 · 书面表达（被动、分词短语、名词化）</span>
+        </div>
+        <div class="nl-audio"><span class="nl-audio-t">🎧 听这一版</span><audio controls preload="none" src="/audio/news/en-100-B2.mp3"></audio></div>
+        <div class="nl-body"><div class="nl-line"><span class="nl-no">01</span><p class="nl-de">The new rule reverses the current logic: objection, not consent, decides whether someone may become a donor. <button class="nl-say" type="button" aria-label="读这一句" data-say="The new rule reverses the current logic: objection, not consent, decides whether someone may become a donor." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">新规颠倒了现有逻辑：决定是否可能成为捐献者的是反对，而不是同意。</p></div><div class="nl-line"><span class="nl-no">02</span><p class="nl-de">The reform is due to take effect on 1 January 2030; until then, explicit consent is still required. <button class="nl-say" type="button" aria-label="读这一句" data-say="The reform is due to take effect on 1 January 2030; until then, explicit consent is still required." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">改革将于 2030 年 1 月 1 日生效；在此之前仍需明确同意。</p></div><div class="nl-line"><span class="nl-no">03</span><p class="nl-de">Minors and people unable to give consent remain subject to special protective rules. <button class="nl-say" type="button" aria-label="读这一句" data-say="Minors and people unable to give consent remain subject to special protective rules." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">未成年人和无法表达意愿者仍适用特别的保护规定。</p></div><div class="nl-line"><span class="nl-no">04</span><p class="nl-de">Opponents doubt that automatic donor status is compatible with the right to self-determination. <button class="nl-say" type="button" aria-label="读这一句" data-say="Opponents doubt that automatic donor status is compatible with the right to self-determination." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">反对者怀疑自动获得捐献者身份是否与自主决定权相容。</p></div><div class="nl-line"><span class="nl-no">05</span><p class="nl-de">A transition arrangement is planned for 2028, alongside a public information campaign. <button class="nl-say" type="button" aria-label="读这一句" data-say="A transition arrangement is planned for 2028, alongside a public information campaign." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">计划在 2028 年设置过渡安排，并配套一场公众宣传行动。</p></div><div class="nl-line"><span class="nl-no">06</span><p class="nl-de">Health Minister Carsten Linnemann cited the 633 deaths on the waiting list as a reason for the change. <button class="nl-say" type="button" aria-label="读这一句" data-say="Health Minister Carsten Linnemann cited the 633 deaths on the waiting list as a reason for the change." onclick="nlSay(this)">🔊</button></p><p class="nl-zh">卫生部长卡尔斯滕·林内曼把等待名单上的 633 例死亡列为改变的理由。</p></div></div>
+        <span class="nl-pn">04 / 05</span>
+      </article>
+
+      <article class="nl-page nl-pg-words">
+        <div class="nl-words">
+          <h3>词汇 · Vocabulary</h3>
+          <div class="nl-wgrid">
+          <span class="nl-w"><b>organ donation</b>器官捐献</span>
+          <span class="nl-w"><b>donor</b>捐献者</span>
+          <span class="nl-w"><b>organ</b>器官</span>
+          <span class="nl-w"><b>objection</b>反对</span>
+          <span class="nl-w"><b>consent</b>同意</span>
+          <span class="nl-w"><b>opt-out rule</b>不反对即同意规则</span>
+          <span class="nl-w"><b>parliament</b>议会</span>
+          <span class="nl-w"><b>vote</b>表决</span>
+          <span class="nl-w"><b>waiting list</b>等待名单</span>
+          <span class="nl-w"><b>transplant</b>移植</span>
+          <span class="nl-w"><b>register</b>登记册</span>
+          <span class="nl-w"><b>self-determination</b>自主决定</span>
+          <span class="nl-w"><b>information campaign</b>宣传行动</span>
+          <span class="nl-w"><b>conscience</b>良心</span>
+          </div>
+        </div>
+        <div class="nl-src">Quelle: nachrichtenleicht.de (Deutschlandfunk) / tagesschau, Deutschlandfunk, Ärzteblatt（自主改写） · 2026-12-10<br>
         本条为自主改写，仅取新闻事实，非逐句翻译。</div>
         <span class="nl-pn">05 / 05</span>
       </article>
@@ -19671,7 +19876,8 @@
         <option value="96">第 96 期 · 德国融入调查：工作最顺，学校最卡，租房最难</option>
         <option value="97">第 97 期 · 德国孩子写作业：83% 的 10–18 岁已经在用 AI</option>
         <option value="98">第 98 期 · AfD 新政府要改学校：残障孩子单独上课，合法吗？</option>
-        <option value="99" selected>第 99 期 · 奔驰每周多干 2,5 小时：换来工厂不关到 2031 年</option>
+        <option value="99">第 99 期 · 奔驰每周多干 2,5 小时：换来工厂不关到 2031 年</option>
+        <option value="100" selected>第 100 期 · 德国器官捐献新规：2030 年起默认同意，除非本人反对</option>
         <option value="x1">加读 01 · 澳大利亚海军营救横渡太平洋的划船者</option>
       </select>
       <div class="nl-ctl">
@@ -19687,7 +19893,7 @@
 /* 登记分享路径 —— showPage 每次进这一页都会把地址栏切过去，
    微信抓 OG 读不到 '#' 后面的东西。见 index.html 的 _sharePaths。 */
 (function(){
-  var NEWEST = '99';
+  var NEWEST = '100';
   var want = null;
   /* 深链优先走 URL 参数 ?ep=NN —— 分享链接自带期号，不依赖 sessionStorage。
      微信内置浏览器里 sessionStorage 不可靠，会静默退回到最新一期。 */
