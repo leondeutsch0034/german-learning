@@ -4,8 +4,8 @@ window.STUDENT_LINKS = [
     "slug": "liaoxin",
     "name": "廖同学",
     "level": "A1",
-    "tagline": "第三单元收尾 + 第四单元开篇 · 房间词 · 文化线八卡",
-    "updated": "2026-12-06"
+    "tagline": "第四单元 Menschen und Häuser · 物主冠词 · 第 4 格",
+    "updated": "2026-12-11"
   },
   {
     "slug": "yizimeng",
