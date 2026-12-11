@@ -3537,8 +3537,8 @@
 
 /* ═══════════════════════════════════════════════════════════════
    首页 · 德语新闻分级阅读（NEWS-FEATURE v1）
-   把原来的小轮播卡升级成一个独立的「栏目带」：标题 + 六档难度 +
-   学习方式 + 最新一期卡片 + 读更多的入口。
+   把原来的小轮播卡升级成一个独立的「栏目带」：标题 + 六档标签 +
+   最新一期卡片 + 读更多的入口。文案刻意压短，首页不堆文字。
    ═══════════════════════════════════════════════════════════════ */
 #news-feature{
   max-width:1100px;margin:6px auto 30px;padding:26px 20px 20px;
@@ -3550,26 +3550,21 @@
 }
 #news-feature::before{content:'';position:absolute;left:24px;right:24px;top:0;height:2px;
   background:linear-gradient(90deg,transparent,rgba(246,211,101,.7) 22%,rgba(255,243,184,.9) 50%,rgba(246,211,101,.7) 78%,transparent)}
-#news-feature .nf-head{max-width:840px;margin:0 auto 18px;text-align:center}
-#news-feature .nf-eyebrow{display:inline-block;font-size:.68rem;letter-spacing:.16em;font-weight:700;
-  color:#f6d365;background:rgba(246,211,101,.08);border:1px solid rgba(246,211,101,.32);
-  padding:5px 15px;border-radius:20px;margin-bottom:14px;text-transform:uppercase}
-#news-feature .nf-title{font-size:clamp(1.55rem,3.6vw,2.25rem);font-weight:800;line-height:1.18;
-  color:#fef3c7;letter-spacing:-.01em;letter-spacing:.01em}
+#news-feature .nf-head{max-width:840px;margin:0 auto 14px;text-align:center}
+#news-feature .nf-title{font-size:clamp(1.45rem,3.2vw,2rem);font-weight:800;line-height:1.18;
+  color:#fef3c7;letter-spacing:.01em}
 #news-feature .nf-title em{font-style:normal;color:#f6d365}
-#news-feature .nf-lede{margin:12px auto 0;max-width:660px;font-size:.93rem;line-height:1.75;color:#a9b9d0}
+#news-feature .nf-lede{margin:9px auto 0;max-width:620px;font-size:.9rem;line-height:1.7;color:#a9b9d0}
 #news-feature .nf-lede b{color:#fde68a;font-weight:700}
-#news-feature .nf-levels{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:16px 0 12px}
-#news-feature .nf-lv{display:flex;align-items:baseline;gap:7px;font-size:.76rem;color:#9db0ca;
-  background:rgba(255,255,255,.03);border:1px solid rgba(148,163,184,.22);
-  border-radius:9px;padding:6px 11px;white-space:nowrap}
-#news-feature .nf-lv b{font-size:.82rem;color:#f6d365;font-weight:800;letter-spacing:.03em}
-#news-feature .nf-feats{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;
-  font-size:.78rem;color:#8fa2bc;margin-top:4px}
-#news-feature .nf-feats span{white-space:nowrap}
+#news-feature .nf-levels{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 8px}
+#news-feature .nf-lv{font-size:.78rem;font-weight:800;letter-spacing:.04em;color:#f6d365;
+  background:rgba(246,211,101,.06);border:1px solid rgba(148,163,184,.24);
+  border-radius:8px;padding:4px 11px;white-space:nowrap}
 
-/* 最新一期卡片：原来是独立小卡，现在收进栏目带里 */
-#news-feature #news-rot{max-width:100%;padding:0;margin:0 auto 16px}
+/* 最新一期卡片：原来是独立小卡，现在收进栏目带里。
+   首页只留 钩子 + 德语标题 + 期号，中文导读和生词在新闻页里再看。 */
+#news-feature #news-rot{max-width:100%;padding:0;margin:0 auto 14px}
+#news-feature .nr-intro,#news-feature .nr-words{display:none}
 
 /* 行动按钮 */
 #news-feature .nf-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;margin-top:4px}
@@ -3593,9 +3588,8 @@
   #news-feature{margin:2px 12px 24px;padding:20px 14px 16px;border-radius:18px}
   #news-feature .nf-head{margin-bottom:14px}
   #news-feature .nf-lede{font-size:.86rem}
-  #news-feature .nf-levels{gap:6px}
-  #news-feature .nf-lv{font-size:.7rem;padding:5px 9px}
-  #news-feature .nf-feats{font-size:.72rem;gap:4px 12px}
-  #news-feature .nf-cta{width:100%;text-align:center;padding:13px 18px}
+  #news-feature .nf-levels{gap:5px}
+  #news-feature .nf-lv{font-size:.72rem;padding:3px 9px}
+  #news-feature .nf-cta{width:100%;text-align:center;padding:12px 18px}
   #news-feature .nf-more{font-size:.75rem;gap:6px}
 }
