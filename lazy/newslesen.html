@@ -9,6 +9,9 @@
 /* ── 顶部：期数下拉 + 页号 + 左右箭头 ── */
 .nl-topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
   padding:22px 0 18px;margin-bottom:4px;border-bottom:1px solid var(--nl-line)}
+/* 底部工具条：期数选择 + 翻页箭头挪到正文之后（2026-12-11） */
+.nl-topbar-b{border-bottom:none;border-top:1px solid var(--nl-line);
+  padding:16px 0 4px;margin:10px 0 0}
 .nl-ep-select{flex:1;min-width:180px;max-width:420px;background:#0b1730;color:#e8eef7;
   border:1px solid var(--nl-line);border-radius:10px;padding:11px 14px;
   font:inherit;font-size:.88rem;cursor:pointer}
@@ -148,116 +151,6 @@
 </style>
 
   <div class="nl-wrap is-on" data-lang="de">
-    <div class="nl-topbar">
-      <select class="nl-ep-select" onchange="nlShow(this.value)">
-        <option value="1">第 01 期 · 德国研究者获得诺贝尔医学奖</option>
-        <option value="2">第 02 期 · 德国与英国：友好条约正式生效</option>
-        <option value="3">第 03 期 · 慕尼黑啤酒节创纪录落幕</option>
-        <option value="4">第 04 期 · 德国一年级有了「全天看护」的法定权利</option>
-        <option value="5">第 05 期 · 「Ragebait」当选德国年度青少年词汇</option>
-        <option value="6">第 06 期 · 德国公交月票，2027 年起涨到 66,80 欧</option>
-        <option value="7">第 07 期 · 拜仁气候周：新天鹅堡亮起气候条纹</option>
-        <option value="8">第 08 期 · 德国人 35 年来首次登上网球世界第一</option>
-        <option value="9">第 09 期 · 德国：每 5 个学生就有 1 个在网上被辱骂</option>
-        <option value="10">第 10 期 · 德国养老金 7 月起涨 4,24%</option>
-        <option value="11">第 11 期 · 德国平均月薪 4.850 欧，到手只剩 3.053</option>
-        <option value="12">第 12 期 · 慕尼黑租房：每平米 23 欧起</option>
-        <option value="13">第 13 期 · 德国医保涨价：附加费创历史新高</option>
-        <option value="14">第 14 期 · 德国人做了张「无障碍博物馆地图」</option>
-        <option value="15">第 15 期 · 德国所有火车站，10 月 15 日起禁酒</option>
-        <option value="16">第 16 期 · 超过 14.8 万人投票，选出 2027 年度鸟类</option>
-        <option value="17">第 17 期 · 德国公司给员工配自行车，一半打工人有资格</option>
-        <option value="18">第 18 期 · 德国急诊改革：不是人人都要进急诊室</option>
-        <option value="19">第 19 期 · 80 岁以上照样夺冠：德国老年足球队 2:0 胜美国</option>
-        <option value="20">第 20 期 · 特朗普要求泽连斯基下台，欧盟说继续支持乌克兰</option>
-        <option value="21">第 21 期 · 德国烟草税连涨四年，一包烟将逼近 12 欧</option>
-        <option value="22">第 22 期 · 月薪 200 欧：德国残疾人工坊员工状告雇主</option>
-        <option value="23">第 23 期 · 德国给孩子存养老金：每月 10 欧，65 岁可能超 5 万</option>
-        <option value="24">第 24 期 · 柏林三党谈组阁：大房东的房子可能收归市有</option>
-        <option value="25">第 25 期 · 世界重启心脏日：德国人学怎么把人救回来</option>
-        <option value="26">第 26 期 · 德国新法：受害人上法庭，有人陪、律师免费</option>
-        <option value="27">第 27 期 · 法国抗议物价高涨，多地骚乱：商店被抢、市政厅被烧</option>
-        <option value="28">第 28 期 · 德国超市「安静一小时」：照顾看不见的障碍</option>
-        <option value="29">第 29 期 · 近 200 国开会：2030 年前保护近 30% 的地球</option>
-        <option value="30">第 30 期 · 欧盟新规：车票、机票取消，14 天内退钱</option>
-        <option value="31">第 31 期 · 德国父母为什么不给孩子打卡？</option>
-        <option value="32">第 32 期 · 德国电动滑板车被改装：限速 20，有人跑到 80</option>
-        <option value="33">第 33 期 · 德国圣诞树涨价：Nordmanntanne 每米 25–33 欧</option>
-        <option value="34">第 34 期 · 德国补课调查：五年级以上约两成</option>
-        <option value="35">第 35 期 · 奥迪美国建厂风波：CEO 为特朗普站台，德国工会怒了</option>
-        <option value="36">第 36 期 · 金球奖第一次给凯恩：61 球赛季，和德国的足球土壤</option>
-        <option value="37">第 37 期 · 德国核废料找家：搜索范围缩到国土 5% 以下</option>
-        <option value="38">第 38 期 · 欧洲央行行长拉加德提前卸任：欧元的下一位掌门人是谁</option>
-        <option value="39">第 39 期 · 德国 30 多城青年示威：要学校经费，不要兵役</option>
-        <option value="40">第 40 期 · 欧盟加收包裹费：一个箱子按类别收，不按件</option>
-        <option value="41">第 41 期 · 法兰克福骚乱：54 人被捕，官方为什么不报国籍？</option>
-        <option value="42">第 42 期 · 超市冷柜被人远程调温：36 万欧元食品报废</option>
-        <option value="43">第 43 期 · 白蜡树当选 2027 年度树：一种真菌正把它逼退</option>
-        <option value="44">第 44 期 · 德国要选第一位女总统？艾格纳获联盟党推举</option>
-        <option value="45">第 45 期 · 阿尔卑斯最后一座冰川「降级」：它已经不流动了</option>
-        <option value="46">第 46 期 · 欧盟盯上 TikTok：算法可能让青少年越刷越难过</option>
-        <option value="47">第 47 期 · 德国大公司董事会：女性人数创纪录，首次超过 100</option>
-        <option value="48">第 48 期 · 科隆狂欢节开锣：手语翻译站上舞台</option>
-        <option value="49">第 49 期 · 德国 2027 预算：花 5600 亿，每三块里有一块是借的</option>
-        <option value="50">第 50 期 · 德国情报机构权限扩大：可以入室，也可以在国外搞破坏</option>
-        <option value="51">第 51 期 · 儿童兴奋剂：德国反兴奋剂机构要求追责成年人</option>
-        <option value="52">第 52 期 · 施韦西希第三次当选梅前州州长</option>
-        <option value="53">第 53 期 · 德国等五国：2027 年在卢旺达建「遣返中心」</option>
-        <option value="54">第 54 期 · 德国调查：有心理疾病的人，近四成在职场被歧视</option>
-        <option value="55">第 55 期 · 英国首相：脱欧不成功，想跟欧盟重新谈</option>
-        <option value="56">第 56 期 · 德国电税下调：2027 年起，三口之家每月省 8 欧</option>
-        <option value="57">第 57 期 · 图林根州要让手语当第一外语</option>
-        <option value="58">第 58 期 · 德国联邦宪法法院：差 9.529 票也不重新计票</option>
-        <option value="59">第 59 期 · GTA 6 在德国开卖：开发 8 年，很多人请假在家玩</option>
-        <option value="60">第 60 期 · 德国全国朗读日：18 个火车站变身朗读角</option>
-        <option value="61">第 61 期 · 世界法院首次判定「种族灭绝」：缅甸被判，表示不接受</option>
-        <option value="62">第 62 期 · 德国百货 Galeria 再关三家店：约 400 人失业，83 家待定</option>
-        <option value="63">第 63 期 · 抗生素越吃越不灵：欧洲用量降了，抗药菌却更多</option>
-        <option value="64">第 64 期 · 凯恩左踝韧带撕裂：拜仁前锋缺阵数月</option>
-        <option value="65">第 65 期 · 世界气候大会谈崩：近 200 国卡在化石燃料</option>
-        <option value="66">第 66 期 · 天生没有双臂：德国选手跆拳道世锦赛摘银</option>
-        <option value="67">第 67 期 · 英伟达请回创始人：11 天，股价一天涨 31.5%</option>
-        <option value="68">第 68 期 · 德国圣诞市场：3250 个里，无障碍的不到 1%</option>
-        <option value="69">第 69 期 · 德国人怎么看军援乌克兰：53% 反对，一年前还有六成支持</option>
-        <option value="70">第 70 期 · 德铁开卖 Flixtrain 车票：拼成一张票，误车却要重买</option>
-        <option value="71">第 71 期 · 德国纪录片获国际艾美奖：两个年轻人把「追贼」拍成了片</option>
-        <option value="72">第 72 期 · 德国数字驾照 12 月中旬上线：手机里能出示，出国还得带卡</option>
-        <option value="73">第 73 期 · 教会赔 55 万欧：德国天主教会最高性侵赔偿纪录</option>
-        <option value="74">第 74 期 · HPV 疫苗让宫颈癌减半：每 10 万女性 25 例对 53 例</option>
-        <option value="75">第 75 期 · 德国 18.5 万残障人士失业：法定 5% 名额，多数企业没填满</option>
-        <option value="76">第 76 期 · 德国劳动局长：年轻人怕选错职业，连简历都不敢投</option>
-        <option value="77">第 77 期 · 德国首次：超 10 万人携带 HIV，药把它变成了慢病</option>
-        <option value="78">第 78 期 · 90 万盏灯破世界纪录：奥地利夫妇的圣诞屋，门票免费</option>
-        <option value="79">第 79 期 · 瑞士公投：私人禁放鞭炮，59.8% 赞成</option>
-        <option value="80">第 80 期 · 新冠疫苗打错了：德国法院说，该告的是国家</option>
-        <option value="81">第 81 期 · 福特告别科隆：2028 年停产，2300 个岗位没了</option>
-        <option value="82">第 82 期 · 德国电台每天 19 点，用「简单德语」播新闻</option>
-        <option value="83">第 83 期 · 欧盟禁用「脱衣」App：AI 不能再用真人照片造裸照</option>
-        <option value="84">第 84 期 · 欧洲人权法院：俄罗斯带走十个乌克兰孩子，判赔 20 万欧元</option>
-        <option value="85">第 85 期 · 德国燃油限价一月启动：司机一年只省 10–15 欧</option>
-        <option value="86">第 86 期 · 年轻人网购欠债：近 60 万人去年去求助</option>
-        <option value="87">第 87 期 · 德国首条「电力高速公路」通电：北电南送 340 公里</option>
-        <option value="88">第 88 期 · 德国护理保险改革让步：补贴保留到 2028 年中</option>
-        <option value="89">第 89 期 · 犹太光明节开始：八支蜡烛，勃兰登堡门点亮大烛台</option>
-        <option value="90">第 90 期 · 加拿大总理马克·卡尼获 2027 年查理曼奖</option>
-        <option value="91">第 91 期 · 德国青年峰会：500 名年轻人把诉求交给联邦政府</option>
-        <option value="92">第 92 期 · 近千万人看「Wetten, dass..?」：德国老牌综艺周六回归</option>
-        <option value="93">第 93 期 · 桑德拉·惠勒金球奖双提名：主角配角一起争</option>
-        <option value="94">第 94 期 · 德国会出首位选择党州长吗？萨克森-安哈尔特州议会投票</option>
-        <option value="95">第 95 期 · 德国养老金改革推迟：45 年工龄早退，联盟谈不拢</option>
-        <option value="96">第 96 期 · 德国融入调查：工作最顺，学校最卡，租房最难</option>
-        <option value="97">第 97 期 · 德国孩子写作业：83% 的 10–18 岁已经在用 AI</option>
-        <option value="98">第 98 期 · AfD 新政府要改学校：残障孩子单独上课，合法吗？</option>
-        <option value="99" selected>第 99 期 · 奔驰每周多干 2,5 小时：换来工厂不关到 2031 年</option>
-        <option value="x1">加读 01 · 澳大利亚海军营救横渡太平洋的划船者</option>
-      </select>
-      <div class="nl-ctl">
-        <button class="nl-btn" type="button" onclick="nlGo(-1)" aria-label="上一页">‹</button>
-        <span class="nl-count">1 / 8</span>
-        <button class="nl-btn" type="button" onclick="nlGo(1)" aria-label="下一页">›</button>
-      </div>
-    </div>
-
 
   <section class="nl-issue" data-ep="1">
     <div class="nl-track">
@@ -11293,11 +11186,8 @@
       <button class="nl-dot" type="button" onclick="nlPage(6)">C2</button>
       <button class="nl-dot" type="button" onclick="nlPage(7)">生词</button>
     </div>
-  </div>
 
-
-  <div class="nl-wrap" data-lang="en">
-    <div class="nl-topbar">
+    <div class="nl-topbar nl-topbar-b">
       <select class="nl-ep-select" onchange="nlShow(this.value)">
         <option value="1">第 01 期 · 德国研究者获得诺贝尔医学奖</option>
         <option value="2">第 02 期 · 德国与英国：友好条约正式生效</option>
@@ -11368,7 +11258,7 @@
         <option value="67">第 67 期 · 英伟达请回创始人：11 天，股价一天涨 31.5%</option>
         <option value="68">第 68 期 · 德国圣诞市场：3250 个里，无障碍的不到 1%</option>
         <option value="69">第 69 期 · 德国人怎么看军援乌克兰：53% 反对，一年前还有六成支持</option>
-        <option value="70">第 70 期 · 德铁开卖 Flixtrain 车票：一张订单，两种火车</option>
+        <option value="70">第 70 期 · 德铁开卖 Flixtrain 车票：拼成一张票，误车却要重买</option>
         <option value="71">第 71 期 · 德国纪录片获国际艾美奖：两个年轻人把「追贼」拍成了片</option>
         <option value="72">第 72 期 · 德国数字驾照 12 月中旬上线：手机里能出示，出国还得带卡</option>
         <option value="73">第 73 期 · 教会赔 55 万欧：德国天主教会最高性侵赔偿纪录</option>
@@ -11402,11 +11292,14 @@
       </select>
       <div class="nl-ctl">
         <button class="nl-btn" type="button" onclick="nlGo(-1)" aria-label="上一页">‹</button>
-        <span class="nl-count">1 / 5</span>
+        <span class="nl-count">1 / 8</span>
         <button class="nl-btn" type="button" onclick="nlGo(1)" aria-label="下一页">›</button>
       </div>
     </div>
+  </div>
 
+
+  <div class="nl-wrap" data-lang="en">
 
   <section class="nl-issue" data-ep="1">
     <div class="nl-track">
@@ -19676,6 +19569,116 @@
       <button class="nl-dot" type="button" onclick="nlPage(2)">B1</button>
       <button class="nl-dot" type="button" onclick="nlPage(3)">B2</button>
       <button class="nl-dot" type="button" onclick="nlPage(4)">生词</button>
+    </div>
+
+    <div class="nl-topbar nl-topbar-b">
+      <select class="nl-ep-select" onchange="nlShow(this.value)">
+        <option value="1">第 01 期 · 德国研究者获得诺贝尔医学奖</option>
+        <option value="2">第 02 期 · 德国与英国：友好条约正式生效</option>
+        <option value="3">第 03 期 · 慕尼黑啤酒节创纪录落幕</option>
+        <option value="4">第 04 期 · 德国一年级有了「全天看护」的法定权利</option>
+        <option value="5">第 05 期 · 「Ragebait」当选德国年度青少年词汇</option>
+        <option value="6">第 06 期 · 德国公交月票，2027 年起涨到 66,80 欧</option>
+        <option value="7">第 07 期 · 拜仁气候周：新天鹅堡亮起气候条纹</option>
+        <option value="8">第 08 期 · 德国人 35 年来首次登上网球世界第一</option>
+        <option value="9">第 09 期 · 德国：每 5 个学生就有 1 个在网上被辱骂</option>
+        <option value="10">第 10 期 · 德国养老金 7 月起涨 4,24%</option>
+        <option value="11">第 11 期 · 德国平均月薪 4.850 欧，到手只剩 3.053</option>
+        <option value="12">第 12 期 · 慕尼黑租房：每平米 23 欧起</option>
+        <option value="13">第 13 期 · 德国医保涨价：附加费创历史新高</option>
+        <option value="14">第 14 期 · 德国人做了张「无障碍博物馆地图」</option>
+        <option value="15">第 15 期 · 德国所有火车站，10 月 15 日起禁酒</option>
+        <option value="16">第 16 期 · 超过 14.8 万人投票，选出 2027 年度鸟类</option>
+        <option value="17">第 17 期 · 德国公司给员工配自行车，一半打工人有资格</option>
+        <option value="18">第 18 期 · 德国急诊改革：不是人人都要进急诊室</option>
+        <option value="19">第 19 期 · 80 岁以上照样夺冠：德国老年足球队 2:0 胜美国</option>
+        <option value="20">第 20 期 · 特朗普要求泽连斯基下台，欧盟说继续支持乌克兰</option>
+        <option value="21">第 21 期 · 德国烟草税连涨四年，一包烟将逼近 12 欧</option>
+        <option value="22">第 22 期 · 月薪 200 欧：德国残疾人工坊员工状告雇主</option>
+        <option value="23">第 23 期 · 德国给孩子存养老金：每月 10 欧，65 岁可能超 5 万</option>
+        <option value="24">第 24 期 · 柏林三党谈组阁：大房东的房子可能收归市有</option>
+        <option value="25">第 25 期 · 世界重启心脏日：德国人学怎么把人救回来</option>
+        <option value="26">第 26 期 · 德国新法：受害人上法庭，有人陪、律师免费</option>
+        <option value="27">第 27 期 · 法国抗议物价高涨，多地骚乱：商店被抢、市政厅被烧</option>
+        <option value="28">第 28 期 · 德国超市「安静一小时」：照顾看不见的障碍</option>
+        <option value="29">第 29 期 · 近 200 国开会：2030 年前保护近 30% 的地球</option>
+        <option value="30">第 30 期 · 欧盟新规：车票、机票取消，14 天内退钱</option>
+        <option value="31">第 31 期 · 德国父母为什么不给孩子打卡？</option>
+        <option value="32">第 32 期 · 德国电动滑板车被改装：限速 20，有人跑到 80</option>
+        <option value="33">第 33 期 · 德国圣诞树涨价：Nordmanntanne 每米 25–33 欧</option>
+        <option value="34">第 34 期 · 德国补课调查：五年级以上约两成</option>
+        <option value="35">第 35 期 · 奥迪美国建厂风波：CEO 为特朗普站台，德国工会怒了</option>
+        <option value="36">第 36 期 · 金球奖第一次给凯恩：61 球赛季，和德国的足球土壤</option>
+        <option value="37">第 37 期 · 德国核废料找家：搜索范围缩到国土 5% 以下</option>
+        <option value="38">第 38 期 · 欧洲央行行长拉加德提前卸任：欧元的下一位掌门人是谁</option>
+        <option value="39">第 39 期 · 德国 30 多城青年示威：要学校经费，不要兵役</option>
+        <option value="40">第 40 期 · 欧盟加收包裹费：一个箱子按类别收，不按件</option>
+        <option value="41">第 41 期 · 法兰克福骚乱：54 人被捕，官方为什么不报国籍？</option>
+        <option value="42">第 42 期 · 超市冷柜被人远程调温：36 万欧元食品报废</option>
+        <option value="43">第 43 期 · 白蜡树当选 2027 年度树：一种真菌正把它逼退</option>
+        <option value="44">第 44 期 · 德国要选第一位女总统？艾格纳获联盟党推举</option>
+        <option value="45">第 45 期 · 阿尔卑斯最后一座冰川「降级」：它已经不流动了</option>
+        <option value="46">第 46 期 · 欧盟盯上 TikTok：算法可能让青少年越刷越难过</option>
+        <option value="47">第 47 期 · 德国大公司董事会：女性人数创纪录，首次超过 100</option>
+        <option value="48">第 48 期 · 科隆狂欢节开锣：手语翻译站上舞台</option>
+        <option value="49">第 49 期 · 德国 2027 预算：花 5600 亿，每三块里有一块是借的</option>
+        <option value="50">第 50 期 · 德国情报机构权限扩大：可以入室，也可以在国外搞破坏</option>
+        <option value="51">第 51 期 · 儿童兴奋剂：德国反兴奋剂机构要求追责成年人</option>
+        <option value="52">第 52 期 · 施韦西希第三次当选梅前州州长</option>
+        <option value="53">第 53 期 · 德国等五国：2027 年在卢旺达建「遣返中心」</option>
+        <option value="54">第 54 期 · 德国调查：有心理疾病的人，近四成在职场被歧视</option>
+        <option value="55">第 55 期 · 英国首相：脱欧不成功，想跟欧盟重新谈</option>
+        <option value="56">第 56 期 · 德国电税下调：2027 年起，三口之家每月省 8 欧</option>
+        <option value="57">第 57 期 · 图林根州要让手语当第一外语</option>
+        <option value="58">第 58 期 · 德国联邦宪法法院：差 9.529 票也不重新计票</option>
+        <option value="59">第 59 期 · GTA 6 在德国开卖：开发 8 年，很多人请假在家玩</option>
+        <option value="60">第 60 期 · 德国全国朗读日：18 个火车站变身朗读角</option>
+        <option value="61">第 61 期 · 世界法院首次判定「种族灭绝」：缅甸被判，表示不接受</option>
+        <option value="62">第 62 期 · 德国百货 Galeria 再关三家店：约 400 人失业，83 家待定</option>
+        <option value="63">第 63 期 · 抗生素越吃越不灵：欧洲用量降了，抗药菌却更多</option>
+        <option value="64">第 64 期 · 凯恩左踝韧带撕裂：拜仁前锋缺阵数月</option>
+        <option value="65">第 65 期 · 世界气候大会谈崩：近 200 国卡在化石燃料</option>
+        <option value="66">第 66 期 · 天生没有双臂：德国选手跆拳道世锦赛摘银</option>
+        <option value="67">第 67 期 · 英伟达请回创始人：11 天，股价一天涨 31.5%</option>
+        <option value="68">第 68 期 · 德国圣诞市场：3250 个里，无障碍的不到 1%</option>
+        <option value="69">第 69 期 · 德国人怎么看军援乌克兰：53% 反对，一年前还有六成支持</option>
+        <option value="70">第 70 期 · 德铁开卖 Flixtrain 车票：一张订单，两种火车</option>
+        <option value="71">第 71 期 · 德国纪录片获国际艾美奖：两个年轻人把「追贼」拍成了片</option>
+        <option value="72">第 72 期 · 德国数字驾照 12 月中旬上线：手机里能出示，出国还得带卡</option>
+        <option value="73">第 73 期 · 教会赔 55 万欧：德国天主教会最高性侵赔偿纪录</option>
+        <option value="74">第 74 期 · HPV 疫苗让宫颈癌减半：每 10 万女性 25 例对 53 例</option>
+        <option value="75">第 75 期 · 德国 18.5 万残障人士失业：法定 5% 名额，多数企业没填满</option>
+        <option value="76">第 76 期 · 德国劳动局长：年轻人怕选错职业，连简历都不敢投</option>
+        <option value="77">第 77 期 · 德国首次：超 10 万人携带 HIV，药把它变成了慢病</option>
+        <option value="78">第 78 期 · 90 万盏灯破世界纪录：奥地利夫妇的圣诞屋，门票免费</option>
+        <option value="79">第 79 期 · 瑞士公投：私人禁放鞭炮，59.8% 赞成</option>
+        <option value="80">第 80 期 · 新冠疫苗打错了：德国法院说，该告的是国家</option>
+        <option value="81">第 81 期 · 福特告别科隆：2028 年停产，2300 个岗位没了</option>
+        <option value="82">第 82 期 · 德国电台每天 19 点，用「简单德语」播新闻</option>
+        <option value="83">第 83 期 · 欧盟禁用「脱衣」App：AI 不能再用真人照片造裸照</option>
+        <option value="84">第 84 期 · 欧洲人权法院：俄罗斯带走十个乌克兰孩子，判赔 20 万欧元</option>
+        <option value="85">第 85 期 · 德国燃油限价一月启动：司机一年只省 10–15 欧</option>
+        <option value="86">第 86 期 · 年轻人网购欠债：近 60 万人去年去求助</option>
+        <option value="87">第 87 期 · 德国首条「电力高速公路」通电：北电南送 340 公里</option>
+        <option value="88">第 88 期 · 德国护理保险改革让步：补贴保留到 2028 年中</option>
+        <option value="89">第 89 期 · 犹太光明节开始：八支蜡烛，勃兰登堡门点亮大烛台</option>
+        <option value="90">第 90 期 · 加拿大总理马克·卡尼获 2027 年查理曼奖</option>
+        <option value="91">第 91 期 · 德国青年峰会：500 名年轻人把诉求交给联邦政府</option>
+        <option value="92">第 92 期 · 近千万人看「Wetten, dass..?」：德国老牌综艺周六回归</option>
+        <option value="93">第 93 期 · 桑德拉·惠勒金球奖双提名：主角配角一起争</option>
+        <option value="94">第 94 期 · 德国会出首位选择党州长吗？萨克森-安哈尔特州议会投票</option>
+        <option value="95">第 95 期 · 德国养老金改革推迟：45 年工龄早退，联盟谈不拢</option>
+        <option value="96">第 96 期 · 德国融入调查：工作最顺，学校最卡，租房最难</option>
+        <option value="97">第 97 期 · 德国孩子写作业：83% 的 10–18 岁已经在用 AI</option>
+        <option value="98">第 98 期 · AfD 新政府要改学校：残障孩子单独上课，合法吗？</option>
+        <option value="99" selected>第 99 期 · 奔驰每周多干 2,5 小时：换来工厂不关到 2031 年</option>
+        <option value="x1">加读 01 · 澳大利亚海军营救横渡太平洋的划船者</option>
+      </select>
+      <div class="nl-ctl">
+        <button class="nl-btn" type="button" onclick="nlGo(-1)" aria-label="上一页">‹</button>
+        <span class="nl-count">1 / 5</span>
+        <button class="nl-btn" type="button" onclick="nlGo(1)" aria-label="下一页">›</button>
+      </div>
     </div>
   </div>
 
