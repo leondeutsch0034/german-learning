@@ -872,6 +872,27 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
     el.insertAdjacentElement('afterend', b);
   });
 
+  // 选择题（Richtig/Falsch 之类）也配一个 ×，省得去猜「再点一次」
+  document.querySelectorAll('.mc').forEach(mc=>{
+    if(mc.dataset.clr) return;
+    mc.dataset.clr='1';
+    const b=document.createElement('button');
+    b.type='button'; b.className='xclr'; b.textContent='×';
+    b.title='清空这一题'; b.setAttribute('aria-label','清空这一题');
+    b.addEventListener('click',e=>{
+      e.preventDefault();
+      mc.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+      delete mc.dataset.done;
+      markDirty();
+      update();
+    });
+    mc.appendChild(b);
+  });
+  function markDirty(){
+    const first=document.querySelector('input.blank, textarea');
+    if(first) first.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+
   /* ── 重做 / 清空 ───────────────────────────────────── */
   function clearInputs(scope){
     scope.querySelectorAll('input.blank').forEach(i=>{
