@@ -285,6 +285,13 @@
       if (e.target && e.target.closest && e.target.closest('.opt')) schedule();
     }, true);
 
+    // 页面点「清空全部 / 重做」时，把「按过对答案」的记录一起清掉，
+    // 否则下次登录会把空题重新判成红叉。
+    document.addEventListener('stu:reset', function () {
+      checked = [];
+      schedule();
+    });
+
     // 包一层「对答案」，记住按过哪几组，刷新后能还原判分
     var origCheck = window.checkGroup;
     if (typeof origCheck === 'function') {

@@ -121,6 +121,7 @@ details.sol ol{margin:6px 0 0;padding-left:20px}
 .check-list li{padding:7px 0 7px 30px;position:relative;border-bottom:1px dashed #ece0cd;font-size:14.8px}
 .check-list li::before{content:"☐";position:absolute;left:4px;color:#b08a4a;font-size:17px}
 .footer-note{font-size:12.5px;color:#8a8074;border-top:1px solid var(--linie);margin-top:40px;padding-top:14px}
+@media(max-width:420px){ .progressbar>span:first-child{display:none} }
 @media(max-width:640px){
   .tabelle{font-size:12.8px}
   .tabelle th,.tabelle td{padding:5px 6px}
@@ -791,7 +792,10 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   document.querySelectorAll('.opt').forEach(opt=>{
     opt.addEventListener('click',()=>{
       const grp = opt.closest('.mc');
-      if(!grp || grp.dataset.done) return;
+      if(!grp) return;
+      // 允许改选：点别的选项就把这一组的旧选择撤掉
+      grp.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+      delete grp.dataset.done;
       opt.classList.add(opt.dataset.ok === '1' ? 'correct' : 'wrong');
       if(opt.dataset.ok === '1') grp.dataset.done = '1';
     });
@@ -824,6 +828,54 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   inputs.forEach((inp,idx)=>inp.addEventListener('keydown',e=>{
     if(e.key==='Enter'){ e.preventDefault(); const n=inputs[idx+1]; if(n) n.focus(); }
   }));
+
+  /* ── 重做 / 清空 ───────────────────────────────────── */
+  function clearInputs(scope){
+    scope.querySelectorAll('input.blank').forEach(i=>{
+      i.value=''; i.classList.remove('ok','bad'); delete i.dataset.good;
+    });
+    scope.querySelectorAll('textarea').forEach(t=>{ t.value=''; });
+    scope.querySelectorAll('.mc').forEach(g=>{
+      g.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+      delete g.dataset.done;
+    });
+    scope.querySelectorAll('.score').forEach(s=>{ s.textContent=''; });
+    scope.querySelectorAll('details.sol').forEach(d=>{ d.open=false; });
+  }
+  function notify(scope){
+    const first = scope.querySelector('input.blank, textarea');
+    if(first) first.dispatchEvent(new Event('input',{bubbles:true}));
+    document.dispatchEvent(new Event('stu:reset'));
+    update();
+  }
+  function resetCard(card){
+    if(!card) return;
+    clearInputs(card);
+    notify(card);
+  }
+  document.querySelectorAll('button.btn[onclick*="checkGroup"]').forEach(btn=>{
+    if(btn.dataset.noredo) return;
+    const b=document.createElement('button');
+    b.type='button'; b.className='btn ghost'; b.textContent='重做本组';
+    b.style.marginLeft='8px';
+    b.addEventListener('click',()=>resetCard(btn.closest('.card')));
+    btn.insertAdjacentElement('afterend', b);
+  });
+
+  const bar=document.querySelector('.progressbar');
+  if(bar){
+    const clr=document.createElement('button');
+    clr.type='button'; clr.className='btn ghost'; clr.textContent='清空全部';
+    clr.style.cssText='flex:none;font-size:12px;padding:3px 10px;border-radius:6px;margin-left:6px';
+    clr.addEventListener('click',()=>{
+      if(!confirm('清空整页作答？已存的云端记录会一起清掉，然后可以重新写一遍。')) return;
+      clearInputs(document);
+      try{ localStorage.removeItem(KEY); }catch(e){}
+      notify(document);
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    bar.appendChild(clr);
+  }
 })();
 </script>
 
