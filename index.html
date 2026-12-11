@@ -55,7 +55,7 @@
     "teaches": ["德语 A1", "德语 A2", "德语 B1", "德语 B2", "Goethe Zertifikat A1", "Goethe Zertifikat A2", "Goethe Zertifikat B1", "Goethe Zertifikat B2"]
   }
   </script>
-  <link rel="stylesheet" href="/site.css?v=20261211b"/>
+  <link rel="stylesheet" href="/site.css?v=20261211c"/>
 <style id="bare-xcss">html.bare #float-nav,html.bare footer,html.bare .res-band{display:none!important}</style>
 <style id="serie-xcss">
     #page-serie .se-narr{background:rgba(246,211,101,.05);border-left:3px solid rgba(246,211,101,.35);border-radius:8px;padding:12px 15px;margin:18px 0 14px;font-size:.86rem;color:#cbd5e1;line-height:1.7}
@@ -1717,10 +1717,10 @@ document.addEventListener('keydown', function(e) {
   <div class="hero-brand-cn">Leon 德语学习中心</div>
   <div class="hero-flag"><span class="hf-black"></span><span class="hf-red"></span><span class="hf-gold"></span></div>
   <div class="hero-links">
+  <a href="#" onclick="showPage('newslesen');return false" class="hero-btn">📰 德语新闻 · 分级阅读 →</a>
   <a href="about.html" class="hero-btn">📘 了解本站与教学理念 →</a>
   <a href="#" onclick="showPage('wissensgraph');return false" class="hero-btn">🌐 3D 知识图谱 →</a>
-  <a href="#" onclick="showPage('vocab-index');return false" class="hero-btn">🔗 单词关联索引 →</a>
-  <a href="#" onclick="showPage('newslesen');return false" class="hero-btn">📰 德语新闻 · 分级阅读 →</a></div>
+  <a href="#" onclick="showPage('vocab-index');return false" class="hero-btn">🔗 单词关联索引 →</a></div>
 </div>
 
 <!-- ══════════ 首页 · 德语新闻分级阅读 ══════════ -->
@@ -1729,14 +1729,6 @@ document.addEventListener('keydown', function(e) {
   <div class="nf-head">
     <h2 class="nf-title">德语新闻 · <em>分级阅读</em></h2>
     <p class="nf-lede">同一条新闻，从 <b>A1</b> 到 <b>C2</b> 各写一遍。</p>
-    <div class="nf-levels" aria-label="难度档位">
-      <span class="nf-lv" title="A1 · 零基础最短句">A1</span>
-      <span class="nf-lv" title="A2 · 完整短句">A2</span>
-      <span class="nf-lv" title="B1 · 新闻报道写法">B1</span>
-      <span class="nf-lv" title="B2 · 书面语长句">B2</span>
-      <span class="nf-lv" title="C1 · 报刊评论笔法">C1</span>
-      <span class="nf-lv" title="C2 · 接近母语者">C2</span>
-    </div>
   </div>
 
   <div id="news-rot" hidden>
@@ -1744,7 +1736,6 @@ document.addEventListener('keydown', function(e) {
     <div class="nr-photo"><img id="nr-img" alt=""></div>
     <div class="nr-main">
     <div class="nr-top">
-      <span class="nr-badge">📰 德语新闻 · 分级阅读</span>
       <span class="nr-dots" id="nr-dots"></span>
     </div>
     <div class="nr-hook" id="nr-hook"></div>
@@ -1754,14 +1745,10 @@ document.addEventListener('keydown', function(e) {
     <div class="nr-words" id="nr-words"></div>
     <div class="nr-meta">
       <span id="nr-meta"></span>
-      <span class="nr-acts"><button class="nr-shot" onclick="event.preventDefault();event.stopPropagation();nrPoster();return false;">🖼 德语海报</button></span>
+      <span class="nr-acts"><button class="nr-start" type="button" onclick="event.preventDefault();event.stopPropagation();nrOpen();return false;">从最新一期开始 →</button><button class="nr-shot" onclick="event.preventDefault();event.stopPropagation();nrPoster();return false;">🖼 德语海报</button></span>
     </div>
     </div>
   </a>
-  </div>
-
-  <div class="nf-foot">
-    <a href="#" onclick="nrOpen();return false" class="nf-cta">从最新一期开始 →</a>
   </div>
 
   <div class="nf-more">
