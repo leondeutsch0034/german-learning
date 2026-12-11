@@ -1723,9 +1723,25 @@ document.addEventListener('keydown', function(e) {
   <a href="#" onclick="showPage('newslesen');return false" class="hero-btn">📰 德语新闻 · 分级阅读 →</a></div>
 </div>
 
-<!-- ══════════ 首页 · 德语新闻轮播卡 ══════════ -->
-<!-- NEWS-HOME-CARD v1 -->
-<div id="news-rot" hidden>
+<!-- ══════════ 首页 · 德语新闻分级阅读 ══════════ -->
+<!-- NEWS-HOME-CARD v2 · 栏目带：标题 + 六档难度 + 最新一期 + 读更多 -->
+<div id="news-feature">
+  <div class="nf-head">
+    <div class="nf-eyebrow">📰 Deutsche Nachrichten · Nach Niveau · 每天更新</div>
+    <h2 class="nf-title">德语新闻 · <em>分级阅读</em></h2>
+    <p class="nf-lede">同一条德国新闻，从 <b>A1</b> 到 <b>C2</b> 重新写几遍。先挑<b>读得懂的那一档</b>读，读顺了再往上跳一档——每天十分钟，读到的就是德国人今天在聊的事。</p>
+    <div class="nf-levels" aria-label="难度档位">
+      <span class="nf-lv"><b>A1</b>零基础 · 最短句</span>
+      <span class="nf-lv"><b>A2</b>完整短句</span>
+      <span class="nf-lv"><b>B1</b>新闻报道写法</span>
+      <span class="nf-lv"><b>B2</b>书面语长句</span>
+      <span class="nf-lv"><b>C1</b>报刊评论笔法</span>
+      <span class="nf-lv"><b>C2</b>接近母语者</span>
+    </div>
+    <div class="nf-feats"><span>🀄 逐句中德对照</span><span>📖 每期生词表</span><span>🎧 整篇朗读</span><span>🔄 每天更新</span></div>
+  </div>
+
+  <div id="news-rot" hidden>
     <a class="nr-card" href="#" onclick="nrOpen();return false">
     <div class="nr-photo"><img id="nr-img" alt=""></div>
     <div class="nr-main">
@@ -1744,6 +1760,21 @@ document.addEventListener('keydown', function(e) {
     </div>
     </div>
   </a>
+  </div>
+
+  <div class="nf-foot">
+    <a href="#" onclick="nrOpen();return false" class="nf-cta">从最新一期开始 · 挑你能读的那档 →</a>
+    <a href="#" onclick="showPage('newslesen');return false" class="nf-all">看全部往期</a>
+  </div>
+
+  <div class="nf-more">
+    <span class="nf-more-t">读完一条还想读更多分级内容 →</span>
+    <a href="#" onclick="showPage('a2lesen');return false">A2 阅读</a>
+    <a href="#" onclick="showPage('b1-lesen');return false">B1 阅读</a>
+    <a href="#" onclick="showPage('b2lesen');return false">B2 阅读</a>
+    <a href="#" onclick="showPage('echt');return false">德国人才不这么说</a>
+    <a href="#" onclick="showPage('serie');return false">林夏在德国</a>
+  </div>
 </div>
 <script>
 /* 首页新闻轮播卡 —— 数据来自 news/feed.json（gen_news_feed.py 生成）。
