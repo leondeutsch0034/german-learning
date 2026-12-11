@@ -4,9 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="廖同学 · 12/11 专属练习">
+<meta name="description" content="第四单元 Menschen und Häuser：五个人住在哪儿、房间名、看房对话、物主冠词与第 4 格；含作业清单与朗读。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leons Deutschzentrum">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="廖同学 · 12/11 专属练习：第四单元 人与房子">
+<meta property="og:description" content="第四单元 Menschen und Häuser：五个人住在哪儿、房间名、看房对话、物主冠词与第 4 格；含作业清单与朗读。">
 <meta property="og:image" content="https://leondeutsch.cn/student/img/liaoxin-1211-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://leondeutsch.cn/student/liaoxin-1211.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="廖同学 · 12/11 专属练习">
+<meta name="twitter:description" content="第四单元 Menschen und Häuser：谁会住、怎么住、这是谁的。">
+<meta name="twitter:image" content="https://leondeutsch.cn/student/img/liaoxin-1211-og.jpg">
 <title>廖同学 · 12/11 专属练习 | Leons Deutschzentrum</title>
 <style>
 :root{
@@ -133,8 +144,11 @@ details.sol ol{margin:6px 0 0;padding-left:20px}
   .vokab td{border:none;padding:3px 0;display:block}
   .vokab td:nth-child(2),.vokab td:nth-child(4){color:var(--grau);font-size:12.6px}
 }
+.xclr{border:1px solid #e0d3bd;background:#fbf5e8;color:#9a9083;border-radius:50%;
+  width:21px;height:21px;line-height:1;font-size:14px;padding:0;cursor:pointer;vertical-align:middle;margin-left:4px}
+.xclr:hover{color:#b3261e;border-color:#b3261e;background:#fdecea}
 @media print{
-  nav.top,.progressbar,.btn,.score{display:none!important}
+  nav.top,.progressbar,.btn,.score,.xclr{display:none!important}
   body{background:#fff;font-size:11.5pt}
   .card,.karte-kultur{break-inside:avoid;box-shadow:none}
   header.hero{background:#7c1d1d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -793,9 +807,11 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
     opt.addEventListener('click',()=>{
       const grp = opt.closest('.mc');
       if(!grp) return;
-      // 允许改选：点别的选项就把这一组的旧选择撤掉
+      const was = opt.classList.contains('correct') || opt.classList.contains('wrong');
+      // 改选：点别的选项撤旧选择；再点一次已选的选项 = 清空这一题
       grp.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
       delete grp.dataset.done;
+      if(was) return;
       opt.classList.add(opt.dataset.ok === '1' ? 'correct' : 'wrong');
       if(opt.dataset.ok === '1') grp.dataset.done = '1';
     });
@@ -829,6 +845,33 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
     if(e.key==='Enter'){ e.preventDefault(); const n=inputs[idx+1]; if(n) n.focus(); }
   }));
 
+  /* ── 单题清空 ──────────────────────────────────────── */
+  function refreshScore(card){
+    if(!card) return;
+    const all=[...card.querySelectorAll('input.blank[data-a]')];
+    const sc=card.querySelector('.score');
+    if(!all.length || !sc || !sc.textContent) return;
+    const ok=all.filter(i=>i.dataset.good==='1').length;
+    sc.textContent='答对 '+ok+' / '+all.length;
+  }
+  function clearField(el){
+    el.value='';
+    el.classList.remove('ok','bad');
+    delete el.dataset.good;
+    refreshScore(el.closest('.card'));
+    el.dispatchEvent(new Event('input',{bubbles:true}));
+    update();
+  }
+  document.querySelectorAll('input.blank, textarea').forEach(el=>{
+    if(el.dataset.clr) return;
+    el.dataset.clr='1';
+    const b=document.createElement('button');
+    b.type='button'; b.className='xclr'; b.textContent='×';
+    b.title='清空这一题'; b.setAttribute('aria-label','清空这一题');
+    b.addEventListener('click',e=>{ e.preventDefault(); clearField(el); });
+    el.insertAdjacentElement('afterend', b);
+  });
+
   /* ── 重做 / 清空 ───────────────────────────────────── */
   function clearInputs(scope){
     scope.querySelectorAll('input.blank').forEach(i=>{
@@ -856,7 +899,7 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   document.querySelectorAll('button.btn[onclick*="checkGroup"]').forEach(btn=>{
     if(btn.dataset.noredo) return;
     const b=document.createElement('button');
-    b.type='button'; b.className='btn ghost'; b.textContent='重做本组';
+    b.type='button'; b.className='btn ghost'; b.textContent='清空本大题';
     b.style.marginLeft='8px';
     b.addEventListener('click',()=>resetCard(btn.closest('.card')));
     btn.insertAdjacentElement('afterend', b);
