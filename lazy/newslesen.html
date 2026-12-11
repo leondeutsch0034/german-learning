@@ -135,57 +135,6 @@
 .nl-issue{display:none}
 .nl-issue.is-on{display:block}
 
-/* ── 栏目头：让「分级阅读」这件事一眼看懂（2026-12-11 加）──
-   学德语的人第一次进来，先看到「同一条新闻有六个难度」，
-   再看到「怎么用这一页学」和「读更多分级内容」的出口。 */
-.nl-intro{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;
-  padding:24px 26px;margin:0 0 18px;border-radius:16px;
-  background:
-    radial-gradient(120% 90% at 0% 0%,rgba(246,211,101,.13),rgba(246,211,101,.03) 50%,transparent 72%),
-    linear-gradient(160deg,#0f1e3a,#132540);
-  border:1px solid rgba(246,211,101,.20);position:relative;overflow:hidden}
-.nl-intro::before{content:'';position:absolute;left:22px;right:22px;top:0;height:2px;
-  background:linear-gradient(90deg,transparent,rgba(246,211,101,.75) 24%,#fff3b8 50%,rgba(246,211,101,.75) 76%,transparent)}
-.nl-intro-eyebrow{font-size:.66rem;letter-spacing:.18em;font-weight:700;color:var(--nl-gold);
-  text-transform:uppercase;margin-bottom:10px}
-.nl-intro-title{font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.2;color:#fef3c7;
-  font-weight:900;letter-spacing:.01em;margin:0 0 10px}
-.nl-intro-title em{font-style:normal;color:var(--nl-gold)}
-.nl-intro-lede{font-size:.9rem;line-height:1.72;color:#a9b9d0;margin:0 0 14px}
-.nl-intro-lede b{color:#fde68a;font-weight:700}
-.nl-lvchips{display:flex;flex-wrap:wrap;gap:7px}
-.nl-lvchips button{display:flex;flex-direction:column;gap:1px;text-align:left;
-  background:rgba(255,255,255,.035);border:1px solid rgba(148,163,184,.24);
-  border-radius:10px;padding:7px 11px;cursor:pointer;font:inherit;
-  color:#9db0ca;transition:.18s}
-.nl-lvchips button:hover{border-color:rgba(246,211,101,.6);background:rgba(246,211,101,.08);
-  transform:translateY(-1px)}
-.nl-lvchips button b{font-size:.84rem;font-weight:800;color:var(--nl-gold);letter-spacing:.03em}
-.nl-lvchips button i{font-style:normal;font-size:.66rem;color:#93a6c0;white-space:nowrap}
-.nl-lvchips button.is-off{opacity:.42}
-.nl-lvchips button.is-off b{color:#8ea4c2}
-.nl-lvhint{margin:10px 0 0;font-size:.72rem;color:#7f93ae;line-height:1.5}
-.nl-intro-side{padding:14px 16px;border-radius:12px;background:rgba(8,16,32,.35);
-  border:1px solid rgba(30,58,95,.9);align-self:start}
-.nl-how-t{font-size:.72rem;letter-spacing:.12em;font-weight:700;color:var(--nl-gold);
-  margin-bottom:10px;text-transform:uppercase}
-.nl-how{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.nl-how li{font-size:.8rem;line-height:1.6;color:#a9b9d0;padding-left:2px}
-.nl-how b{color:#fef3c7;font-weight:700;margin-right:3px}
-.nl-more{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:7px;
-  padding-top:14px;border-top:1px solid rgba(246,211,101,.12);font-size:.76rem;color:#8fa2bc}
-.nl-more-t{margin-right:2px}
-.nl-more a{color:#c9d6e8;text-decoration:none;border:1px solid rgba(148,163,184,.26);
-  border-radius:14px;padding:4px 11px;transition:.18s}
-.nl-more a:hover{border-color:rgba(246,211,101,.55);color:var(--nl-gold);background:rgba(246,211,101,.06)}
-@media(max-width:760px){
-  .nl-intro{grid-template-columns:1fr;gap:16px;padding:18px 16px}
-  .nl-intro-title{font-size:1.4rem}
-  .nl-intro-lede{font-size:.84rem}
-  .nl-lvchips button{padding:6px 9px}
-  .nl-more{font-size:.72rem}
-}
-
 @media(max-width:600px){
   .nl-page{padding:26px 2px 52px}
   .nl-page+.nl-page{border-left:none}
@@ -199,41 +148,6 @@
 </style>
 
   <div class="nl-wrap is-on" data-lang="de">
-
-    <header class="nl-intro">
-      <div class="nl-intro-main">
-        <div class="nl-intro-eyebrow">Deutsche Nachrichten · Nach Niveau · 每天更新</div>
-        <h1 class="nl-intro-title">德语新闻 · <em>分级阅读</em></h1>
-        <p class="nl-intro-lede">同一条德国新闻，从 <b>A1</b> 到 <b>C2</b> 重新写几遍。先挑<b>读得懂的那一档</b>读，读顺了再往上跳一档——今天就能多读懂一句德语。</p>
-        <div class="nl-lvchips" id="nl-lvchips">
-          <button type="button" data-lv="A1" onclick="nlJumpLv('A1')"><b>A1</b><i>零基础 · 最短句</i></button>
-          <button type="button" data-lv="A2" onclick="nlJumpLv('A2')"><b>A2</b><i>完整短句</i></button>
-          <button type="button" data-lv="B1" onclick="nlJumpLv('B1')"><b>B1</b><i>新闻报道写法</i></button>
-          <button type="button" data-lv="B2" onclick="nlJumpLv('B2')"><b>B2</b><i>书面语长句</i></button>
-          <button type="button" data-lv="C1" onclick="nlJumpLv('C1')"><b>C1</b><i>报刊评论笔法</i></button>
-          <button type="button" data-lv="C2" onclick="nlJumpLv('C2')"><b>C2</b><i>接近母语者</i></button>
-        </div>
-        <p class="nl-lvhint" id="nl-lvhint">点一档，直接翻到这一档；读完可以再往上点一档。</p>
-      </div>
-      <div class="nl-intro-side">
-        <div class="nl-how-t">这一页怎么用</div>
-        <ul class="nl-how">
-          <li><b>① 听</b>先点 🎧 听一遍这一档，让耳朵先熟。</li>
-          <li><b>② 读</b>德语一句、中文一句，把这件事读懂。</li>
-          <li><b>③ 升</b>再点上面更高的档，看同一件事怎么换一种说法。</li>
-          <li><b>④ 记</b>最后一页是生词表，挑三个带走。</li>
-        </ul>
-      </div>
-      <div class="nl-more">
-        <span class="nl-more-t">读完这条，还想读更多分级内容 →</span>
-        <a href="#" onclick="showPage('a2lesen');return false">A2 阅读</a>
-        <a href="#" onclick="showPage('b1-lesen');return false">B1 阅读</a>
-        <a href="#" onclick="showPage('b2lesen');return false">B2 阅读</a>
-        <a href="#" onclick="showPage('echt');return false">德国人才不这么说</a>
-        <a href="#" onclick="showPage('serie');return false">林夏在德国</a>
-      </div>
-    </header>
-
     <div class="nl-topbar">
       <select class="nl-ep-select" onchange="nlShow(this.value)">
         <option value="1">第 01 期 · 德国研究者获得诺贝尔医学奖</option>
@@ -11265,7 +11179,6 @@
 
 
   <div class="nl-wrap" data-lang="en">
-
     <div class="nl-topbar">
       <select class="nl-ep-select" onchange="nlShow(this.value)">
         <option value="1">第 01 期 · 德国研究者获得诺贝尔医学奖</option>
@@ -19642,7 +19555,6 @@ function nlSync(){
   var r = nlRoot(); if (!r) return;
   var i = nlIdx(), n = nlPageCnt();
   nlDots();
-  nlChips();
   var c = r.querySelector('.nl-count');
   if (c) c.textContent = (i + 1) + ' / ' + n;
   r.querySelectorAll('.nl-dot').forEach(function(d, k){ d.classList.toggle('is-on', k === i); });
@@ -19653,51 +19565,6 @@ function nlSync(){
   nlHash();
 }
 
-/* ══════ 栏目头的档位按钮 ══════
-   点 A1/B1/C2 直接翻到这一期对应的那一页。
-   老期数只有 A1–B2：点了没有的档，就跳到最接近的一档并说明，
-   不让按钮变成死键。 */
-var NL_LV_ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-function nlDeTrack(){
-  var w = document.querySelector('.nl-wrap[data-lang="de"]');
-  var a = w && w.querySelector('.nl-issue.is-on');
-  return a && a.querySelector('.nl-track');
-}
-function nlChips(){
-  var box = document.getElementById('nl-lvchips');
-  if (!box) return;
-  var t = nlDeTrack(); if (!t) return;
-  var have = {};
-  t.querySelectorAll('.nl-page').forEach(function(p){
-    if (p.dataset && p.dataset.lv) have[p.dataset.lv] = 1;
-  });
-  box.querySelectorAll('[data-lv]').forEach(function(b){
-    var ok = !!have[b.dataset.lv];
-    b.classList.toggle('is-off', !ok);
-    b.title = ok ? ('翻到 ' + b.dataset.lv + ' 档') : ('这一期没有 ' + b.dataset.lv + ' 档');
-  });
-}
-function nlJumpLv(lv){
-  var t = nlDeTrack(); if (!t) return;
-  var pages = t.querySelectorAll('.nl-page');
-  var want = NL_LV_ORDER.indexOf(lv), best = -1, bestD = 99;
-  var hint = document.getElementById('nl-lvhint');
-  for (var i = 0; i < pages.length; i++) {
-    var plv = (pages[i].dataset && pages[i].dataset.lv) || '';
-    if (plv === lv) {
-      nlPage(i);
-      if (hint) hint.textContent = '现在读的是 ' + lv + ' 档 · 读完可以再往上点一档。';
-      return;
-    }
-    var k = NL_LV_ORDER.indexOf(plv);
-    if (k >= 0) { var d = Math.abs(k - want); if (d < bestD) { bestD = d; best = i; } }
-  }
-  if (best >= 0) {
-    nlPage(best);
-    var got = pages[best].dataset.lv;
-    if (hint) hint.textContent = '这一期只写到 ' + got + ' 档（早几期没有 C1 / C2）· 最新一期六档齐全。';
-  }
-}
 function nlPage(i){
   var t = nlTrack(); if (!t) return;
   i = Math.max(0, Math.min(nlPageCnt() - 1, i));
