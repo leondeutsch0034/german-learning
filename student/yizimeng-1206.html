@@ -946,5 +946,115 @@ document.getElementById('lockbtn').addEventListener('click', function(){
 window.STU_SLUG='yizimeng';window.STU_TOKEN='b00e0e1d7ff2c226b472653851bb83ae10fe2780297d5a4e9cf637169141b55b';window.STU_PAGE='yizimeng-1206';
 (function(){ if (window.StuRecord) StuRecord.bindForm(window.STU_PAGE); })();
 </script>
+
+<!-- clear-tools:paper -->
+<style>
+/* ---- 清空工具 ---- */
+.xclr{border:1px solid #e0d3bd;background:#fbf5e8;color:#9a9083;border-radius:50%;
+  width:21px;height:21px;line-height:1;font-size:14px;padding:0;cursor:pointer;vertical-align:middle;margin-left:4px}
+.xclr:hover{color:#b3261e;border-color:#b3261e;background:#fdecea}
+.ct-clearall{flex:none;font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid currentColor;
+  background:transparent;cursor:pointer;margin-left:6px}
+@media print{.xclr,.ct-clearall{display:none!important}}
+</style>
+<script>
+/* 纸面型页面：单题清空 / 改选 / 清空本大题 / 清空全部 */
+(function(){
+  function boot(){
+    if (window.__clearTools) return;
+    window.__clearTools = 1;
+    function paint(scope){}
+    function refreshScore(card){
+      if(!card) return;
+      var all=[].slice.call(card.querySelectorAll('input.blank[data-a]'));
+      var sc=card.querySelector('.score');
+      if(!all.length||!sc||!sc.textContent) return;
+      var ok=all.filter(function(i){return i.dataset.good==='1';}).length;
+      sc.textContent='答对 '+ok+' / '+all.length;
+    }
+    function dirty(el){
+      var first=el||document.querySelector('input.blank, textarea');
+      if(first) first.dispatchEvent(new Event('input',{bubbles:true}));
+      document.dispatchEvent(new Event('stu:reset'));
+    }
+    function clearField(el){
+      el.value=''; el.classList.remove('ok','bad'); delete el.dataset.good;
+      refreshScore(el.closest('.card'));
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    function addX(el){
+      if(el.dataset.clr) return;
+      el.dataset.clr='1';
+      var b=document.createElement('button');
+      b.type='button'; b.className='xclr'; b.textContent='×';
+      b.title='清空这一题'; b.setAttribute('aria-label','清空这一题');
+      b.addEventListener('click',function(e){ e.preventDefault(); clearField(el); });
+      el.insertAdjacentElement('afterend',b);
+    }
+    function clearMC(mc){
+      [].slice.call(mc.querySelectorAll('.opt')).forEach(function(o){o.classList.remove('correct','wrong');});
+      delete mc.dataset.done;
+    }
+    [].slice.call(document.querySelectorAll('input.blank, textarea')).forEach(addX);
+    [].slice.call(document.querySelectorAll('.mc')).forEach(function(mc){
+      if(mc.dataset.clr) return;
+      mc.dataset.clr='1';
+      var b=document.createElement('button');
+      b.type='button'; b.className='xclr'; b.textContent='×';
+      b.title='清空这一题'; b.setAttribute('aria-label','清空这一题');
+      b.addEventListener('click',function(e){ e.preventDefault(); clearMC(mc); dirty(); });
+      mc.appendChild(b);
+    });
+    // 改选 / 再点取消：接管选择题点击
+    document.addEventListener('click',function(e){
+      var opt=e.target.closest && e.target.closest('.mc .opt');
+      if(!opt) return;
+      e.preventDefault(); e.stopPropagation();
+      var grp=opt.closest('.mc');
+      var was=opt.classList.contains('correct')||opt.classList.contains('wrong');
+      clearMC(grp);
+      if(!was){
+        opt.classList.add(opt.dataset.ok==='1'?'correct':'wrong');
+        if(opt.dataset.ok==='1') grp.dataset.done='1';
+      }
+      dirty();
+    },true);
+    function clearInputs(scope){
+      [].slice.call(scope.querySelectorAll('input.blank')).forEach(function(i){
+        i.value=''; i.classList.remove('ok','bad'); delete i.dataset.good;
+      });
+      [].slice.call(scope.querySelectorAll('textarea')).forEach(function(t){t.value='';});
+      [].slice.call(scope.querySelectorAll('.mc')).forEach(clearMC);
+      [].slice.call(scope.querySelectorAll('.score')).forEach(function(s){s.textContent='';});
+      [].slice.call(scope.querySelectorAll('details.sol')).forEach(function(d){d.open=false;});
+    }
+    [].slice.call(document.querySelectorAll('button.btn[onclick*="checkGroup"]')).forEach(function(btn){
+      if(btn.dataset.ctRedo) return;
+      btn.dataset.ctRedo='1';
+      var b=document.createElement('button');
+      b.type='button'; b.className='btn ghost'; b.textContent='清空本大题';
+      b.style.marginLeft='8px';
+      b.addEventListener('click',function(){
+        var card=btn.closest('.card'); if(!card) return;
+        clearInputs(card); dirty(card.querySelector('input.blank, textarea'));
+      });
+      btn.insertAdjacentElement('afterend',b);
+    });
+    var bar=document.querySelector('.progressbar');
+    if(bar && !bar.querySelector('.ct-clearall')){
+      var c=document.createElement('button');
+      c.type='button'; c.className='ct-clearall'; c.textContent='清空全部';
+      c.addEventListener('click',function(){
+        if(!confirm('清空整页作答？已存的云端记录会一起清掉，然后可以重新写一遍。')) return;
+        clearInputs(document); dirty(document);
+      });
+      bar.appendChild(c);
+    }
+    if (window.update) { try{window.update();}catch(e){} }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
 </body>
 </html>

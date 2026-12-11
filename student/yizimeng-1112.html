@@ -642,5 +642,72 @@ document.getElementById('lock').addEventListener('click', function(){
   else later();
 })();
 </script>
+
+<!-- clear-tools:engine -->
+<style>
+/* ---- 清空工具 ---- */
+.xclr{border:1px solid #e0d3bd;background:#fbf5e8;color:#9a9083;border-radius:50%;
+  width:21px;height:21px;line-height:1;font-size:14px;padding:0;cursor:pointer;vertical-align:middle;margin-left:4px}
+.xclr:hover{color:#b3261e;border-color:#b3261e;background:#fdecea}
+.ct-clearall{flex:none;font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid currentColor;
+  background:transparent;cursor:pointer;margin-left:6px}
+@media print{.xclr,.ct-clearall{display:none!important}}
+</style>
+<script>
+/* 引擎型页面：单题清空 / 清空全部（每组原有「重做」保留） */
+(function(){
+  function boot(){
+    if(!window.renderExercises || typeof state==='undefined') return;
+    if(window.__clearTools) return;
+    window.__clearTools=1;
+    function addX(){
+      var items=document.querySelectorAll('#exercises .item[data-i]');
+      for(var k=0;k<items.length;k++){
+        var item=items[k];
+        if(item.querySelector('.xclr')) continue;
+        var root=item.closest('[id^="ex-"]'); if(!root) continue;
+        var exId=root.id.slice(3), i=item.dataset.i;
+        var b=document.createElement('button');
+        b.type='button'; b.className='xclr'; b.textContent='×';
+        b.title='清空这一题'; b.setAttribute('aria-label','清空这一题');
+        (function(exId,i){
+          b.addEventListener('click',function(e){
+            e.preventDefault(); e.stopPropagation();
+            if(state.ans && state.ans[exId]) delete state.ans[exId][i];
+            if(state.checked) delete state.checked[exId];
+            if(state.solved) delete state.solved[exId];
+            save(); renderExercises(); updateProgress();
+          });
+        })(exId,i);
+        var host=item.querySelector('.q')||item;
+        host.appendChild(b);
+      }
+    }
+    var obs=new MutationObserver(function(){ addX(); });
+    var box=document.getElementById('exercises');
+    if(box) obs.observe(box,{childList:true,subtree:true});
+    addX();
+    setTimeout(addX,400);
+
+    var prog=document.querySelector('.progress')||document.querySelector('.progressbar');
+    if(prog && !prog.querySelector('.ct-clearall')){
+      var c=document.createElement('button');
+      c.type='button'; c.className='ct-clearall'; c.textContent='清空全部作答';
+      c.addEventListener('click',function(){
+        if(!confirm('清空整页作答？云端记录会一起清掉，然后可以重新写一遍。')) return;
+        state.ans={}; state.solved={}; state.checked={}; state.revealed={};
+        if(state.order) state.order={};
+        save(); renderExercises(); updateProgress();
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+      prog.appendChild(c);
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,300);});
+  else setTimeout(boot,300);
+  // 解锁后才 showApp，再补一次
+  setTimeout(function(){ if(window.showApp && !window.__clearTools) boot(); },1200);
+})();
+</script>
 </body>
 </html>
