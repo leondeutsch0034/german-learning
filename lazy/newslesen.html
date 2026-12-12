@@ -1,7 +1,7 @@
-<div class="nl-langbar">
+<div class="nl-langbar-wrap"><div class="nl-langbar">
   <button class="nl-lang is-on" type="button" data-lang="de" onclick="nlLang(this,'de')">德语</button>
   <button class="nl-lang" type="button" data-lang="en" onclick="nlLang(this,'en')">英语</button>
-</div>
+</div></div>
 <style>
 .nl-wrap{--nl-gold:#f6d365;--nl-line:#1e3a5f;--nl-dim:#8ba3c4;--nl-dim2:#64789a;
   --nl-read:720px;max-width:1040px;margin:0 auto;padding:0 20px 56px}
@@ -64,14 +64,15 @@
 
 .nl-kicker{font-size:11px;letter-spacing:.34em;color:var(--nl-gold);
   opacity:.9;margin-bottom:22px;font-weight:700}
-.nl-cover-de{font-size:clamp(1.55rem,3.4vw,2.6rem);line-height:1.24;color:#fff;
+.nl-cover-de{font-size:clamp(1.4rem,2.9vw,2.2rem);line-height:1.28;color:#fff;
   margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
-.nl-cover-zh{font-size:clamp(.95rem,1.7vw,1.18rem);color:var(--nl-dim);
+.nl-cover-zh{font-size:clamp(.9rem,1.6vw,1.05rem);color:#bccbe0;
   line-height:1.6;margin:0 0 24px}
-.nl-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:.76rem;color:var(--nl-dim2)}
-.nl-meta span{padding:4px 12px;border:1px solid var(--nl-line);border-radius:20px;
+.nl-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.72rem;color:var(--nl-dim2)}
+.nl-meta span{padding:3px 11px;border:1px solid var(--nl-line);border-radius:20px;
   letter-spacing:.02em}
 .nl-meta span.k{color:var(--nl-gold);border-color:rgba(246,211,101,.35)}
+.nl-meta .nl-src-chip{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nl-hint{margin-top:30px;font-size:.78rem;color:var(--nl-dim2);letter-spacing:.06em}
 /* 主题包互链（这一期属于某个「主题闭环」时） */
 .nl-theme{display:inline-block;margin-top:16px;font-size:.84rem;font-weight:700;
@@ -119,6 +120,7 @@
 .nl-dot.is-on{background:var(--nl-gold);color:#12244a;border-color:var(--nl-gold)}
 
 /* ── 语言切换（德语 / 英语各一套完整结构）── */
+.nl-langbar-wrap{max-width:1040px;margin:0 auto;padding:10px 20px 0;box-sizing:border-box}
 .nl-langbar{--nl-gold:#f6d365;--nl-line:#1e3a5f;display:inline-flex;gap:2px;
   margin:0 0 10px;padding:2px;border-radius:999px;
   background:rgba(8,16,32,.55);border:1px solid rgba(30,58,95,.9)}
@@ -144,12 +146,19 @@
 @media(max-width:600px){
   .nl-page{padding:10px 2px 52px}
   .nl-pg-cover{padding-top:0}
+  .nl-langbar-wrap{padding:8px 12px 0}
+  .nl-hero{min-height:38vh}
+  .nl-hook{font-size:1.7rem}
+  .nl-kicker{font-size:10px;letter-spacing:.18em;line-height:1.5}
+  .nl-topbar-b .nl-ep-select{flex:1 1 100%;max-width:100%}
+  .nl-topbar-b .nl-ctl{margin-left:0;width:100%;justify-content:center;gap:18px}
+  .nl-wrap{padding-bottom:96px}
   .nl-page+.nl-page{border-left:none}
   .nl-line{padding-left:0;margin-bottom:22px}
   .nl-no{position:static;display:block;margin-bottom:4px}
   .nl-wgrid{grid-template-columns:1fr 1fr;gap:8px 14px}
   .nl-w{font-size:.84rem}
-  .nl-dot{padding:5px 11px;font-size:.71rem}
+  .nl-dot{padding:4px 9px;font-size:.68rem}
   .nl-ctl{gap:6px}
 }
 </style>
@@ -172,7 +181,7 @@
         <div class="nl-meta">
           <span class="k">第 01 期</span>
           <span>2026-10-05</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk)</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -267,7 +276,7 @@
         <div class="nl-meta">
           <span class="k">第 02 期</span>
           <span>2026-10-08</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk)</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -368,7 +377,7 @@
         <div class="nl-meta">
           <span class="k">第 03 期</span>
           <span>2026-10-04</span>
-          <span>Deutschlandfunk · Oktoberfest.de</span>
+          <span class="nl-src-chip">Deutschlandfunk · Oktoberfest.de</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -461,7 +470,7 @@
         <div class="nl-meta">
           <span class="k">第 04 期</span>
           <span>2026-08-01</span>
-          <span>BMFSFJ · Deutsches Schulportal · ver.di</span>
+          <span class="nl-src-chip">BMFSFJ · Deutsches Schulportal · ver.di</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -554,7 +563,7 @@
         <div class="nl-meta">
           <span class="k">第 05 期</span>
           <span>2026-10-10</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · Langenscheidt</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · Langenscheidt</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -651,7 +660,7 @@
         <div class="nl-meta">
           <span class="k">第 06 期</span>
           <span>2026-10-01</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · Verkehrsministerkonferenz</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · Verkehrsministerkonferenz</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -744,7 +753,7 @@
         <div class="nl-meta">
           <span class="k">第 07 期</span>
           <span>2026-10-09</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-09</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -843,7 +852,7 @@
         <div class="nl-meta">
           <span class="k">第 08 期</span>
           <span>2026-10-12</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-12</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -942,7 +951,7 @@
         <div class="nl-meta">
           <span class="k">第 09 期</span>
           <span>2026-10-13</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-13</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1035,7 +1044,7 @@
         <div class="nl-meta">
           <span class="k">第 10 期</span>
           <span>2026-07-01</span>
-          <span>Deutsche Rentenversicherung · Bundesregierung · tagesschau</span>
+          <span class="nl-src-chip">Deutsche Rentenversicherung · Bundesregierung · tagesschau</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1128,7 +1137,7 @@
         <div class="nl-meta">
           <span class="k">第 11 期</span>
           <span>2026-10-14</span>
-          <span>Destatis · Bundesregierung · Calquify</span>
+          <span class="nl-src-chip">Destatis · Bundesregierung · Calquify</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1221,7 +1230,7 @@
         <div class="nl-meta">
           <span class="k">第 12 期</span>
           <span>2026-10-14</span>
-          <span>miete-aktuell.de · Mineko · Engel &amp; Völkers</span>
+          <span class="nl-src-chip">miete-aktuell.de · Mineko · Engel &amp; Völkers</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1314,7 +1323,7 @@
         <div class="nl-meta">
           <span class="k">第 13 期</span>
           <span>2026-01-01</span>
-          <span>vdek · Ärzteblatt · Finanztip</span>
+          <span class="nl-src-chip">vdek · Ärzteblatt · Finanztip</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1407,7 +1416,7 @@
         <div class="nl-meta">
           <span class="k">第 14 期</span>
           <span>2026-10-12</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · Museums-Atlas</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · Museums-Atlas</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1500,7 +1509,7 @@
         <div class="nl-meta">
           <span class="k">第 15 期</span>
           <span>2026-10-15</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-15</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1595,7 +1604,7 @@
         <div class="nl-meta">
           <span class="k">第 16 期</span>
           <span>2026-10-15</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-15</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1693,7 +1702,7 @@
         <div class="nl-meta">
           <span class="k">第 17 期</span>
           <span>2026-10-17</span>
-          <span>Deloitte/Zukunft Fahrrad 2026 · JobRad · § 3 Nr. 37 EStG</span>
+          <span class="nl-src-chip">Deloitte/Zukunft Fahrrad 2026 · JobRad · § 3 Nr. 37 EStG</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1786,7 +1795,7 @@
         <div class="nl-meta">
           <span class="k">第 18 期</span>
           <span>2026-10-15</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-15</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1885,7 +1894,7 @@
         <div class="nl-meta">
           <span class="k">第 19 期</span>
           <span>2026-10-17</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-17</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -1979,7 +1988,7 @@
         <div class="nl-meta">
           <span class="k">第 20 期</span>
           <span>2026-10-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -2073,7 +2082,7 @@
         <div class="nl-meta">
           <span class="k">第 21 期</span>
           <span>2026-10-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -2170,7 +2179,7 @@
         <div class="nl-meta">
           <span class="k">第 22 期</span>
           <span>2026-10-17</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-17</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -2267,7 +2276,7 @@
         <div class="nl-meta">
           <span class="k">第 23 期</span>
           <span>2026-10-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -2365,7 +2374,7 @@
         <div class="nl-meta">
           <span class="k">第 24 期</span>
           <span>2026-10-17</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-17</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -2462,7 +2471,7 @@
         <div class="nl-meta">
           <span class="k">第 25 期</span>
           <span>2026-10-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -2558,7 +2567,7 @@
         <div class="nl-meta">
           <span class="k">第 26 期</span>
           <span>2026-10-18</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-18</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -2655,7 +2664,7 @@
         <div class="nl-meta">
           <span class="k">第 27 期</span>
           <span>2026-10-18</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-18</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -2752,7 +2761,7 @@
         <div class="nl-meta">
           <span class="k">第 28 期</span>
           <span>2026-10-19</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-19</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -2847,7 +2856,7 @@
         <div class="nl-meta">
           <span class="k">第 29 期</span>
           <span>2026-10-19</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-19</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -2944,7 +2953,7 @@
         <div class="nl-meta">
           <span class="k">第 30 期</span>
           <span>2026-10-20</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-20</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -3059,7 +3068,7 @@
         <div class="nl-meta">
           <span class="k">第 31 期</span>
           <span>2026-10-22</span>
-          <span>Kultusministerien der Länder · Schulprogramme · Antolin</span>
+          <span class="nl-src-chip">Kultusministerien der Länder · Schulprogramme · Antolin</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -3178,7 +3187,7 @@
         <div class="nl-meta">
           <span class="k">第 32 期</span>
           <span>2026-10-23</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-23</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -3295,7 +3304,7 @@
         <div class="nl-meta">
           <span class="k">第 33 期</span>
           <span>2026-10-23</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-23</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -3411,7 +3420,7 @@
         <div class="nl-meta">
           <span class="k">第 34 期</span>
           <span>2026-10-26</span>
-          <span>Forsa / Studienkreis 2024 · Ganztagsförderungsgesetz (GaFöG)</span>
+          <span class="nl-src-chip">Forsa / Studienkreis 2024 · Ganztagsförderungsgesetz (GaFöG)</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -3500,7 +3509,7 @@
         <div class="nl-meta">
           <span class="k">第 35 期</span>
           <span>2026-10-26</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-26</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -3617,7 +3626,7 @@
         <div class="nl-meta">
           <span class="k">第 36 期</span>
           <span>2026-10-27</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) 2026-10-27 · AFP/CNN/SRF 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) 2026-10-27 · AFP/CNN/SRF 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -3731,7 +3740,7 @@
         <div class="nl-meta">
           <span class="k">第 37 期</span>
           <span>2026-10-28</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-27 · BGE/tagesschau 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-27 · BGE/tagesschau 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -3846,7 +3855,7 @@
         <div class="nl-meta">
           <span class="k">第 38 期</span>
           <span>2026-10-29</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-29 · tagesschau/ZDF/FAZ 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-29 · tagesschau/ZDF/FAZ 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -3963,7 +3972,7 @@
         <div class="nl-meta">
           <span class="k">第 39 期</span>
           <span>2026-10-31</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-31 · Deutschlandfunk/SRF/SZ/Kurier 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-31 · Deutschlandfunk/SRF/SZ/Kurier 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -4083,7 +4092,7 @@
         <div class="nl-meta">
           <span class="k">第 40 期</span>
           <span>2026-11-01</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-01 · tagesschau/n-tv/ORF/BR/Kurier 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-01 · tagesschau/n-tv/ORF/BR/Kurier 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -4200,7 +4209,7 @@
         <div class="nl-meta">
           <span class="k">第 41 期</span>
           <span>2026-11-01</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-01 · Tagesspiegel/SZ/dpa/SBS/ABC 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-01 · Tagesspiegel/SZ/dpa/SBS/ABC 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -4321,7 +4330,7 @@
         <div class="nl-meta">
           <span class="k">第 42 期</span>
           <span>2026-11-03</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · dpa/n-tv/WELT</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · dpa/n-tv/WELT</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -4437,7 +4446,7 @@
         <div class="nl-meta">
           <span class="k">第 43 期</span>
           <span>2026-11-04</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · dpa / Süddeutsche / Tagesspiegel</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · dpa / Süddeutsche / Tagesspiegel</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -4554,7 +4563,7 @@
         <div class="nl-meta">
           <span class="k">第 44 期</span>
           <span>2026-11-06</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-06 · MDR/ARD、Bundestag.de、Bayerischer Landtag 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-06 · MDR/ARD、Bundestag.de、Bayerischer Landtag 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -4671,7 +4680,7 @@
         <div class="nl-meta">
           <span class="k">第 45 期</span>
           <span>2026-11-07</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-07 · Spiegel/FAZ/Merkur/dpa 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-07 · Spiegel/FAZ/Merkur/dpa 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -4786,7 +4795,7 @@
         <div class="nl-meta">
           <span class="k">第 46 期</span>
           <span>2026-11-06</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-06</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -4903,7 +4912,7 @@
         <div class="nl-meta">
           <span class="k">第 47 期</span>
           <span>2026-11-08</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-08</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -5018,7 +5027,7 @@
         <div class="nl-meta">
           <span class="k">第 48 期</span>
           <span>2026-11-11</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-11</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -5133,7 +5142,7 @@
         <div class="nl-meta">
           <span class="k">第 49 期</span>
           <span>2026-11-13</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-13 · tagesschau/FAZ/WELT/BR/ZDF 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-13 · tagesschau/FAZ/WELT/BR/ZDF 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -5250,7 +5259,7 @@
         <div class="nl-meta">
           <span class="k">第 50 期</span>
           <span>2026-11-13</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-13</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -5367,7 +5376,7 @@
         <div class="nl-meta">
           <span class="k">第 51 期</span>
           <span>2026-11-13</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-13 · ARD/SRF 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-13 · ARD/SRF 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -5485,7 +5494,7 @@
         <div class="nl-meta">
           <span class="k">第 52 期</span>
           <span>2026-11-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-16</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -5605,7 +5614,7 @@
         <div class="nl-meta">
           <span class="k">第 53 期</span>
           <span>2026-11-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-16</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -5724,7 +5733,7 @@
         <div class="nl-meta">
           <span class="k">第 54 期</span>
           <span>2026-11-17</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-17 · ADS/FAZ/ZDF 交叉核对</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-17 · ADS/FAZ/ZDF 交叉核对</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -5841,7 +5850,7 @@
         <div class="nl-meta">
           <span class="k">第 55 期</span>
           <span>2026-11-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-16</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -5957,7 +5966,7 @@
         <div class="nl-meta">
           <span class="k">第 56 期</span>
           <span>2026-11-18</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-18</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -6074,7 +6083,7 @@
         <div class="nl-meta">
           <span class="k">第 57 期</span>
           <span>2026-11-17</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-17</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -6192,7 +6201,7 @@
         <div class="nl-meta">
           <span class="k">第 58 期</span>
           <span>2026-11-18</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-18</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -6308,7 +6317,7 @@
         <div class="nl-meta">
           <span class="k">第 59 期</span>
           <span>2026-11-19</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-19</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -6423,7 +6432,7 @@
         <div class="nl-meta">
           <span class="k">第 60 期</span>
           <span>2026-11-20</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-20</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -6540,7 +6549,7 @@
         <div class="nl-meta">
           <span class="k">第 61 期</span>
           <span>2026-11-19</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-19</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -6658,7 +6667,7 @@
         <div class="nl-meta">
           <span class="k">第 62 期</span>
           <span>2026-11-20</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-20</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -6774,7 +6783,7 @@
         <div class="nl-meta">
           <span class="k">第 63 期</span>
           <span>2026-11-19</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-19</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -6893,7 +6902,7 @@
         <div class="nl-meta">
           <span class="k">第 64 期</span>
           <span>2026-11-21</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-21</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -7008,7 +7017,7 @@
         <div class="nl-meta">
           <span class="k">第 65 期</span>
           <span>2026-11-22</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-22</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -7123,7 +7132,7 @@
         <div class="nl-meta">
           <span class="k">第 66 期</span>
           <span>2026-11-23</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-23</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -7241,7 +7250,7 @@
         <div class="nl-meta">
           <span class="k">第 67 期</span>
           <span>2026-11-23</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-23</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -7362,7 +7371,7 @@
         <div class="nl-meta">
           <span class="k">第 68 期</span>
           <span>2026-11-23</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-23</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -7480,7 +7489,7 @@
         <div class="nl-meta">
           <span class="k">第 69 期</span>
           <span>2026-11-24</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-24</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -7595,7 +7604,7 @@
         <div class="nl-meta">
           <span class="k">第 70 期</span>
           <span>2026-11-25</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-25</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -7712,7 +7721,7 @@
         <div class="nl-meta">
           <span class="k">第 71 期</span>
           <span>2026-11-24</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-24</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -7828,7 +7837,7 @@
         <div class="nl-meta">
           <span class="k">第 72 期</span>
           <span>2026-11-26</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-26</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -7951,7 +7960,7 @@
         <div class="nl-meta">
           <span class="k">第 73 期</span>
           <span>2026-11-26</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-26</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -8072,7 +8081,7 @@
         <div class="nl-meta">
           <span class="k">第 74 期</span>
           <span>2026-11-27</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-27</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -8189,7 +8198,7 @@
         <div class="nl-meta">
           <span class="k">第 75 期</span>
           <span>2026-11-27</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-27</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -8308,7 +8317,7 @@
         <div class="nl-meta">
           <span class="k">第 76 期</span>
           <span>2026-11-28</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-28</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -8425,7 +8434,7 @@
         <div class="nl-meta">
           <span class="k">第 77 期</span>
           <span>2026-11-29</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-29</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -8542,7 +8551,7 @@
         <div class="nl-meta">
           <span class="k">第 78 期</span>
           <span>2026-11-29</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-29</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -8658,7 +8667,7 @@
         <div class="nl-meta">
           <span class="k">第 79 期</span>
           <span>2026-11-30</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-30</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -8775,7 +8784,7 @@
         <div class="nl-meta">
           <span class="k">第 80 期</span>
           <span>2026-11-30</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-30</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -8893,7 +8902,7 @@
         <div class="nl-meta">
           <span class="k">第 81 期</span>
           <span>2026-12-01</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-01</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -9006,7 +9015,7 @@
         <div class="nl-meta">
           <span class="k">第 82 期</span>
           <span>2026-11-29</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-29</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -9123,7 +9132,7 @@
         <div class="nl-meta">
           <span class="k">第 83 期</span>
           <span>2026-12-02</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-02</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -9239,7 +9248,7 @@
         <div class="nl-meta">
           <span class="k">第 84 期</span>
           <span>2026-12-01</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-01</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -9355,7 +9364,7 @@
         <div class="nl-meta">
           <span class="k">第 85 期</span>
           <span>2026-12-02</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-02</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -9474,7 +9483,7 @@
         <div class="nl-meta">
           <span class="k">第 86 期</span>
           <span>2026-12-03</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-03</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -9591,7 +9600,7 @@
         <div class="nl-meta">
           <span class="k">第 87 期</span>
           <span>2026-12-04</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-04</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -9710,7 +9719,7 @@
         <div class="nl-meta">
           <span class="k">第 88 期</span>
           <span>2026-12-04</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-04</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -9825,7 +9834,7 @@
         <div class="nl-meta">
           <span class="k">第 89 期</span>
           <span>2026-12-05</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-05</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -9940,7 +9949,7 @@
         <div class="nl-meta">
           <span class="k">第 90 期</span>
           <span>2026-12-05</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-05</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -10058,7 +10067,7 @@
         <div class="nl-meta">
           <span class="k">第 91 期</span>
           <span>2026-12-06</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-06</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -10173,7 +10182,7 @@
         <div class="nl-meta">
           <span class="k">第 92 期</span>
           <span>2026-12-06</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-06</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -10288,7 +10297,7 @@
         <div class="nl-meta">
           <span class="k">第 93 期</span>
           <span>2026-12-07</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-07</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -10403,7 +10412,7 @@
         <div class="nl-meta">
           <span class="k">第 94 期</span>
           <span>2026-12-07</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-07</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -10521,7 +10530,7 @@
         <div class="nl-meta">
           <span class="k">第 95 期</span>
           <span>2026-12-08</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-08</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -10638,7 +10647,7 @@
         <div class="nl-meta">
           <span class="k">第 96 期</span>
           <span>2026-12-08</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-08</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -10755,7 +10764,7 @@
         <div class="nl-meta">
           <span class="k">第 97 期</span>
           <span>2026-12-09</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-09</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -10871,7 +10880,7 @@
         <div class="nl-meta">
           <span class="k">第 98 期</span>
           <span>2026-12-09</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-09</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -10986,7 +10995,7 @@
         <div class="nl-meta">
           <span class="k">第 99 期</span>
           <span>2026-12-10</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-10</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -11103,7 +11112,7 @@
         <div class="nl-meta">
           <span class="k">第 100 期</span>
           <span>2026-12-10</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-10</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)</span>
           <span>A1 · A2 · B1 · B2 · C1 · C2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -11223,7 +11232,7 @@
         <div class="nl-meta">
           <span class="k">加读 01</span>
           <span>2026-03-11</span>
-          <span>VOA Learning English（自主改写）</span>
+          <span class="nl-src-chip">VOA Learning English（自主改写）</span>
           <span>A1 · A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -11318,101 +11327,101 @@
         <option value="3">第 03 期 · 慕尼黑啤酒节创纪录落幕</option>
         <option value="4">第 04 期 · 德国一年级有了「全天看护」的法定权利</option>
         <option value="5">第 05 期 · 「Ragebait」当选德国年度青少年词汇</option>
-        <option value="6">第 06 期 · 德国公交月票，2027 年起涨到 66,80 欧</option>
+        <option value="6">第 06 期 · 德国公交月票，2027 年起涨到 66,80…</option>
         <option value="7">第 07 期 · 拜仁气候周：新天鹅堡亮起气候条纹</option>
         <option value="8">第 08 期 · 德国人 35 年来首次登上网球世界第一</option>
         <option value="9">第 09 期 · 德国：每 5 个学生就有 1 个在网上被辱骂</option>
         <option value="10">第 10 期 · 德国养老金 7 月起涨 4,24%</option>
-        <option value="11">第 11 期 · 德国平均月薪 4.850 欧，到手只剩 3.053</option>
+        <option value="11">第 11 期 · 德国平均月薪 4.850 欧，到手只剩 3.…</option>
         <option value="12">第 12 期 · 慕尼黑租房：每平米 23 欧起</option>
         <option value="13">第 13 期 · 德国医保涨价：附加费创历史新高</option>
         <option value="14">第 14 期 · 德国人做了张「无障碍博物馆地图」</option>
         <option value="15">第 15 期 · 德国所有火车站，10 月 15 日起禁酒</option>
-        <option value="16">第 16 期 · 超过 14.8 万人投票，选出 2027 年度鸟类</option>
+        <option value="16">第 16 期 · 超过 14.8 万人投票，选出 2027 年…</option>
         <option value="17">第 17 期 · 德国公司给员工配自行车，一半打工人有资格</option>
         <option value="18">第 18 期 · 德国急诊改革：不是人人都要进急诊室</option>
-        <option value="19">第 19 期 · 80 岁以上照样夺冠：德国老年足球队 2:0 胜美国</option>
+        <option value="19">第 19 期 · 80 岁以上照样夺冠：德国老年足球队 2:0…</option>
         <option value="20">第 20 期 · 特朗普要求泽连斯基下台，欧盟说继续支持乌克兰</option>
         <option value="21">第 21 期 · 德国烟草税连涨四年，一包烟将逼近 12 欧</option>
         <option value="22">第 22 期 · 月薪 200 欧：德国残疾人工坊员工状告雇主</option>
-        <option value="23">第 23 期 · 德国给孩子存养老金：每月 10 欧，65 岁可能超 5 万</option>
+        <option value="23">第 23 期 · 德国给孩子存养老金：每月 10 欧，65 岁…</option>
         <option value="24">第 24 期 · 柏林三党谈组阁：大房东的房子可能收归市有</option>
         <option value="25">第 25 期 · 世界重启心脏日：德国人学怎么把人救回来</option>
         <option value="26">第 26 期 · 德国新法：受害人上法庭，有人陪、律师免费</option>
-        <option value="27">第 27 期 · 法国抗议物价高涨，多地骚乱：商店被抢、市政厅被烧</option>
+        <option value="27">第 27 期 · 法国抗议物价高涨，多地骚乱：商店被抢、市政厅…</option>
         <option value="28">第 28 期 · 德国超市「安静一小时」：照顾看不见的障碍</option>
-        <option value="29">第 29 期 · 近 200 国开会：2030 年前保护近 30% 的地球</option>
+        <option value="29">第 29 期 · 近 200 国开会：2030 年前保护近 3…</option>
         <option value="30">第 30 期 · 欧盟新规：车票、机票取消，14 天内退钱</option>
         <option value="31">第 31 期 · 德国父母为什么不给孩子打卡？</option>
-        <option value="32">第 32 期 · 德国电动滑板车被改装：限速 20，有人跑到 80</option>
-        <option value="33">第 33 期 · 德国圣诞树涨价：Nordmanntanne 每米 25–33 欧</option>
+        <option value="32">第 32 期 · 德国电动滑板车被改装：限速 20，有人跑到 …</option>
+        <option value="33">第 33 期 · 德国圣诞树涨价：Nordmanntanne …</option>
         <option value="34">第 34 期 · 德国补课调查：五年级以上约两成</option>
-        <option value="35">第 35 期 · 奥迪美国建厂风波：CEO 为特朗普站台，德国工会怒了</option>
-        <option value="36">第 36 期 · 金球奖第一次给凯恩：61 球赛季，和德国的足球土壤</option>
+        <option value="35">第 35 期 · 奥迪美国建厂风波：CEO 为特朗普站台，德国…</option>
+        <option value="36">第 36 期 · 金球奖第一次给凯恩：61 球赛季，和德国的足…</option>
         <option value="37">第 37 期 · 德国核废料找家：搜索范围缩到国土 5% 以下</option>
-        <option value="38">第 38 期 · 欧洲央行行长拉加德提前卸任：欧元的下一位掌门人是谁</option>
-        <option value="39">第 39 期 · 德国 30 多城青年示威：要学校经费，不要兵役</option>
+        <option value="38">第 38 期 · 欧洲央行行长拉加德提前卸任：欧元的下一位掌门…</option>
+        <option value="39">第 39 期 · 德国 30 多城青年示威：要学校经费，不要兵…</option>
         <option value="40">第 40 期 · 欧盟加收包裹费：一个箱子按类别收，不按件</option>
-        <option value="41">第 41 期 · 法兰克福骚乱：54 人被捕，官方为什么不报国籍？</option>
+        <option value="41">第 41 期 · 法兰克福骚乱：54 人被捕，官方为什么不报国…</option>
         <option value="42">第 42 期 · 超市冷柜被人远程调温：36 万欧元食品报废</option>
-        <option value="43">第 43 期 · 白蜡树当选 2027 年度树：一种真菌正把它逼退</option>
+        <option value="43">第 43 期 · 白蜡树当选 2027 年度树：一种真菌正把它…</option>
         <option value="44">第 44 期 · 德国要选第一位女总统？艾格纳获联盟党推举</option>
         <option value="45">第 45 期 · 阿尔卑斯最后一座冰川「降级」：它已经不流动了</option>
-        <option value="46">第 46 期 · 欧盟盯上 TikTok：算法可能让青少年越刷越难过</option>
-        <option value="47">第 47 期 · 德国大公司董事会：女性人数创纪录，首次超过 100</option>
+        <option value="46">第 46 期 · 欧盟盯上 TikTok：算法可能让青少年越刷…</option>
+        <option value="47">第 47 期 · 德国大公司董事会：女性人数创纪录，首次超过 …</option>
         <option value="48">第 48 期 · 科隆狂欢节开锣：手语翻译站上舞台</option>
-        <option value="49">第 49 期 · 德国 2027 预算：花 5600 亿，每三块里有一块是借的</option>
-        <option value="50">第 50 期 · 德国情报机构权限扩大：可以入室，也可以在国外搞破坏</option>
+        <option value="49">第 49 期 · 德国 2027 预算：花 5600 亿，每三…</option>
+        <option value="50">第 50 期 · 德国情报机构权限扩大：可以入室，也可以在国外…</option>
         <option value="51">第 51 期 · 儿童兴奋剂：德国反兴奋剂机构要求追责成年人</option>
         <option value="52">第 52 期 · 施韦西希第三次当选梅前州州长</option>
-        <option value="53">第 53 期 · 德国等五国：2027 年在卢旺达建「遣返中心」</option>
+        <option value="53">第 53 期 · 德国等五国：2027 年在卢旺达建「遣返中心…</option>
         <option value="54">第 54 期 · 德国调查：有心理疾病的人，近四成在职场被歧视</option>
         <option value="55">第 55 期 · 英国首相：脱欧不成功，想跟欧盟重新谈</option>
-        <option value="56">第 56 期 · 德国电税下调：2027 年起，三口之家每月省 8 欧</option>
+        <option value="56">第 56 期 · 德国电税下调：2027 年起，三口之家每月省…</option>
         <option value="57">第 57 期 · 图林根州要让手语当第一外语</option>
-        <option value="58">第 58 期 · 德国联邦宪法法院：差 9.529 票也不重新计票</option>
-        <option value="59">第 59 期 · GTA 6 在德国开卖：开发 8 年，很多人请假在家玩</option>
+        <option value="58">第 58 期 · 德国联邦宪法法院：差 9.529 票也不重新…</option>
+        <option value="59">第 59 期 · GTA 6 在德国开卖：开发 8 年，很多人…</option>
         <option value="60">第 60 期 · 德国全国朗读日：18 个火车站变身朗读角</option>
-        <option value="61">第 61 期 · 世界法院首次判定「种族灭绝」：缅甸被判，表示不接受</option>
-        <option value="62">第 62 期 · 德国百货 Galeria 再关三家店：约 400 人失业，83 家待定</option>
+        <option value="61">第 61 期 · 世界法院首次判定「种族灭绝」：缅甸被判，表示…</option>
+        <option value="62">第 62 期 · 德国百货 Galeria 再关三家店：约 4…</option>
         <option value="63">第 63 期 · 抗生素越吃越不灵：欧洲用量降了，抗药菌却更多</option>
         <option value="64">第 64 期 · 凯恩左踝韧带撕裂：拜仁前锋缺阵数月</option>
         <option value="65">第 65 期 · 世界气候大会谈崩：近 200 国卡在化石燃料</option>
         <option value="66">第 66 期 · 天生没有双臂：德国选手跆拳道世锦赛摘银</option>
-        <option value="67">第 67 期 · 英伟达请回创始人：11 天，股价一天涨 31.5%</option>
-        <option value="68">第 68 期 · 德国圣诞市场：3250 个里，无障碍的不到 1%</option>
-        <option value="69">第 69 期 · 德国人怎么看军援乌克兰：53% 反对，一年前还有六成支持</option>
-        <option value="70">第 70 期 · 德铁开卖 Flixtrain 车票：拼成一张票，误车却要重买</option>
-        <option value="71">第 71 期 · 德国纪录片获国际艾美奖：两个年轻人把「追贼」拍成了片</option>
-        <option value="72">第 72 期 · 德国数字驾照 12 月中旬上线：手机里能出示，出国还得带卡</option>
-        <option value="73">第 73 期 · 教会赔 55 万欧：德国天主教会最高性侵赔偿纪录</option>
-        <option value="74">第 74 期 · HPV 疫苗让宫颈癌减半：每 10 万女性 25 例对 53 例</option>
-        <option value="75">第 75 期 · 德国 18.5 万残障人士失业：法定 5% 名额，多数企业没填满</option>
-        <option value="76">第 76 期 · 德国劳动局长：年轻人怕选错职业，连简历都不敢投</option>
-        <option value="77">第 77 期 · 德国首次：超 10 万人携带 HIV，药把它变成了慢病</option>
-        <option value="78">第 78 期 · 90 万盏灯破世界纪录：奥地利夫妇的圣诞屋，门票免费</option>
+        <option value="67">第 67 期 · 英伟达请回创始人：11 天，股价一天涨 31…</option>
+        <option value="68">第 68 期 · 德国圣诞市场：3250 个里，无障碍的不到 …</option>
+        <option value="69">第 69 期 · 德国人怎么看军援乌克兰：53% 反对，一年前…</option>
+        <option value="70">第 70 期 · 德铁开卖 Flixtrain 车票：拼成一张…</option>
+        <option value="71">第 71 期 · 德国纪录片获国际艾美奖：两个年轻人把「追贼」…</option>
+        <option value="72">第 72 期 · 德国数字驾照 12 月中旬上线：手机里能出示…</option>
+        <option value="73">第 73 期 · 教会赔 55 万欧：德国天主教会最高性侵赔偿…</option>
+        <option value="74">第 74 期 · HPV 疫苗让宫颈癌减半：每 10 万女性 …</option>
+        <option value="75">第 75 期 · 德国 18.5 万残障人士失业：法定 5% …</option>
+        <option value="76">第 76 期 · 德国劳动局长：年轻人怕选错职业，连简历都不敢…</option>
+        <option value="77">第 77 期 · 德国首次：超 10 万人携带 HIV，药把它…</option>
+        <option value="78">第 78 期 · 90 万盏灯破世界纪录：奥地利夫妇的圣诞屋，…</option>
         <option value="79">第 79 期 · 瑞士公投：私人禁放鞭炮，59.8% 赞成</option>
         <option value="80">第 80 期 · 新冠疫苗打错了：德国法院说，该告的是国家</option>
-        <option value="81">第 81 期 · 福特告别科隆：2028 年停产，2300 个岗位没了</option>
+        <option value="81">第 81 期 · 福特告别科隆：2028 年停产，2300 个…</option>
         <option value="82">第 82 期 · 德国电台每天 19 点，用「简单德语」播新闻</option>
-        <option value="83">第 83 期 · 欧盟禁用「脱衣」App：AI 不能再用真人照片造裸照</option>
-        <option value="84">第 84 期 · 欧洲人权法院：俄罗斯带走十个乌克兰孩子，判赔 20 万欧元</option>
-        <option value="85">第 85 期 · 德国燃油限价一月启动：司机一年只省 10–15 欧</option>
+        <option value="83">第 83 期 · 欧盟禁用「脱衣」App：AI 不能再用真人照…</option>
+        <option value="84">第 84 期 · 欧洲人权法院：俄罗斯带走十个乌克兰孩子，判赔…</option>
+        <option value="85">第 85 期 · 德国燃油限价一月启动：司机一年只省 10–1…</option>
         <option value="86">第 86 期 · 年轻人网购欠债：近 60 万人去年去求助</option>
-        <option value="87">第 87 期 · 德国首条「电力高速公路」通电：北电南送 340 公里</option>
-        <option value="88">第 88 期 · 德国护理保险改革让步：补贴保留到 2028 年中</option>
-        <option value="89">第 89 期 · 犹太光明节开始：八支蜡烛，勃兰登堡门点亮大烛台</option>
+        <option value="87">第 87 期 · 德国首条「电力高速公路」通电：北电南送 34…</option>
+        <option value="88">第 88 期 · 德国护理保险改革让步：补贴保留到 2028 …</option>
+        <option value="89">第 89 期 · 犹太光明节开始：八支蜡烛，勃兰登堡门点亮大烛…</option>
         <option value="90">第 90 期 · 加拿大总理马克·卡尼获 2027 年查理曼奖</option>
-        <option value="91">第 91 期 · 德国青年峰会：500 名年轻人把诉求交给联邦政府</option>
-        <option value="92">第 92 期 · 近千万人看「Wetten, dass..?」：德国老牌综艺周六回归</option>
+        <option value="91">第 91 期 · 德国青年峰会：500 名年轻人把诉求交给联邦…</option>
+        <option value="92">第 92 期 · 近千万人看「Wetten, dass..?」…</option>
         <option value="93">第 93 期 · 桑德拉·惠勒金球奖双提名：主角配角一起争</option>
-        <option value="94">第 94 期 · 德国会出首位选择党州长吗？萨克森-安哈尔特州议会投票</option>
-        <option value="95">第 95 期 · 德国养老金改革推迟：45 年工龄早退，联盟谈不拢</option>
+        <option value="94">第 94 期 · 德国会出首位选择党州长吗？萨克森-安哈尔特州…</option>
+        <option value="95">第 95 期 · 德国养老金改革推迟：45 年工龄早退，联盟谈…</option>
         <option value="96">第 96 期 · 德国融入调查：工作最顺，学校最卡，租房最难</option>
-        <option value="97">第 97 期 · 德国孩子写作业：83% 的 10–18 岁已经在用 AI</option>
-        <option value="98">第 98 期 · AfD 新政府要改学校：残障孩子单独上课，合法吗？</option>
-        <option value="99">第 99 期 · 奔驰每周多干 2,5 小时：换来工厂不关到 2031 年</option>
-        <option value="100" selected>第 100 期 · 德国器官捐献新规：2030 年起默认同意，除非本人反对</option>
+        <option value="97">第 97 期 · 德国孩子写作业：83% 的 10–18 岁已…</option>
+        <option value="98">第 98 期 · AfD 新政府要改学校：残障孩子单独上课，合…</option>
+        <option value="99">第 99 期 · 奔驰每周多干 2,5 小时：换来工厂不关到 …</option>
+        <option value="100" selected>第 100 期 · 德国器官捐献新规：2030 年起默认同意，除…</option>
         <option value="x1">加读 01 · 澳大利亚海军营救横渡太平洋的划船者</option>
       </select>
       <div class="nl-ctl">
@@ -11442,7 +11451,7 @@
         <div class="nl-meta">
           <span class="k">第 01 期</span>
           <span>2026-10-05</span>
-          <span>nachrichtenleicht.de / Deutschlandfunk（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de / Deutschlandfunk（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -11525,7 +11534,7 @@
         <div class="nl-meta">
           <span class="k">第 02 期</span>
           <span>2026-10-08</span>
-          <span>nachrichtenleicht.de / Deutschlandfunk（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de / Deutschlandfunk（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -11610,7 +11619,7 @@
         <div class="nl-meta">
           <span class="k">第 03 期</span>
           <span>2026-10-04</span>
-          <span>Deutschlandfunk / Oktoberfest.de（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / Oktoberfest.de（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -11691,7 +11700,7 @@
         <div class="nl-meta">
           <span class="k">第 04 期</span>
           <span>2026-08-01</span>
-          <span>BMFSFJ / Deutsches Schulportal / ver.di（自主改写）</span>
+          <span class="nl-src-chip">BMFSFJ / Deutsches Schulportal / ver.di（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -11773,7 +11782,7 @@
         <div class="nl-meta">
           <span class="k">第 05 期</span>
           <span>2026-10-10</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / Langenscheidt（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / Langenscheidt（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -11855,7 +11864,7 @@
         <div class="nl-meta">
           <span class="k">第 06 期</span>
           <span>2026-10-01</span>
-          <span>Deutschlandfunk / Verkehrsministerkonferenz / ver.di（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / Verkehrsministerkonferenz / ver.di（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -11937,7 +11946,7 @@
         <div class="nl-meta">
           <span class="k">第 07 期</span>
           <span>2026-10-09</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-09（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-09（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12021,7 +12030,7 @@
         <div class="nl-meta">
           <span class="k">第 08 期</span>
           <span>2026-10-12</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-12（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-12（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12105,7 +12114,7 @@
         <div class="nl-meta">
           <span class="k">第 09 期</span>
           <span>2026-10-13</span>
-          <span>Deutschlandfunk / Bündnis gegen Cybermobbing （自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / Bündnis gegen Cybermobbing （自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12187,7 +12196,7 @@
         <div class="nl-meta">
           <span class="k">第 10 期</span>
           <span>2026-07-01</span>
-          <span>Deutsche Rentenversicherung / Bundesregierung / tagesschau（自主改写）</span>
+          <span class="nl-src-chip">Deutsche Rentenversicherung / Bundesregierung / tagesschau（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12269,7 +12278,7 @@
         <div class="nl-meta">
           <span class="k">第 11 期</span>
           <span>2026-10-14</span>
-          <span>Destatis / Bundesregierung / Calquify（自主改写）</span>
+          <span class="nl-src-chip">Destatis / Bundesregierung / Calquify（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12352,7 +12361,7 @@
         <div class="nl-meta">
           <span class="k">第 12 期</span>
           <span>2026-10-14</span>
-          <span>miete-aktuell.de / Mineko / Engel &amp; Völkers（自主改写）</span>
+          <span class="nl-src-chip">miete-aktuell.de / Mineko / Engel &amp; Völkers（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12435,7 +12444,7 @@
         <div class="nl-meta">
           <span class="k">第 13 期</span>
           <span>2026-01-01</span>
-          <span>vdek / Ärzteblatt / Finanztip（自主改写）</span>
+          <span class="nl-src-chip">vdek / Ärzteblatt / Finanztip（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12518,7 +12527,7 @@
         <div class="nl-meta">
           <span class="k">第 14 期</span>
           <span>2026-10-12</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk)（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk)（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12599,7 +12608,7 @@
         <div class="nl-meta">
           <span class="k">第 15 期</span>
           <span>2026-10-15</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-15（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-15（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12681,7 +12690,7 @@
         <div class="nl-meta">
           <span class="k">第 16 期</span>
           <span>2026-10-15</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-15（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-15（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12765,7 +12774,7 @@
         <div class="nl-meta">
           <span class="k">第 17 期</span>
           <span>2026-10-17</span>
-          <span>Deloitte/Zukunft Fahrrad 2026 / JobRad / § 3 Nr. 37 EStG（自主改写）</span>
+          <span class="nl-src-chip">Deloitte/Zukunft Fahrrad 2026 / JobRad / § 3 Nr. 37 EStG（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12847,7 +12856,7 @@
         <div class="nl-meta">
           <span class="k">第 18 期</span>
           <span>2026-10-15</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-15（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-15（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -12932,7 +12941,7 @@
         <div class="nl-meta">
           <span class="k">第 19 期</span>
           <span>2026-10-17</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-17（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-17（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13014,7 +13023,7 @@
         <div class="nl-meta">
           <span class="k">第 20 期</span>
           <span>2026-10-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13096,7 +13105,7 @@
         <div class="nl-meta">
           <span class="k">第 21 期</span>
           <span>2026-10-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13179,7 +13188,7 @@
         <div class="nl-meta">
           <span class="k">第 22 期</span>
           <span>2026-10-17</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-17 · own rewrite</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-17 · own rewrite</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13262,7 +13271,7 @@
         <div class="nl-meta">
           <span class="k">第 23 期</span>
           <span>2026-10-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16 (rewritten)</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16 (rewritten)</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13347,7 +13356,7 @@
         <div class="nl-meta">
           <span class="k">第 24 期</span>
           <span>2026-10-17</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-17（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-17（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13429,7 +13438,7 @@
         <div class="nl-meta">
           <span class="k">第 25 期</span>
           <span>2026-10-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-16（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13513,7 +13522,7 @@
         <div class="nl-meta">
           <span class="k">第 26 期</span>
           <span>2026-10-18</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-18（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-18（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13597,7 +13606,7 @@
         <div class="nl-meta">
           <span class="k">第 27 期</span>
           <span>2026-10-18</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-18（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-18（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13683,7 +13692,7 @@
         <div class="nl-meta">
           <span class="k">第 28 期</span>
           <span>2026-10-19</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-10-19（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-10-19（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13766,7 +13775,7 @@
         <div class="nl-meta">
           <span class="k">第 29 期</span>
           <span>2026-10-19</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / UN News（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / UN News（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13850,7 +13859,7 @@
         <div class="nl-meta">
           <span class="k">第 30 期</span>
           <span>2026-10-20</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / European Parliament（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / European Parliament（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -13931,7 +13940,7 @@
         <div class="nl-meta">
           <span class="k">第 31 期</span>
           <span>2026-10-22</span>
-          <span>State education ministries / school programmes / Antolin（自主改写）</span>
+          <span class="nl-src-chip">State education ministries / school programmes / Antolin（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14015,7 +14024,7 @@
         <div class="nl-meta">
           <span class="k">第 32 期</span>
           <span>2026-10-23</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / Destatis（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / Destatis（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14098,7 +14107,7 @@
         <div class="nl-meta">
           <span class="k">第 33 期</span>
           <span>2026-10-23</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / BR, tagesschau, SWR（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / BR, tagesschau, SWR（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14181,7 +14190,7 @@
         <div class="nl-meta">
           <span class="k">第 34 期</span>
           <span>2026-10-26</span>
-          <span>Forsa / Studienkreis 2024 · Ganztagsförderungsgesetz (own summary)</span>
+          <span class="nl-src-chip">Forsa / Studienkreis 2024 · Ganztagsförderungsgesetz (own summary)</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14260,7 +14269,7 @@
         <div class="nl-meta">
           <span class="k">第 35 期</span>
           <span>2026-10-26</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) 2026-10-26（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) 2026-10-26（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14341,7 +14350,7 @@
         <div class="nl-meta">
           <span class="k">第 36 期</span>
           <span>2026-10-27</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) 2026-10-27 · AFP/CNN/SRF cross-checked (own summary)</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) 2026-10-27 · AFP/CNN/SRF cross-checked (own summary)</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14422,7 +14431,7 @@
         <div class="nl-meta">
           <span class="k">第 37 期</span>
           <span>2026-10-28</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) 2026-10-27 · BGE / tagesschau cross-checked</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) 2026-10-27 · BGE / tagesschau cross-checked</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14503,7 +14512,7 @@
         <div class="nl-meta">
           <span class="k">第 38 期</span>
           <span>2026-10-29</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) 2026-10-29 · tagesschau/ZDF/FAZ cross-checked</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) 2026-10-29 · tagesschau/ZDF/FAZ cross-checked</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14584,7 +14593,7 @@
         <div class="nl-meta">
           <span class="k">第 39 期</span>
           <span>2026-10-31</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) 2026-10-31 · Deutschlandfunk/SRF/SZ/Kurier cross-checked</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) 2026-10-31 · Deutschlandfunk/SRF/SZ/Kurier cross-checked</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14667,7 +14676,7 @@
         <div class="nl-meta">
           <span class="k">第 40 期</span>
           <span>2026-11-01</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) 2026-11-01 · tagesschau/n-tv/ORF/BR/Kurier cross-checked</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) 2026-11-01 · tagesschau/n-tv/ORF/BR/Kurier cross-checked</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14750,7 +14759,7 @@
         <div class="nl-meta">
           <span class="k">第 41 期</span>
           <span>2026-11-01</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) 2026-11-01 · Tagesspiegel/SZ/dpa/SBS/ABC cross-checked</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) 2026-11-01 · Tagesspiegel/SZ/dpa/SBS/ABC cross-checked</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14833,7 +14842,7 @@
         <div class="nl-meta">
           <span class="k">第 42 期</span>
           <span>2026-11-03</span>
-          <span>Deutschlandfunk / dpa / n-tv / WELT（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / dpa / n-tv / WELT（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14916,7 +14925,7 @@
         <div class="nl-meta">
           <span class="k">第 43 期</span>
           <span>2026-11-04</span>
-          <span>Deutschlandfunk / dpa / Süddeutsche Zeitung / Tagesspiegel（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / dpa / Süddeutsche Zeitung / Tagesspiegel（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -14999,7 +15008,7 @@
         <div class="nl-meta">
           <span class="k">第 44 期</span>
           <span>2026-11-06</span>
-          <span>Deutschlandfunk / MDR-ARD / Bundestag.de / Bayerischer Landtag（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / MDR-ARD / Bundestag.de / Bayerischer Landtag（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15082,7 +15091,7 @@
         <div class="nl-meta">
           <span class="k">第 45 期</span>
           <span>2026-11-07</span>
-          <span>Deutschlandfunk / Spiegel / FAZ / Merkur / dpa（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / Spiegel / FAZ / Merkur / dpa（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15163,7 +15172,7 @@
         <div class="nl-meta">
           <span class="k">第 46 期</span>
           <span>2026-11-06</span>
-          <span>Deutschlandfunk / nachrichtenleicht.de（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / nachrichtenleicht.de（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15250,7 +15259,7 @@
         <div class="nl-meta">
           <span class="k">第 47 期</span>
           <span>2026-11-08</span>
-          <span>Deutschlandfunk / nachrichtenleicht.de（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / nachrichtenleicht.de（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15331,7 +15340,7 @@
         <div class="nl-meta">
           <span class="k">第 48 期</span>
           <span>2026-11-11</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-11（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-11（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15412,7 +15421,7 @@
         <div class="nl-meta">
           <span class="k">第 49 期</span>
           <span>2026-11-13</span>
-          <span>Deutschlandfunk / tagesschau / FAZ / WELT / BR / ZDF（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / tagesschau / FAZ / WELT / BR / ZDF（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15495,7 +15504,7 @@
         <div class="nl-meta">
           <span class="k">第 50 期</span>
           <span>2026-11-13</span>
-          <span>Deutschlandfunk / nachrichtenleicht.de（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / nachrichtenleicht.de（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15577,7 +15586,7 @@
         <div class="nl-meta">
           <span class="k">第 51 期</span>
           <span>2026-11-13</span>
-          <span>Deutschlandfunk / ARD / SRF（自主改写）</span>
+          <span class="nl-src-chip">Deutschlandfunk / ARD / SRF（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15659,7 +15668,7 @@
         <div class="nl-meta">
           <span class="k">第 52 期</span>
           <span>2026-11-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-16（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-16（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15743,7 +15752,7 @@
         <div class="nl-meta">
           <span class="k">第 53 期</span>
           <span>2026-11-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-16（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-16（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15827,7 +15836,7 @@
         <div class="nl-meta">
           <span class="k">第 54 期</span>
           <span>2026-11-17</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-17（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-17（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15913,7 +15922,7 @@
         <div class="nl-meta">
           <span class="k">第 55 期</span>
           <span>2026-11-16</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-16（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-16（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -15998,7 +16007,7 @@
         <div class="nl-meta">
           <span class="k">第 56 期</span>
           <span>2026-11-18</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-18（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-18（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16082,7 +16091,7 @@
         <div class="nl-meta">
           <span class="k">第 57 期</span>
           <span>2026-11-17</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-11-17（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-11-17（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16166,7 +16175,7 @@
         <div class="nl-meta">
           <span class="k">第 58 期</span>
           <span>2026-11-18</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, Bundesverfassungsgericht（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, Bundesverfassungsgericht（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16248,7 +16257,7 @@
         <div class="nl-meta">
           <span class="k">第 59 期</span>
           <span>2026-11-19</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / n-tv, ZDFheute, Bloomberg（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / n-tv, ZDFheute, Bloomberg（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16331,7 +16340,7 @@
         <div class="nl-meta">
           <span class="k">第 60 期</span>
           <span>2026-11-20</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / Stiftung Lesen, DIE ZEIT, Deutsche Bahn Stiftung（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / Stiftung Lesen, DIE ZEIT, Deutsche Bahn Stiftung（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16414,7 +16423,7 @@
         <div class="nl-meta">
           <span class="k">第 61 期</span>
           <span>2026-11-19</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / UN News, The Guardian（independent rewrite）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / UN News, The Guardian（independent rewrite）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16496,7 +16505,7 @@
         <div class="nl-meta">
           <span class="k">第 62 期</span>
           <span>2026-11-20</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / FAZ, n-tv, BR, ver.di, dpa（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / FAZ, n-tv, BR, ver.di, dpa（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16579,7 +16588,7 @@
         <div class="nl-meta">
           <span class="k">第 63 期</span>
           <span>2026-11-19</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / ECDC, dpa（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / ECDC, dpa（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16662,7 +16671,7 @@
         <div class="nl-meta">
           <span class="k">第 64 期</span>
           <span>2026-11-21</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / SRF, BBC, FC Bayern（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / SRF, BBC, FC Bayern（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16743,7 +16752,7 @@
         <div class="nl-meta">
           <span class="k">第 65 期</span>
           <span>2026-11-22</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / AP, BBC, CBC（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / AP, BBC, CBC（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16826,7 +16835,7 @@
         <div class="nl-meta">
           <span class="k">第 66 期</span>
           <span>2026-11-23</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / SID, Münchner Merkur（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / SID, Münchner Merkur（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16909,7 +16918,7 @@
         <div class="nl-meta">
           <span class="k">第 67 期</span>
           <span>2026-11-23</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / Börse Stuttgart, boerse.de, MITRADE（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / Börse Stuttgart, boerse.de, MITRADE（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -16992,7 +17001,7 @@
         <div class="nl-meta">
           <span class="k">第 68 期</span>
           <span>2026-11-23</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / BR, evangelisch.de（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / BR, evangelisch.de（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17075,7 +17084,7 @@
         <div class="nl-meta">
           <span class="k">第 69 期</span>
           <span>2026-11-24</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / ukrinform, Anadolu, NV（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / ukrinform, Anadolu, NV（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17158,7 +17167,7 @@
         <div class="nl-meta">
           <span class="k">第 70 期</span>
           <span>2026-11-25</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, tagesspiegel, Süddeutsche（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, tagesspiegel, Süddeutsche（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17241,7 +17250,7 @@
         <div class="nl-meta">
           <span class="k">第 71 期</span>
           <span>2026-11-24</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / international reports（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / international reports（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17322,7 +17331,7 @@
         <div class="nl-meta">
           <span class="k">第 72 期</span>
           <span>2026-11-26</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, Süddeutsche, ZDF (rewritten)</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, Süddeutsche, ZDF (rewritten)</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17405,7 +17414,7 @@
         <div class="nl-meta">
           <span class="k">第 73 期</span>
           <span>2026-11-26</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, LTO, WDR, Spiegel, ZDF（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, LTO, WDR, Spiegel, ZDF（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17488,7 +17497,7 @@
         <div class="nl-meta">
           <span class="k">第 74 期</span>
           <span>2026-11-27</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / AOK, Deutsches Ärzteblatt (rewritten)</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / AOK, Deutsches Ärzteblatt (rewritten)</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17570,7 +17579,7 @@
         <div class="nl-meta">
           <span class="k">第 75 期</span>
           <span>2026-11-27</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / Aktion Mensch, Bundesagentur für Arbeit (rewritten)</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / Aktion Mensch, Bundesagentur für Arbeit (rewritten)</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17653,7 +17662,7 @@
         <div class="nl-meta">
           <span class="k">第 76 期</span>
           <span>2026-11-28</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / Deutschlandfunk, BR, Rheinische Post（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / Deutschlandfunk, BR, Rheinische Post（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17734,7 +17743,7 @@
         <div class="nl-meta">
           <span class="k">第 77 期</span>
           <span>2026-11-29</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / Robert Koch Institute, dpa-media（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / Robert Koch Institute, dpa-media（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17817,7 +17826,7 @@
         <div class="nl-meta">
           <span class="k">第 78 期</span>
           <span>2026-11-29</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / dpa, SRF, n-tv（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / dpa, SRF, n-tv（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17898,7 +17907,7 @@
         <div class="nl-meta">
           <span class="k">第 79 期</span>
           <span>2026-11-30</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / SRF, swissinfo（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / SRF, swissinfo（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -17981,7 +17990,7 @@
         <div class="nl-meta">
           <span class="k">第 80 期</span>
           <span>2026-11-30</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / BGH ruling – independently rewritten</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / BGH ruling – independently rewritten</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18062,7 +18071,7 @@
         <div class="nl-meta">
           <span class="k">第 81 期</span>
           <span>2026-12-01</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / SRF, tagesschau, WELT, n-tv（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / SRF, tagesschau, WELT, n-tv（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18143,7 +18152,7 @@
         <div class="nl-meta">
           <span class="k">第 82 期</span>
           <span>2026-11-29</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / deutschlandradio.de, radioszene.de（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / deutschlandradio.de, radioszene.de（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18228,7 +18237,7 @@
         <div class="nl-meta">
           <span class="k">第 83 期</span>
           <span>2026-12-02</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, heise, BR, netzpolitik（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, heise, BR, netzpolitik（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18309,7 +18318,7 @@
         <div class="nl-meta">
           <span class="k">第 84 期</span>
           <span>2026-12-01</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, ukrinform, Crimea Platform（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, ukrinform, Crimea Platform（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18391,7 +18400,7 @@
         <div class="nl-meta">
           <span class="k">第 85 期</span>
           <span>2026-12-02</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-02 / RWI, Handelsblatt, Spiegel（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-12-02 / RWI, Handelsblatt, Spiegel（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18474,7 +18483,7 @@
         <div class="nl-meta">
           <span class="k">第 86 期</span>
           <span>2026-12-03</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) · 2026-12-03 / Destatis, ZDFheute（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) · 2026-12-03 / Destatis, ZDFheute（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18557,7 +18566,7 @@
         <div class="nl-meta">
           <span class="k">第 87 期</span>
           <span>2026-12-04</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, SWR, dpa（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, SWR, dpa（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18640,7 +18649,7 @@
         <div class="nl-meta">
           <span class="k">第 88 期</span>
           <span>2026-12-04</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / n-tv, tagesspiegel, GKV（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / n-tv, tagesspiegel, GKV（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18721,7 +18730,7 @@
         <div class="nl-meta">
           <span class="k">第 89 期</span>
           <span>2026-12-05</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, rbb24, dpa（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, rbb24, dpa（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18801,7 +18810,7 @@
         <div class="nl-meta">
           <span class="k">第 90 期</span>
           <span>2026-12-05</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, FAZ（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, FAZ（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18884,7 +18893,7 @@
         <div class="nl-meta">
           <span class="k">第 91 期</span>
           <span>2026-12-06</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, WDR（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, WDR（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -18965,7 +18974,7 @@
         <div class="nl-meta">
           <span class="k">第 92 期</span>
           <span>2026-12-06</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / ZDF, dpa（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / ZDF, dpa（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -19046,7 +19055,7 @@
         <div class="nl-meta">
           <span class="k">第 93 期</span>
           <span>2026-12-07</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, filmdienst（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, filmdienst（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -19127,7 +19136,7 @@
         <div class="nl-meta">
           <span class="k">第 94 期</span>
           <span>2026-12-07</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, SRF（own rewrite）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, SRF（own rewrite）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -19210,7 +19219,7 @@
         <div class="nl-meta">
           <span class="k">第 95 期</span>
           <span>2026-12-08</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) 2026-12-08 / tagesschau, Handelsblatt, FAZ (rewritten)</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) 2026-12-08 / tagesschau, Handelsblatt, FAZ (rewritten)</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -19292,7 +19301,7 @@
         <div class="nl-meta">
           <span class="k">第 96 期</span>
           <span>2026-12-08</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / SVR, Tagesspiegel, SZ（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / SVR, Tagesspiegel, SZ（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -19374,7 +19383,7 @@
         <div class="nl-meta">
           <span class="k">第 97 期</span>
           <span>2026-12-09</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / Bitkom, Deutschlandfunk, AOK（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / Bitkom, Deutschlandfunk, AOK（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -19456,7 +19465,7 @@
         <div class="nl-meta">
           <span class="k">第 98 期</span>
           <span>2026-12-09</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, News4teachers（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, News4teachers（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -19538,7 +19547,7 @@
         <div class="nl-meta">
           <span class="k">第 99 期</span>
           <span>2026-12-10</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, IG Metall（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, IG Metall（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -19623,7 +19632,7 @@
         <div class="nl-meta">
           <span class="k">第 100 期</span>
           <span>2026-12-10</span>
-          <span>nachrichtenleicht.de (Deutschlandfunk) / tagesschau, Deutschlandfunk, Ärzteblatt（自主改写）</span>
+          <span class="nl-src-chip">nachrichtenleicht.de (Deutschlandfunk) / tagesschau, Deutschlandfunk, Ärzteblatt（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -19704,7 +19713,7 @@
         <div class="nl-meta">
           <span class="k">加读 01</span>
           <span>2026-03-11</span>
-          <span>VOA Learning English（自主改写）</span>
+          <span class="nl-src-chip">VOA Learning English（自主改写）</span>
           <span>A2 · B1 · B2</span>
         </div>
         <div class="nl-hint">← 左右滑动翻页 · 挑你能读的那一版 →</div>
@@ -19784,101 +19793,101 @@
         <option value="3">第 03 期 · 慕尼黑啤酒节创纪录落幕</option>
         <option value="4">第 04 期 · 德国一年级有了「全天看护」的法定权利</option>
         <option value="5">第 05 期 · 「Ragebait」当选德国年度青少年词汇</option>
-        <option value="6">第 06 期 · 德国公交月票，2027 年起涨到 66,80 欧</option>
+        <option value="6">第 06 期 · 德国公交月票，2027 年起涨到 66,80…</option>
         <option value="7">第 07 期 · 拜仁气候周：新天鹅堡亮起气候条纹</option>
         <option value="8">第 08 期 · 德国人 35 年来首次登上网球世界第一</option>
         <option value="9">第 09 期 · 德国：每 5 个学生就有 1 个在网上被辱骂</option>
         <option value="10">第 10 期 · 德国养老金 7 月起涨 4,24%</option>
-        <option value="11">第 11 期 · 德国平均月薪 4.850 欧，到手只剩 3.053</option>
+        <option value="11">第 11 期 · 德国平均月薪 4.850 欧，到手只剩 3.…</option>
         <option value="12">第 12 期 · 慕尼黑租房：每平米 23 欧起</option>
         <option value="13">第 13 期 · 德国医保涨价：附加费创历史新高</option>
         <option value="14">第 14 期 · 德国人做了张「无障碍博物馆地图」</option>
         <option value="15">第 15 期 · 德国所有火车站，10 月 15 日起禁酒</option>
-        <option value="16">第 16 期 · 超过 14.8 万人投票，选出 2027 年度鸟类</option>
+        <option value="16">第 16 期 · 超过 14.8 万人投票，选出 2027 年…</option>
         <option value="17">第 17 期 · 德国公司给员工配自行车，一半打工人有资格</option>
         <option value="18">第 18 期 · 德国急诊改革：不是人人都要进急诊室</option>
-        <option value="19">第 19 期 · 80 岁以上照样夺冠：德国老年足球队 2:0 胜美国</option>
+        <option value="19">第 19 期 · 80 岁以上照样夺冠：德国老年足球队 2:0…</option>
         <option value="20">第 20 期 · 特朗普要求泽连斯基下台，欧盟说继续支持乌克兰</option>
         <option value="21">第 21 期 · 德国烟草税连涨四年，一包烟将逼近 12 欧</option>
         <option value="22">第 22 期 · 月薪 200 欧：德国残疾人工坊员工状告雇主</option>
-        <option value="23">第 23 期 · 德国给孩子存养老金：每月 10 欧，65 岁可能超 5 万</option>
+        <option value="23">第 23 期 · 德国给孩子存养老金：每月 10 欧，65 岁…</option>
         <option value="24">第 24 期 · 柏林三党谈组阁：大房东的房子可能收归市有</option>
         <option value="25">第 25 期 · 世界重启心脏日：德国人学怎么把人救回来</option>
         <option value="26">第 26 期 · 德国新法：受害人上法庭，有人陪、律师免费</option>
-        <option value="27">第 27 期 · 法国抗议物价高涨，多地骚乱：商店被抢、市政厅被烧</option>
+        <option value="27">第 27 期 · 法国抗议物价高涨，多地骚乱：商店被抢、市政厅…</option>
         <option value="28">第 28 期 · 德国超市「安静一小时」：照顾看不见的障碍</option>
-        <option value="29">第 29 期 · 近 200 国开会：2030 年前保护近 30% 的地球</option>
+        <option value="29">第 29 期 · 近 200 国开会：2030 年前保护近 3…</option>
         <option value="30">第 30 期 · 欧盟新规：车票、机票取消，14 天内退钱</option>
         <option value="31">第 31 期 · 德国父母为什么不给孩子打卡？</option>
-        <option value="32">第 32 期 · 德国电动滑板车被改装：限速 20，有人跑到 80</option>
-        <option value="33">第 33 期 · 德国圣诞树涨价：Nordmanntanne 每米 25–33 欧</option>
+        <option value="32">第 32 期 · 德国电动滑板车被改装：限速 20，有人跑到 …</option>
+        <option value="33">第 33 期 · 德国圣诞树涨价：Nordmanntanne …</option>
         <option value="34">第 34 期 · 德国补课调查：五年级以上约两成</option>
-        <option value="35">第 35 期 · 奥迪美国建厂风波：CEO 为特朗普站台，德国工会怒了</option>
-        <option value="36">第 36 期 · 金球奖第一次给凯恩：61 球赛季，和德国的足球土壤</option>
+        <option value="35">第 35 期 · 奥迪美国建厂风波：CEO 为特朗普站台，德国…</option>
+        <option value="36">第 36 期 · 金球奖第一次给凯恩：61 球赛季，和德国的足…</option>
         <option value="37">第 37 期 · 德国核废料找家：搜索范围缩到国土 5% 以下</option>
-        <option value="38">第 38 期 · 欧洲央行行长拉加德提前卸任：欧元的下一位掌门人是谁</option>
-        <option value="39">第 39 期 · 德国 30 多城青年示威：要学校经费，不要兵役</option>
+        <option value="38">第 38 期 · 欧洲央行行长拉加德提前卸任：欧元的下一位掌门…</option>
+        <option value="39">第 39 期 · 德国 30 多城青年示威：要学校经费，不要兵…</option>
         <option value="40">第 40 期 · 欧盟加收包裹费：一个箱子按类别收，不按件</option>
-        <option value="41">第 41 期 · 法兰克福骚乱：54 人被捕，官方为什么不报国籍？</option>
+        <option value="41">第 41 期 · 法兰克福骚乱：54 人被捕，官方为什么不报国…</option>
         <option value="42">第 42 期 · 超市冷柜被人远程调温：36 万欧元食品报废</option>
-        <option value="43">第 43 期 · 白蜡树当选 2027 年度树：一种真菌正把它逼退</option>
+        <option value="43">第 43 期 · 白蜡树当选 2027 年度树：一种真菌正把它…</option>
         <option value="44">第 44 期 · 德国要选第一位女总统？艾格纳获联盟党推举</option>
         <option value="45">第 45 期 · 阿尔卑斯最后一座冰川「降级」：它已经不流动了</option>
-        <option value="46">第 46 期 · 欧盟盯上 TikTok：算法可能让青少年越刷越难过</option>
-        <option value="47">第 47 期 · 德国大公司董事会：女性人数创纪录，首次超过 100</option>
+        <option value="46">第 46 期 · 欧盟盯上 TikTok：算法可能让青少年越刷…</option>
+        <option value="47">第 47 期 · 德国大公司董事会：女性人数创纪录，首次超过 …</option>
         <option value="48">第 48 期 · 科隆狂欢节开锣：手语翻译站上舞台</option>
-        <option value="49">第 49 期 · 德国 2027 预算：花 5600 亿，每三块里有一块是借的</option>
-        <option value="50">第 50 期 · 德国情报机构权限扩大：可以入室，也可以在国外搞破坏</option>
+        <option value="49">第 49 期 · 德国 2027 预算：花 5600 亿，每三…</option>
+        <option value="50">第 50 期 · 德国情报机构权限扩大：可以入室，也可以在国外…</option>
         <option value="51">第 51 期 · 儿童兴奋剂：德国反兴奋剂机构要求追责成年人</option>
         <option value="52">第 52 期 · 施韦西希第三次当选梅前州州长</option>
-        <option value="53">第 53 期 · 德国等五国：2027 年在卢旺达建「遣返中心」</option>
+        <option value="53">第 53 期 · 德国等五国：2027 年在卢旺达建「遣返中心…</option>
         <option value="54">第 54 期 · 德国调查：有心理疾病的人，近四成在职场被歧视</option>
         <option value="55">第 55 期 · 英国首相：脱欧不成功，想跟欧盟重新谈</option>
-        <option value="56">第 56 期 · 德国电税下调：2027 年起，三口之家每月省 8 欧</option>
+        <option value="56">第 56 期 · 德国电税下调：2027 年起，三口之家每月省…</option>
         <option value="57">第 57 期 · 图林根州要让手语当第一外语</option>
-        <option value="58">第 58 期 · 德国联邦宪法法院：差 9.529 票也不重新计票</option>
-        <option value="59">第 59 期 · GTA 6 在德国开卖：开发 8 年，很多人请假在家玩</option>
+        <option value="58">第 58 期 · 德国联邦宪法法院：差 9.529 票也不重新…</option>
+        <option value="59">第 59 期 · GTA 6 在德国开卖：开发 8 年，很多人…</option>
         <option value="60">第 60 期 · 德国全国朗读日：18 个火车站变身朗读角</option>
-        <option value="61">第 61 期 · 世界法院首次判定「种族灭绝」：缅甸被判，表示不接受</option>
-        <option value="62">第 62 期 · 德国百货 Galeria 再关三家店：约 400 人失业，83 家待定</option>
+        <option value="61">第 61 期 · 世界法院首次判定「种族灭绝」：缅甸被判，表示…</option>
+        <option value="62">第 62 期 · 德国百货 Galeria 再关三家店：约 4…</option>
         <option value="63">第 63 期 · 抗生素越吃越不灵：欧洲用量降了，抗药菌却更多</option>
         <option value="64">第 64 期 · 凯恩左踝韧带撕裂：拜仁前锋缺阵数月</option>
         <option value="65">第 65 期 · 世界气候大会谈崩：近 200 国卡在化石燃料</option>
         <option value="66">第 66 期 · 天生没有双臂：德国选手跆拳道世锦赛摘银</option>
-        <option value="67">第 67 期 · 英伟达请回创始人：11 天，股价一天涨 31.5%</option>
-        <option value="68">第 68 期 · 德国圣诞市场：3250 个里，无障碍的不到 1%</option>
-        <option value="69">第 69 期 · 德国人怎么看军援乌克兰：53% 反对，一年前还有六成支持</option>
-        <option value="70">第 70 期 · 德铁开卖 Flixtrain 车票：一张订单，两种火车</option>
-        <option value="71">第 71 期 · 德国纪录片获国际艾美奖：两个年轻人把「追贼」拍成了片</option>
-        <option value="72">第 72 期 · 德国数字驾照 12 月中旬上线：手机里能出示，出国还得带卡</option>
-        <option value="73">第 73 期 · 教会赔 55 万欧：德国天主教会最高性侵赔偿纪录</option>
-        <option value="74">第 74 期 · HPV 疫苗让宫颈癌减半：每 10 万女性 25 例对 53 例</option>
-        <option value="75">第 75 期 · 德国 18.5 万残障人士失业：法定 5% 名额，多数企业没填满</option>
-        <option value="76">第 76 期 · 德国劳动局长：年轻人怕选错职业，连简历都不敢投</option>
-        <option value="77">第 77 期 · 德国首次：超 10 万人携带 HIV，药把它变成了慢病</option>
-        <option value="78">第 78 期 · 90 万盏灯破世界纪录：奥地利夫妇的圣诞屋，门票免费</option>
+        <option value="67">第 67 期 · 英伟达请回创始人：11 天，股价一天涨 31…</option>
+        <option value="68">第 68 期 · 德国圣诞市场：3250 个里，无障碍的不到 …</option>
+        <option value="69">第 69 期 · 德国人怎么看军援乌克兰：53% 反对，一年前…</option>
+        <option value="70">第 70 期 · 德铁开卖 Flixtrain 车票：一张订单…</option>
+        <option value="71">第 71 期 · 德国纪录片获国际艾美奖：两个年轻人把「追贼」…</option>
+        <option value="72">第 72 期 · 德国数字驾照 12 月中旬上线：手机里能出示…</option>
+        <option value="73">第 73 期 · 教会赔 55 万欧：德国天主教会最高性侵赔偿…</option>
+        <option value="74">第 74 期 · HPV 疫苗让宫颈癌减半：每 10 万女性 …</option>
+        <option value="75">第 75 期 · 德国 18.5 万残障人士失业：法定 5% …</option>
+        <option value="76">第 76 期 · 德国劳动局长：年轻人怕选错职业，连简历都不敢…</option>
+        <option value="77">第 77 期 · 德国首次：超 10 万人携带 HIV，药把它…</option>
+        <option value="78">第 78 期 · 90 万盏灯破世界纪录：奥地利夫妇的圣诞屋，…</option>
         <option value="79">第 79 期 · 瑞士公投：私人禁放鞭炮，59.8% 赞成</option>
         <option value="80">第 80 期 · 新冠疫苗打错了：德国法院说，该告的是国家</option>
-        <option value="81">第 81 期 · 福特告别科隆：2028 年停产，2300 个岗位没了</option>
+        <option value="81">第 81 期 · 福特告别科隆：2028 年停产，2300 个…</option>
         <option value="82">第 82 期 · 德国电台每天 19 点，用「简单德语」播新闻</option>
-        <option value="83">第 83 期 · 欧盟禁用「脱衣」App：AI 不能再用真人照片造裸照</option>
-        <option value="84">第 84 期 · 欧洲人权法院：俄罗斯带走十个乌克兰孩子，判赔 20 万欧元</option>
-        <option value="85">第 85 期 · 德国燃油限价一月启动：司机一年只省 10–15 欧</option>
+        <option value="83">第 83 期 · 欧盟禁用「脱衣」App：AI 不能再用真人照…</option>
+        <option value="84">第 84 期 · 欧洲人权法院：俄罗斯带走十个乌克兰孩子，判赔…</option>
+        <option value="85">第 85 期 · 德国燃油限价一月启动：司机一年只省 10–1…</option>
         <option value="86">第 86 期 · 年轻人网购欠债：近 60 万人去年去求助</option>
-        <option value="87">第 87 期 · 德国首条「电力高速公路」通电：北电南送 340 公里</option>
-        <option value="88">第 88 期 · 德国护理保险改革让步：补贴保留到 2028 年中</option>
-        <option value="89">第 89 期 · 犹太光明节开始：八支蜡烛，勃兰登堡门点亮大烛台</option>
+        <option value="87">第 87 期 · 德国首条「电力高速公路」通电：北电南送 34…</option>
+        <option value="88">第 88 期 · 德国护理保险改革让步：补贴保留到 2028 …</option>
+        <option value="89">第 89 期 · 犹太光明节开始：八支蜡烛，勃兰登堡门点亮大烛…</option>
         <option value="90">第 90 期 · 加拿大总理马克·卡尼获 2027 年查理曼奖</option>
-        <option value="91">第 91 期 · 德国青年峰会：500 名年轻人把诉求交给联邦政府</option>
-        <option value="92">第 92 期 · 近千万人看「Wetten, dass..?」：德国老牌综艺周六回归</option>
+        <option value="91">第 91 期 · 德国青年峰会：500 名年轻人把诉求交给联邦…</option>
+        <option value="92">第 92 期 · 近千万人看「Wetten, dass..?」…</option>
         <option value="93">第 93 期 · 桑德拉·惠勒金球奖双提名：主角配角一起争</option>
-        <option value="94">第 94 期 · 德国会出首位选择党州长吗？萨克森-安哈尔特州议会投票</option>
-        <option value="95">第 95 期 · 德国养老金改革推迟：45 年工龄早退，联盟谈不拢</option>
+        <option value="94">第 94 期 · 德国会出首位选择党州长吗？萨克森-安哈尔特州…</option>
+        <option value="95">第 95 期 · 德国养老金改革推迟：45 年工龄早退，联盟谈…</option>
         <option value="96">第 96 期 · 德国融入调查：工作最顺，学校最卡，租房最难</option>
-        <option value="97">第 97 期 · 德国孩子写作业：83% 的 10–18 岁已经在用 AI</option>
-        <option value="98">第 98 期 · AfD 新政府要改学校：残障孩子单独上课，合法吗？</option>
-        <option value="99">第 99 期 · 奔驰每周多干 2,5 小时：换来工厂不关到 2031 年</option>
-        <option value="100" selected>第 100 期 · 德国器官捐献新规：2030 年起默认同意，除非本人反对</option>
+        <option value="97">第 97 期 · 德国孩子写作业：83% 的 10–18 岁已…</option>
+        <option value="98">第 98 期 · AfD 新政府要改学校：残障孩子单独上课，合…</option>
+        <option value="99">第 99 期 · 奔驰每周多干 2,5 小时：换来工厂不关到 …</option>
+        <option value="100" selected>第 100 期 · 德国器官捐献新规：2030 年起默认同意，除…</option>
         <option value="x1">加读 01 · 澳大利亚海军营救横渡太平洋的划船者</option>
       </select>
       <div class="nl-ctl">
