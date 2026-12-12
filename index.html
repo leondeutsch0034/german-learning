@@ -55,7 +55,7 @@
     "teaches": ["德语 A1", "德语 A2", "德语 B1", "德语 B2", "Goethe Zertifikat A1", "Goethe Zertifikat A2", "Goethe Zertifikat B1", "Goethe Zertifikat B2"]
   }
   </script>
-  <link rel="stylesheet" href="/site.css?v=20261211e"/>
+  <link rel="stylesheet" href="/site.css?v=20261212a"/>
 <style id="bare-xcss">html.bare #float-nav,html.bare footer,html.bare .res-band{display:none!important}</style>
 <style id="serie-xcss">
     #page-serie .se-narr{background:rgba(246,211,101,.05);border-left:3px solid rgba(246,211,101,.35);border-radius:8px;padding:12px 15px;margin:18px 0 14px;font-size:.86rem;color:#cbd5e1;line-height:1.7}
@@ -1226,6 +1226,14 @@ function renderCards() {
   var h = '';
   var num = 0;
   var doneGroups = {};
+  /* 级别站卡片用 A1/A2/B1… 当主标识，比统一的书本 emoji 更好认；
+     右上角改显示该站里的栏目数，比流水号 01/02 有信息量。 */
+  var LEVEL = { a1:'A1', a2:'A2', b1:'B1', b2:'B2', c1:'C1' };
+  function groupCount(k) {
+    var n = 0;
+    for (var j = 0; j < MODULES.length; j++) { if (MODULES[j].group === k) n++; }
+    return n;
+  }
   // 首页卡片 accent 配色：学习站用 hub 色，独立卡片用专属色
   function cardAccent(card, groupKey) {
     if (groupKey === 'a1') return '#f6d365';
@@ -1257,8 +1265,15 @@ function renderCards() {
     num++;
     var ns = (num < 10) ? '0' + num : '' + num;
     var ac = cardAccent(card, groupKey);
+    var lv = LEVEL[groupKey];
+    var iconHtml = lv
+      ? '<div class="card-icon-wrap card-icon-lv">' + lv + '</div>'
+      : '<div class="card-icon-wrap">' + card.icon + '</div>';
+    var asideHtml = lv
+      ? '<span class="card-count">' + groupCount(groupKey) + ' 个栏目</span>'
+      : '<span class="card-num">' + ns + '</span>';
     h += '<a class="card" href="#" onclick="showPage(\'' + id + '\'); return false;" style="--ac:' + ac + '">';
-    h += '<div class="card-top"><div class="card-icon-wrap">' + card.icon + '</div><span class="card-num">' + ns + '</span></div>';
+    h += '<div class="card-top">' + iconHtml + asideHtml + '</div>';
     h += '<h2>' + (card.cardTitleDe || card.cardTitle) + '</h2>';
     if (card.cardSubDe) h += '<span class="card-sub-de">' + card.cardSubDe + '</span>';
     h += '<p>' + card.desc + '</p>';
@@ -1921,7 +1936,7 @@ document.addEventListener('keydown', function(e) {
 </script>
 
 <!-- 模块标题 -->
-<div class="sec-title">📚 学习模块</div>
+<div class="sec-title"><span class="sec-emoji">📚</span><span class="sec-zh">学习模块</span><span class="sec-de">LERNMODULE</span></div>
 
 <!-- 主要模块 -->
 <div class="grid">

@@ -3575,3 +3575,228 @@
   #news-feature .nr-photo{flex:0 0 150px;width:100%;height:170px}
   #news-feature .nr-start{font-size:.72rem;padding:5px 12px}
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   首页观感优化 · 2026-12-12
+   只作用于 #page-index，内页不受影响。
+   思路：保留「深蓝 + 金」的德国站调性，收紧纵向节奏、拉开层次、
+   强化级别标识，让「新闻 → 学习模块 → 资源 → 官方链接」四段更清楚。
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1 · Hero 排版 ─────────────────────────────────────────── */
+#page-index .hero{padding:46px 20px 24px}
+#page-index .hero h1{
+  font-size:clamp(2.05rem,4.7vw,3.15rem);
+  letter-spacing:-.012em;margin-bottom:10px;
+  background:linear-gradient(100deg,#f0b64a 0%,#ffe6a0 26%,#fffdf3 46%,#ffe08a 66%,#e8a93c 100%);
+  background-size:190% auto;
+  /* background 简写会把 background-clip 重置成 border-box，必须补回文字裁切，
+     否则渐变铺成一块实心色条把标题盖住 */
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+#page-index .hero-brand-cn{
+  font-size:clamp(.9rem,1.9vw,1.05rem);
+  letter-spacing:.3em;text-indent:.3em;opacity:1;
+  color:rgba(246,211,101,.95);margin:-2px 0 15px;
+}
+#page-index .hero-flag{width:78px;height:4px;margin:0 auto 18px;
+  box-shadow:0 0 20px rgba(246,211,101,.18)}
+#page-index .hero-links{gap:10px;margin-top:18px}
+#page-index .hero-btn{
+  padding:9px 18px;font-size:.79rem;font-weight:700;border-radius:22px;
+  background:linear-gradient(180deg,rgba(246,211,101,.12),rgba(246,211,101,.04));
+  border:1px solid rgba(246,211,101,.32);
+  box-shadow:0 2px 10px rgba(2,8,22,.25);
+}
+#page-index .hero-btn:hover{
+  transform:translateY(-1px);
+  background:linear-gradient(180deg,rgba(246,211,101,.2),rgba(246,211,101,.08));
+  border-color:rgba(246,211,101,.6);
+  box-shadow:0 6px 18px rgba(2,8,22,.35);
+}
+
+/* ── 2 · 新闻分级阅读卡片 ─────────────────────────────────── */
+#news-feature{margin:8px auto 30px}
+#news-feature .nf-head{margin:0 auto 18px}
+#news-feature .nf-title{color:#fff7de;letter-spacing:.015em}
+#news-feature .nf-title em{color:#f6d365}
+#news-feature .nf-lede{color:#93a5be;font-size:.86rem}
+#news-feature #news-rot{max-width:880px}
+#news-feature .nr-card{
+  padding:14px;gap:24px;border-radius:20px;
+  background:linear-gradient(155deg,#0e1d38 0%,#122542 58%,#16294b 100%);
+  border:1px solid rgba(246,211,101,.16);
+  box-shadow:0 20px 48px rgba(3,10,26,.5),inset 0 1px 0 rgba(255,255,255,.05);
+}
+#news-feature .nr-card:hover{
+  border-color:rgba(246,211,101,.42);
+  box-shadow:0 24px 56px rgba(3,10,26,.6),0 0 22px rgba(246,211,101,.06);
+  transform:translateY(-2px);
+}
+#news-feature .nr-photo{
+  flex:0 0 262px;width:262px;height:auto;min-height:286px;
+  align-self:stretch;border-radius:14px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+}
+#news-feature .nr-main{padding:6px 4px 4px 0}
+#news-feature .nr-top{margin-bottom:12px}
+#news-feature .nr-dots{gap:7px}
+#news-feature .nr-dots i{width:7px;height:7px;min-height:7px;border-radius:99px}
+#news-feature .nr-dots i.on{width:22px;
+  background:linear-gradient(90deg,#d9a83a,#f6d365);
+  box-shadow:0 0 10px rgba(246,211,101,.45)}
+#news-feature .nr-hook{font-size:clamp(1.38rem,2.5vw,1.62rem);
+  line-height:1.3;letter-spacing:-.015em;color:#fff8e2}
+#news-feature .nr-sub{margin-top:9px;font-size:.86rem;color:#9fb1c8}
+#news-feature .nr-de{margin-top:12px;font-size:.84rem;color:#e2b458}
+#news-feature .nr-meta{
+  margin-top:16px;padding-top:13px;gap:14px;flex-wrap:wrap;row-gap:10px;
+  font-size:.73rem;color:#7e8ea4;
+}
+#news-feature .nr-meta > span:first-child{
+  flex:1 1 200px;min-width:0;white-space:normal;overflow:visible;
+  text-overflow:clip;line-height:1.5;
+}
+#news-feature .nr-acts{gap:8px}
+#news-feature .nr-start{padding:8px 16px;border-radius:16px;font-size:.75rem;
+  box-shadow:0 6px 18px rgba(212,160,48,.26)}
+#news-feature .nr-shot{padding:7px 13px;border-radius:16px;font-size:.73rem}
+
+/* ── 3 · 区块标题 ─────────────────────────────────────────── */
+#page-index .sec-title{
+  font-size:.72rem;letter-spacing:.14em;color:rgba(246,211,101,.62);
+  margin:0 auto 16px;gap:9px;
+}
+#page-index .sec-title .sec-emoji{font-size:.9rem;letter-spacing:0}
+#page-index .sec-title .sec-zh{font-weight:800}
+#page-index .sec-title .sec-de{
+  font-size:.6rem;font-weight:700;letter-spacing:.22em;
+  color:rgba(148,163,184,.5);margin-left:2px;
+}
+#page-index .sec-title::after{
+  background:linear-gradient(90deg,rgba(246,211,101,.16),rgba(246,211,101,.02));
+}
+#page-index .grid{gap:14px;margin-bottom:42px}
+
+/* ── 4 · 学习模块卡片 ─────────────────────────────────────── */
+#page-index .card{
+  padding:17px 17px 15px;border-radius:16px;
+  background:linear-gradient(158deg,#0e1e3a 0%,#122441 55%,#162b4c 100%);
+  border:1px solid rgba(246,211,101,.13);
+  border-left:3px solid var(--ac,#f6d365);
+}
+#page-index .card::after{
+  background:radial-gradient(80% 60% at 100% 0,
+    color-mix(in srgb,var(--ac,#f6d365) 12%,transparent),transparent 60%);
+}
+#page-index .card:hover{
+  transform:translateY(-4px);
+  border-color:color-mix(in srgb,var(--ac,#f6d365) 42%,transparent);
+  box-shadow:0 16px 34px rgba(3,10,26,.55),
+             0 0 0 1px color-mix(in srgb,var(--ac,#f6d365) 16%,transparent);
+}
+#page-index .card-top{margin-bottom:12px;align-items:flex-start}
+#page-index .card-icon-wrap{
+  width:42px;height:42px;border-radius:12px;font-size:1.3rem;
+  background:color-mix(in srgb,var(--ac,#f6d365) 15%,transparent);
+  border:1px solid color-mix(in srgb,var(--ac,#f6d365) 28%,transparent);
+}
+#page-index .card-icon-lv{
+  font-family:var(--kai);font-style:italic;font-weight:800;font-size:1rem;
+  letter-spacing:.02em;
+  color:color-mix(in srgb,var(--ac,#f6d365) 72%,#fff);
+}
+#page-index .card-num{
+  font-size:.64rem;letter-spacing:.12em;padding-top:3px;
+  color:rgba(255,220,130,.42);font-variant-numeric:tabular-nums;
+}
+#page-index .card-count{
+  font-size:.64rem;letter-spacing:.06em;padding-top:4px;white-space:nowrap;
+  color:rgba(200,214,235,.42);
+}
+#page-index .card h2{font-size:1.05rem;line-height:1.24;color:#fff8ea;margin-bottom:3px}
+#page-index .card .card-sub-de{
+  font-size:.68rem;margin-bottom:8px;letter-spacing:.03em;
+  color:rgba(255,235,215,.46);
+}
+#page-index .card p{font-size:.79rem;line-height:1.56;margin-bottom:10px;
+  color:rgba(226,236,248,.72)}
+#page-index .card .tag{
+  font-size:.68rem;padding:3px 9px;border-radius:8px;letter-spacing:.01em;
+  background:color-mix(in srgb,var(--ac,#f6d365) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--ac,#f6d365) 20%,transparent);
+  color:color-mix(in srgb,var(--ac,#f6d365) 45%,#fff5d6);
+}
+#page-index .card-arrow{right:18px;bottom:16px;opacity:.55}
+
+/* ── 5 · 资源推荐带 ───────────────────────────────────────── */
+.res-band{padding:20px 24px;border-radius:16px;margin:2px auto 10px}
+.res-band-zh{font-size:1.06rem}
+.res-band-desc{font-size:.81rem}
+
+/* ── 6 · 官方链接 & 页脚 ─────────────────────────────────── */
+#page-index .official-links{padding:34px 20px 18px}
+#page-index .official-links .ol-item{padding:10px 14px;border-radius:14px;
+  border:1px solid transparent}
+#page-index .official-links .ol-item:hover{
+  border-color:rgba(246,211,101,.16);transform:translateY(-2px);
+}
+#page-index .official-links .ol-label{letter-spacing:.06em;
+  color:rgba(200,210,225,.42)}
+#page-index footer{padding:24px 20px 86px}
+
+/* ── 7 · 键盘可见焦点（可访问性）──────────────────────────── */
+#page-index .card:focus-visible,
+#page-index .hero-btn:focus-visible,
+#news-feature .nr-start:focus-visible,
+#news-feature .nr-shot:focus-visible{
+  outline:2px solid #f6d365;outline-offset:3px;
+}
+
+/* ── 8 · 手机端（≤600px）────────────────────────────────── */
+@media(max-width:600px){
+  #page-index .hero{padding:34px 14px 18px}
+  #page-index .hero h1{font-size:clamp(1.62rem,8vw,2rem);margin-bottom:8px}
+  #page-index .hero-brand-cn{letter-spacing:.24em;text-indent:.24em;margin-bottom:13px}
+  #page-index .hero-flag{width:64px;margin-bottom:15px}
+  #page-index .hero-links{gap:8px;margin-top:16px}
+  #page-index .hero-btn{padding:8px 14px;font-size:.76rem}
+
+  #news-feature{margin:4px 0 22px}
+  #news-feature .nf-head{margin-bottom:13px}
+  #news-feature .nr-card{padding:0;border-radius:18px;gap:0}
+  #news-feature .nr-photo{
+    flex:0 0 auto;width:100%;height:180px;min-height:0;
+    border-radius:18px 18px 0 0;align-self:auto;
+  }
+  #news-feature .nr-main{padding:15px 16px 16px}
+  #news-feature .nr-hook{font-size:1.2rem}
+  #news-feature .nr-sub{font-size:.8rem}
+  #news-feature .nr-de{font-size:.78rem}
+  #news-feature .nr-meta{margin-top:13px;padding-top:12px;gap:10px}
+  #news-feature .nr-meta > span:first-child{flex:1 0 100%}
+  #news-feature .nr-acts{width:100%;justify-content:flex-start}
+  #news-feature .nr-start{flex:1;text-align:center}
+  #news-feature .nr-shot{flex:none}
+
+  #page-index .sec-title{margin-bottom:13px;gap:7px}
+  #page-index .sec-title .sec-de{display:none}
+  #page-index .grid{gap:12px;margin-bottom:30px}
+  #page-index .card{padding:16px 15px 14px;border-radius:15px}
+  #page-index .card h2{font-size:1.02rem}
+  #page-index .card p{font-size:.8rem}
+  #page-index .card-icon-wrap{width:38px;height:38px;font-size:1.2rem}
+  #page-index .card-icon-lv{font-size:.95rem}
+
+  .res-band{padding:17px 16px;border-radius:14px}
+  #page-index .official-links{padding:26px 14px 14px}
+  #page-index footer{padding:20px 16px 92px}
+}
+
+/* 动效敏感的用户：去掉位移，只留颜色变化 */
+@media (prefers-reduced-motion: reduce){
+  #page-index .card:hover,
+  #page-index .hero-btn:hover,
+  #news-feature .nr-card:hover{transform:none}
+}
