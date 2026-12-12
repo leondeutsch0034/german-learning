@@ -70,6 +70,16 @@
        background:linear-gradient(90deg,#b8860b,#f6d365);color:#12244a;
        font-weight:800;font-size:1rem;padding:15px;border-radius:12px}
   .nlx-cta:active{opacity:.85}
+  .nlx-share{display:block;width:100%;margin-top:10px;padding:12px;
+       background:transparent;border:1px solid rgba(246,211,101,.55);border-radius:12px;
+       color:#f6d365;font-size:.9rem;font-weight:700;font-family:inherit;cursor:pointer}
+  .nlx-share:active{background:rgba(246,211,101,.12)}
+  .nlx-share-hint{margin-top:8px;text-align:center;font-size:.7rem;color:#64789a}
+  .nlx-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);
+       background:rgba(15,30,58,.96);border:1px solid rgba(246,211,101,.5);
+       color:#fde68a;font-size:.82rem;font-weight:700;padding:10px 18px;border-radius:999px;
+       opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:9}
+  .nlx-toast.is-on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -85,12 +95,52 @@
   <div class="nlx-meta">第 19 期 · 2026-10-17 · nachrichtenleicht.de (Deutschlandfunk) · 2026-10-17</div>
   <div class="nlx-lv"><span class="nlx-lv-t">同一条新闻 · 挑一档读：</span><a href="/?ep=19&amp;nlp=A1#newslesen">A1</a><a href="/?ep=19&amp;nlp=A2#newslesen">A2</a><a href="/?ep=19&amp;nlp=B1#newslesen">B1</a><a href="/?ep=19&amp;nlp=B2#newslesen">B2</a></div>
   <a class="nlx-cta" href="/?ep=19#newslesen" onclick="try{sessionStorage.setItem('nlEp','19')}catch(e){}">开始阅读 · 挑你能读的那版 →</a>
+  <button class="nlx-share" type="button" onclick="nlxShare()">分享这一期</button>
+  <div class="nlx-share-hint">对方点开先看到这一页，再挑难度</div>
 </div>
+<div class="nlx-toast" id="nlx-toast">链接已复制，去微信粘贴发送</div>
 <script>
+/* 分享这一期：永远分享落地页本身（不带 hash）——
+   对方点开先看到这张封面页，再由他自己挑难度，比直接甩进阅读器高级。 */
+function nlxShare(){
+  var url = 'https://leondeutsch.cn/news/19.html';
+  if (navigator.share) {
+    navigator.share({ title: document.title, url: url }).catch(function(){});
+    return;
+  }
+  var toast = function(){
+    var t = document.getElementById('nlx-toast');
+    if (!t) return;
+    t.classList.add('is-on');
+    clearTimeout(window._nlxT);
+    window._nlxT = setTimeout(function(){ t.classList.remove('is-on'); }, 2200);
+  };
+  var fallback = function(){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, 99999);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) { toast(); return; }
+    } catch(e) {}
+    prompt('复制这个链接分享：', url);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(toast, fallback);
+  } else {
+    fallback();
+  }
+}
 /* 档位深链：/news/37.html#a=B2 → 直接进阅读器的 B2 那一页。
-   微信爬虫不带 hash，抓到的仍是这张完整落地页，预览卡不受影响。 */
+   只认真正的档位；#a=cover / #a=words 留在本页，
+   这样从阅读器分享出来的链接点开仍然是这张封面页。
+   微信爬虫不带 hash，抓到的也是这张完整落地页，预览卡不受影响。 */
 (function(){
-  var m = (location.hash || '').match(/^#a=([A-Za-z0-9]+)$/);
+  var m = (location.hash || '').match(/^#a=(A1|A2|B1|B2|C1|C2)$/);
   if (!m) return;
   location.replace('/?ep=19&nlp=' + encodeURIComponent(m[1]) + '#newslesen');
 })();
