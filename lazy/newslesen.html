@@ -1,7 +1,3 @@
-<div class="nl-langbar-wrap"><div class="nl-langbar">
-  <button class="nl-lang is-on" type="button" data-lang="de" onclick="nlLang(this,'de')">德语</button>
-  <button class="nl-lang" type="button" data-lang="en" onclick="nlLang(this,'en')">英语</button>
-</div></div>
 <style>
 .nl-wrap{--nl-gold:#f6d365;--nl-line:#1e3a5f;--nl-dim:#8ba3c4;--nl-dim2:#64789a;
   --nl-read:720px;max-width:1040px;margin:0 auto;padding:0 20px 56px}
@@ -120,7 +116,7 @@
 .nl-dot.is-on{background:var(--nl-gold);color:#12244a;border-color:var(--nl-gold)}
 
 /* ── 语言切换（德语 / 英语各一套完整结构）── */
-.nl-langbar-wrap{max-width:1040px;margin:0 auto;padding:10px 20px 0;box-sizing:border-box}
+.nl-langbar-wrap{margin:14px 0 0;padding:0;text-align:center}
 .nl-langbar{--nl-gold:#f6d365;--nl-line:#1e3a5f;display:inline-flex;gap:2px;
   margin:0 0 10px;padding:2px;border-radius:999px;
   background:rgba(8,16,32,.55);border:1px solid rgba(30,58,95,.9)}
@@ -146,7 +142,7 @@
 @media(max-width:600px){
   .nl-page{padding:10px 2px 52px}
   .nl-pg-cover{padding-top:0}
-  .nl-langbar-wrap{padding:8px 12px 0}
+  .nl-langbar-wrap{margin:12px 0 0;padding:0}
   .nl-hero{min-height:38vh}
   .nl-hook{font-size:1.7rem}
   .nl-kicker{font-size:10px;letter-spacing:.18em;line-height:1.5}
@@ -11320,6 +11316,11 @@
       <button class="nl-dot" type="button" onclick="nlPage(7)">生词</button>
     </div>
 
+    <div class="nl-langbar-wrap"><div class="nl-langbar">
+  <button class="nl-lang is-on" type="button" data-lang="de" onclick="nlLang(this,'de')">德语</button>
+  <button class="nl-lang" type="button" data-lang="en" onclick="nlLang(this,'en')">英语</button>
+    </div></div>
+
     <div class="nl-topbar nl-topbar-b">
       <select class="nl-ep-select" onchange="nlShow(this.value)">
         <option value="1">第 01 期 · 德国研究者获得诺贝尔医学奖</option>
@@ -19786,6 +19787,11 @@
       <button class="nl-dot" type="button" onclick="nlPage(4)">生词</button>
     </div>
 
+    <div class="nl-langbar-wrap"><div class="nl-langbar">
+  <button class="nl-lang is-on" type="button" data-lang="de" onclick="nlLang(this,'de')">德语</button>
+  <button class="nl-lang" type="button" data-lang="en" onclick="nlLang(this,'en')">英语</button>
+    </div></div>
+
     <div class="nl-topbar nl-topbar-b">
       <select class="nl-ep-select" onchange="nlShow(this.value)">
         <option value="1">第 01 期 · 德国研究者获得诺贝尔医学奖</option>
@@ -19923,7 +19929,7 @@
 function nlRoot(){ return document.querySelector('.nl-wrap.is-on'); }
 function nlLang(btn, lang){
   document.querySelectorAll('.nl-lang').forEach(function(b){
-    b.classList.toggle('is-on', b === btn);
+    b.classList.toggle('is-on', b.dataset.lang === lang);
   });
   document.querySelectorAll('.nl-wrap').forEach(function(w){ w.classList.toggle('is-on', w.dataset.lang === lang); });
   nlBind(); nlFit(); nlSync();
