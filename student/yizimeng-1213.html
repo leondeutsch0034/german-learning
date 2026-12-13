@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>易同学 · 12/13 专属练习 | Leons Deutschzentrum</title>
+<style>
+:root{
+  --rot:#7c1d1d; --rot2:#a33; --gruen:#2f5d3a; --gold:#b8862b;
+  --papier:#fbf7ef; --karte:#fffdf8; --linie:#e6dccb; --text:#2b2622; --grau:#7a7066;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--papier); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.75; font-size:16px;
+}
+header.hero{
+  background:linear-gradient(135deg,#7c1d1d 0%,#5c1414 60%,#3d0f0f 100%);
+  color:#fff; padding:34px 20px 28px; position:relative; overflow:hidden;
+}
+header.hero::after{
+  content:"13"; position:absolute; right:-10px; top:-40px; font-size:230px;
+  font-weight:800; color:rgba(255,255,255,.05); line-height:1;
+}
+.hero .inner{max-width:920px;margin:0 auto;position:relative;z-index:1}
+.hero .kicker{font-size:13px;letter-spacing:.22em;color:#e8c98d;text-transform:uppercase}
+.hero h1{margin:8px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+.hero p{margin:0;color:#f0dfc4;font-size:14.5px}
+.hero .tags{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.hero .tags span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  padding:3px 10px;border-radius:20px;font-size:12.5px}
+nav.top{
+  position:sticky;top:0;z-index:20;background:rgba(251,247,239,.95);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--linie);
+}
+nav.top .wrap{max-width:920px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav.top a{flex:none;color:var(--rot);text-decoration:none;font-size:13.5px;font-weight:600;
+  padding:5px 11px;border-radius:18px;border:1px solid transparent;white-space:nowrap}
+nav.top a:hover{background:#f3e8d4;border-color:var(--linie)}
+main{max-width:920px;margin:0 auto;padding:26px 18px 80px}
+section{margin:34px 0}
+.sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--rot);padding-bottom:8px;margin-bottom:18px}
+.sec-head .num{font-size:13px;font-weight:800;color:#fff;background:var(--rot);padding:2px 9px;border-radius:4px;letter-spacing:.08em}
+.sec-head h2{margin:0;font-size:22px;color:var(--rot)}
+.sec-head .sub{margin-left:auto;font-size:12.5px;color:var(--grau)}
+.card{background:var(--karte);border:1px solid var(--linie);border-radius:10px;padding:18px 18px 16px;margin:14px 0;
+  box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.card h3{margin:0 0 4px;font-size:17px;color:#4a1a1a}
+.card h3 .src{font-weight:500;color:var(--grau);font-size:12.5px;margin-left:8px}
+.card .lead{color:#5a5048;font-size:14.5px;margin:2px 0 12px}
+.q{margin:12px 0;display:flex;gap:10px;align-items:flex-start}
+.q .no{flex:none;width:24px;height:24px;border-radius:50%;background:#f0e3cd;color:#7c1d1d;
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.q .body{flex:1;min-width:0}
+.q .zh{color:var(--grau);font-size:13px}
+input.blank{
+  border:none;border-bottom:1.6px solid #b9a98d;background:transparent;
+  font:inherit;font-size:15.5px;color:#1d2f6b;padding:1px 3px;min-width:0;
+  font-family:inherit;outline:none;
+}
+input.blank:focus{border-bottom-color:var(--rot);background:#fff8e8}
+input.blank.ok{border-bottom-color:#2f8f4e;background:#effaf1;color:#1c6b38}
+input.blank.bad{border-bottom-color:#c0392b;background:#fdf0ee}
+textarea{width:100%;min-height:88px;border:1px solid var(--linie);border-radius:8px;padding:10px;
+  font:inherit;font-size:15px;background:#fff;resize:vertical;color:#1d2f6b}
+.btn{
+  border:none;border-radius:8px;background:var(--rot);color:#fff;font:inherit;font-size:14px;
+  padding:7px 16px;cursor:pointer;font-weight:600;
+}
+.btn:hover{background:#611515}
+.btn.ghost{background:transparent;color:var(--rot);border:1.5px solid var(--rot)}
+.btn.ghost:hover{background:#f6e9e9}
+.score{font-size:13.5px;color:var(--rot);font-weight:700;margin-left:10px}
+details.sol{margin-top:10px;border:1px dashed #d8c8ac;border-radius:8px;background:#fdf8ee}
+details.sol summary{cursor:pointer;padding:7px 12px;font-size:13.5px;color:#8a6a2f;font-weight:700;list-style:none}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary::before{content:"▸ ";transition:.2s}
+details.sol[open] summary::before{content:"▾ "}
+details.sol .inner{padding:2px 14px 14px;font-size:14.5px;color:#4a4038}
+details.sol ol{margin:6px 0 0;padding-left:20px}
+.tabelle{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.tabelle th,.tabelle td{border:1px solid #e0d3bd;padding:7px 9px;text-align:left}
+.tabelle th{background:#f5ecdc;color:#5b3a20;font-size:13.5px}
+.tabelle td input.blank{width:100%;min-width:0}
+.given{color:#7c1d1d;font-style:italic}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.de{color:#1d2f6b}
+.de b{color:#7c1d1d}
+.zh-gloss{color:#7a7066;font-size:13.5px}
+.tipp{background:#f6efe1;border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;
+  font-size:14px;color:#5b4a33;margin:10px 0}
+.wort{display:inline-block;background:#f2e7d2;border-radius:4px;padding:0 6px;margin:1px 2px;font-size:14px}
+.mc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.opt{border:1.5px solid #d8c8ac;background:#fff;border-radius:20px;padding:4px 13px;font:inherit;font-size:14px;
+  cursor:pointer;color:#4a3a2a}
+.opt:hover{border-color:var(--rot)}
+.opt.correct{background:#e6f6ea;border-color:#2f8f4e;color:#1c6b38;font-weight:700}
+.opt.wrong{background:#fdecea;border-color:#c0392b;color:#a12b20;text-decoration:line-through}
+.karte-kultur{background:linear-gradient(180deg,#fffdf8,#fdf7ea);border:1px solid #e3d5bd;border-radius:12px;
+  padding:20px;margin:16px 0;position:relative}
+.karte-kultur .kn{position:absolute;right:16px;top:12px;font-size:34px;font-weight:800;color:#f0e3cd;line-height:1}
+.karte-kultur h3{margin:0 0 2px;color:var(--rot);font-size:18px}
+.karte-kultur .deko{font-size:13px;color:#8a6a2f;letter-spacing:.05em;margin-bottom:10px}
+.karte-kultur p{margin:8px 0;font-size:15px}
+.dui{width:100%;border-collapse:collapse;font-size:13.8px;margin:10px 0}
+.dui th,.dui td{border:1px solid #e6d9c2;padding:6px 8px;vertical-align:top}
+.dui th{background:#f7eddc;color:#5b3a20}
+.denken{background:#f3ece0;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:14.5px}
+.denken b{color:var(--rot)}
+.progressbar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,253,248,.97);
+  border-top:1px solid var(--linie);padding:8px 14px;display:flex;gap:12px;align-items:center;z-index:30;
+  font-size:13px;color:#5b4a33}
+.progressbar .track{flex:1;height:8px;background:#ece0cd;border-radius:6px;overflow:hidden}
+.progressbar .fill{height:100%;width:0;background:linear-gradient(90deg,#2f8f4e,#7cbf8e);transition:width .3s}
+.check-list{list-style:none;padding:0;margin:6px 0}
+.check-list li{padding:7px 0 7px 30px;position:relative;border-bottom:1px dashed #ece0cd;font-size:14.8px}
+.check-list li::before{content:"☐";position:absolute;left:4px;color:#b08a4a;font-size:17px}
+.footer-note{font-size:12.5px;color:#8a8074;border-top:1px solid var(--linie);margin-top:40px;padding-top:14px}
+.textblock{background:#fffefb;border:1px solid #e9ddc9;border-radius:8px;padding:14px 16px;font-size:15.2px;line-height:1.9;color:#23305c}
+.textblock p{margin:0 0 10px}
+.textblock p:last-child{margin-bottom:0}
+.homework td{vertical-align:top}
+.homework .no2{font-weight:800;color:var(--rot);white-space:nowrap}
+.homework .page{white-space:nowrap;font-weight:600;color:#4a1a1a}
+@media print{
+  nav.top,.progressbar,.btn,.score{display:none!important}
+  body{background:#fff;font-size:11.5pt}
+  section{page-break-inside:auto}
+  .card,.karte-kultur{break-inside:avoid;box-shadow:none}
+  header.hero{background:#7c1d1d!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details.sol{display:none}
+}
+
+/* ---- 专属练习接入：品牌条 / 口令门 / 点读 ---- */
+.brandbar{position:relative;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:11px 18px;background:#fffdf8;border-bottom:1px solid var(--linie);font-size:13px;color:var(--grau)}
+.brandbar .bhome{font-weight:700;color:#4a1a1a;letter-spacing:.04em}
+.brandbar a{color:var(--rot);text-decoration:none;font-weight:600}
+.brandbar a:hover{text-decoration:underline}
+.brandbar .lockbtn{border:1px solid var(--linie);background:transparent;color:var(--grau);border-radius:999px;
+  padding:4px 11px;font:inherit;font-size:12px;cursor:pointer}
+.brandbar .lockbtn:hover{color:var(--rot);border-color:var(--rot)}
+body.locked .brandbar .lockbtn{display:none}
+.lockgate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:radial-gradient(900px 500px at 50% -10%,#fffaf0 0%,#f6efdf 55%,#efe4cf 100%)}
+body:not(.locked) .lockgate{display:none}
+body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progressbar{display:none}
+.gatecard{width:100%;max-width:420px;background:#fffdf8;border:1px solid var(--linie);border-top:4px solid var(--rot);
+  border-radius:14px;padding:30px 26px;text-align:center;box-shadow:0 20px 50px rgba(80,30,10,.12)}
+.gatecard .gicon{font-size:32px}
+.gatecard h1{margin:8px 0 4px;font-size:21px;color:#4a1a1a}
+.gatecard p{margin:0 0 16px;color:var(--grau);font-size:13.5px}
+.gatecard input{width:100%;border:1px solid var(--linie);border-radius:9px;padding:11px 13px;font:inherit;
+  font-size:15px;color:#2b2622;background:#fff;outline:none;margin-bottom:10px}
+.gatecard input:focus{border-color:var(--rot)}
+.gatecard .gbtn{width:100%;border:none;border-radius:9px;background:var(--rot);color:#fff;font:inherit;
+  font-size:15px;font-weight:700;padding:11px;cursor:pointer}
+.gatecard .gbtn:hover{background:#611515}
+.gatecard .gerr{min-height:20px;color:#b3261e;font-size:12.5px;margin-top:8px}
+.gatecard .ghint{font-size:11.5px;color:#9a9083;line-height:1.8;margin-top:8px}
+.audiobar{margin:8px 0 2px;text-align:right}
+.spk-light{border:1px solid #e0d3bd;background:#fbf5e8;color:#7c1d1d;border-radius:999px;
+  padding:4px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.spk-light:hover{background:#f3e8d4;border-color:var(--rot)}
+.wort{cursor:pointer}
+.wort:hover{background:#eaddc2}
+@media print{.brandbar,.lockgate{display:none!important}}
+
+</style>
+<!-- stu-record:config -->
+<script>window.STU_SLUG='yizimeng';window.STU_TOKEN='b00e0e1d7ff2c226b472653851bb83ae10fe2780297d5a4e9cf637169141b55b';window.STU_PAGE='yizimeng-1213';</script>
+<script src="stu-record.js"></script>
+</head>
+<body class="locked">
+<div class="brandbar">
+  <span class="bhome">🎓 Leons Deutschzentrum</span>
+  <span><a href="yizimeng.html">← 我的专属练习</a> · <a href="../">主站</a>
+    <button class="lockbtn" id="lockbtn">🔒 锁定</button></span>
+</div>
+
+<div class="lockgate" id="lockgate">
+  <div class="gatecard">
+    <div class="gicon">🔐</div>
+    <h1>易同学的 12/13 专属练习</h1>
+    <p>请输入老师发给你的口令</p>
+    <input id="pw" type="password" autocomplete="off" placeholder="请输入口令" aria-label="口令">
+    <button class="gbtn" id="go">进入</button>
+    <div class="gerr" id="err"></div>
+    <div class="ghint">口令只发给你本人，请不要转发。<br>忘记口令请联系老师。</div>
+  </div>
+</div>
+
+
+<header class="hero">
+  <div class="inner">
+    <div class="kicker">Deutsch · A1 · 专属练习</div>
+    <h1>易梓萌 · 12月13日：一个人靠什么吃饭</h1>
+    <p>Station 2 的两篇职业文章（课本 122–123 页）+ 第七单元 Berufe（130–132 页）+ 练习册 39 页第 3 题</p>
+    <div class="tags">
+      <span>Berufsbilder</span><span>Sekretärin &amp; Mechatroniker</span>
+      <span>Häufigkeitswörter</span><span>Berufe + -in</span><span>Wohnungsanzeigen</span><span>Abkürzungen</span>
+    </div>
+  </div>
+</header>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="#start">今天这条线</a>
+    <a href="#p122">课本 122</a>
+    <a href="#p123">课本 123</a>
+    <a href="#p130">课本 130</a>
+    <a href="#p131">课本 131</a>
+    <a href="#p132">课本 132</a>
+    <a href="#wb39">练习册 39</a>
+    <a href="#merken">记住这些</a>
+    <a href="#review">课后复习</a>
+    <a href="#check">自检</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= 00 ================= -->
+<section id="start">
+  <div class="sec-head"><span class="num">00</span><h2>今天这几页，其实是一条线</h2><span class="sub">3 分钟读完</span></div>
+  <div class="card">
+    <p class="lead">今天讲的是四页书，看起来是四件事，其实都在回答同一个问题：<b>一个人靠什么吃饭，别人怎么问、怎么答。</b></p>
+    <p style="font-size:16.5px;color:#4a1a1a;font-weight:600;text-align:center;margin:16px 0">
+      第 122 页：一个秘书，从早到晚在做什么。<br>
+      第 123 页：一个汽修技师，同一段话的两个版本，差在哪。<br>
+      第 130–132 页：怎么问职业、怎么答职业、怎么把职业写成句子。<br>
+      练习册 39 页：租房广告上的缩写——这是第六单元收尾的 Station 2。
+    </p>
+    <div class="grid2">
+      <div>
+        <h3 style="font-size:15px">语言层</h3>
+        <p style="font-size:14.5px;margin:4px 0">
+          两个职业人物的课文（122–123）→ 八个职业名和它们的阴性形式（130、132）→ 问职业的三组固定说法（131）→ 频率副词（123）。<br>
+          语法主线：<b>动词变位</b>（ich arbeite / er produziert）、<b>频率词的位置</b>（动词后面）、<b>阴性后缀 -in</b>、<b>als + 职业</b>。
+        </p>
+      </div>
+      <div>
+        <h3 style="font-size:15px">生活层</h3>
+        <p style="font-size:14.5px;margin:4px 0">
+          课文里说的不是“职业介绍”，是<b>一个人一天怎么安排</b>：几点上班、和谁合作、忙什么、累在哪。练习册 39 页更直接——看租房广告找房子，先得看懂 <b>OG、EG、NK、qm</b> 这些缩写。
+        </p>
+      </div>
+    </div>
+    <div class="tipp">德语题按德语写；开放题（比如“你觉得这份工作累不累”）用中文写就行。页面上每个德语单词都能点着听，长按或点一下就行。</div>
+  </div>
+</section>
+
+<!-- ================= 01 课本 122 ================= -->
+<section id="p122">
+  <div class="sec-head"><span class="num">01</span><h2>课本 122 页 · Frau Herbst，一个秘书的一天</h2><span class="sub">Station 2 · 第 1 题</span></div>
+
+  <div class="card">
+    <h3>先读课文<span class="src">课本 p122 · 第 1 题 b</span></h3>
+    <p class="lead">这是今天讲的第一篇文章。Sarah Herbst 在 Steiff 公司做秘书，Steiff 就是做泰迪熊的那家。先读一遍，把不认识的词圈出来，再点词听发音。</p>
+    <div class="textblock">
+      <p>Ich bin Sarah Herbst. Ich arbeite als <span class="wort">Sekretärin</span> bei der Firma Steiff in Giengen. Steiff <span class="wort">produziert</span> Teddybären und <span class="wort">Stofftiere</span>. Meine Arbeit ist sehr interessant und ich habe immer viel zu tun.</p>
+      <p>Ich mache alle <span class="wort">typischen</span> <span class="wort">Büroarbeiten</span>: Texte am Computer schreiben, <span class="wort">Telefonate</span> führen, E-Mails schreiben und <span class="wort">beantworten</span>, <span class="wort">Faxe</span> senden, für meinen Chef Termine machen und viel organisieren.</p>
+      <p>Unsere Firma <span class="wort">kooperiert</span> mit vielen nationalen und internationalen <span class="wort">Partnern</span>. Für die <span class="wort">Geschäftsreisen</span> muss ich Termine <span class="wort">koordinieren</span> und Flüge und Hotelzimmer <span class="wort">buchen</span>. Oft kommen die Geschäftspartner auch in unsere Firma. Ich organisiere dann die <span class="wort">Besprechungen</span> mit meinem Chef, <span class="wort">begrüße</span> und <span class="wort">betreue</span> die Gäste und schreibe die <span class="wort">Protokolle</span>.</p>
+      <p><span class="wort">Kommunikation</span>, Organisation und <span class="wort">Fremdsprachenkenntnisse</span> sind wichtig für die <span class="wort">Karriere</span>.</p>
+    </div>
+    <div class="audiobar"><button class="spk-light" data-audio="5e4e32dd42ca.mp3">🔊 朗读全文</button></div>
+  </div>
+
+  <div class="card">
+    <h3>生词表<span class="src">课本 p122 页边笔记</span></h3>
+    <table class="tabelle">
+      <tr><th style="width:26%">德语</th><th style="width:22%">词性</th><th>中文（老师页边写的）</th></tr>
+      <tr><td><span class="wort">die Sekretärin 秘书</span></td><td>阴性名词</td><td>秘书（男同事是 der Sekretär）</td></tr>
+      <tr><td><span class="wort">produzieren 生产</span></td><td>动词</td><td>生产、制造（页边写成 pruduzieren，正确是 produzieren）</td></tr>
+      <tr><td><span class="wort">das Stofftier 毛绒玩具</span></td><td>中性名词</td><td>绒布动物玩具，复数 die Stofftiere</td></tr>
+      <tr><td><span class="wort">beantworten 回答</span></td><td>动词</td><td>回复（邮件、问题），不可分</td></tr>
+      <tr><td><span class="wort">betreuen 接待</span></td><td>动词</td><td>照看、接待客人</td></tr>
+      <tr><td><span class="wort">das Protokoll 会议记录</span></td><td>中性名词</td><td>会议纪要，复数 die Protokolle</td></tr>
+      <tr><td><span class="wort">buchen 预订</span></td><td>动词</td><td>订机票、订酒店</td></tr>
+      <tr><td><span class="wort">kennen 认识</span></td><td>动词</td><td>认识（人、地方）</td></tr>
+      <tr><td><span class="wort">die fremde Kultur 陌生文化</span></td><td>名词短语</td><td>页面写的是“陌生文化、异域文化”</td></tr>
+      <tr><td><span class="wort">DaF 德语作为外语</span></td><td>缩写</td><td>Deutsch als Fremdsprache，德语考试里常见</td></tr>
+    </table>
+    <div class="tipp"><b>页边上还有三个符号，值得抄下来：</b>「welch- 有指向性」——问“哪一个”的时候用，后面跟名词变格（<b>Welche</b> Stadt? <b>Welche</b> Sprache?）；「viel-」和「much / many」——viel 接不可数，viele 接可数复数。</div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 1 · 读懂了没有<span class="src">课本 p122 · 第 1 题 b</span></h3>
+    <p class="lead">判断对错，填 <b>richtig</b>（对）或 <b>falsch</b>（错）。</p>
+    <div class="q"><div class="no">1</div><div class="body">Sarah arbeitet bei einer Firma, die Teddybären produziert. <input class="blank" data-a="richtig" placeholder="…" style="width:110px"></div></div>
+    <div class="q"><div class="no">2</div><div class="body">Sie hat wenig zu tun. <input class="blank" data-a="falsch" placeholder="…" style="width:110px"></div></div>
+    <div class="q"><div class="no">3</div><div class="body">Sie schreibt und beantwortet E-Mails. <input class="blank" data-a="richtig" placeholder="…" style="width:110px"></div></div>
+    <div class="q"><div class="no">4</div><div class="body">Sie bucht für Geschäftsreisen Flüge und Hotelzimmer. <input class="blank" data-a="richtig" placeholder="…" style="width:110px"></div></div>
+    <div class="q"><div class="no">5</div><div class="body">Fremdsprachen sind für ihre Arbeit nicht wichtig. <input class="blank" data-a="falsch" placeholder="…" style="width:110px"></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>第 2 句错在 <b>wenig</b>：课文说 <b>ich habe immer viel zu tun</b>（总有干不完的活）。第 5 句错在最后一句：<b>Fremdsprachenkenntnisse sind wichtig für die Karriere</b>。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 2 · 动词填空<span class="src">课本 p122 · 课文</span></h3>
+    <p class="lead">用括号里的动词，按主语变位。注意 er / sie / es 后面动词加 -t。</p>
+    <div class="q"><div class="no">1</div><div class="body">Ich <input class="blank" data-a="arbeite" placeholder="…" style="width:120px"> als Sekretärin bei der Firma Steiff. <span class="zh">（arbeiten）</span></div></div>
+    <div class="q"><div class="no">2</div><div class="body">Steiff <input class="blank" data-a="produziert" placeholder="…" style="width:120px"> Teddybären und Stofftiere. <span class="zh">（produzieren）</span></div></div>
+    <div class="q"><div class="no">3</div><div class="body">Ich <input class="blank" data-a="mache" placeholder="…" style="width:120px"> alle typischen Büroarbeiten. <span class="zh">（machen）</span></div></div>
+    <div class="q"><div class="no">4</div><div class="body">Ich <input class="blank" data-a="schreibe" placeholder="…" style="width:120px"> E-Mails und <input class="blank" data-a="beantworte" placeholder="…" style="width:130px"> sie auch. <span class="zh">（schreiben / beantworten）</span></div></div>
+    <div class="q"><div class="no">5</div><div class="body">Für die Geschäftsreisen <input class="blank" data-a="koordiniere" placeholder="…" style="width:140px"> ich Termine und <input class="blank" data-a="buche" placeholder="…" style="width:100px"> Flüge. <span class="zh">（koordinieren / buchen）</span></div></div>
+    <div class="q"><div class="no">6</div><div class="body">Ich <input class="blank" data-a="begrüße|begruesse" placeholder="…" style="width:120px"> und <input class="blank" data-a="betreue" placeholder="…" style="width:120px"> die Gäste. <span class="zh">（begrüßen / betreuen）</span></div></div>
+    <div class="q"><div class="no">7</div><div class="body">Unsere Firma <input class="blank" data-a="kooperiert" placeholder="…" style="width:130px"> mit vielen internationalen Partnern. <span class="zh">（kooperieren）</span></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>规则动词：ich 词尾 <b>-e</b>，du <b>-st</b>，er/sie/es <b>-t</b>，wir <b>-en</b>。所以 ich arbeit<b>e</b>，Steiff produzier<b>t</b>。</p>
+      <p>注意 <b>heißen / begrüßen</b> 这类词：du heißt，er heißt；但 ich begrüße，er begrüßt。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 3 · 中德配对<span class="src">课本 p122 页边笔记</span></h3>
+    <p class="lead">看中文，写德语。只写词，不用写冠词也可以。</p>
+    <div class="q"><div class="no">1</div><div class="body">接待客人 <input class="blank" data-a="betreuen" placeholder="…" style="width:150px"></div></div>
+    <div class="q"><div class="no">2</div><div class="body">回复邮件 <input class="blank" data-a="E-Mails beantworten|beantworten" placeholder="…" style="width:200px"></div></div>
+    <div class="q"><div class="no">3</div><div class="body">会议记录 <input class="blank" data-a="das Protokoll|Protokoll|die Protokolle" placeholder="…" style="width:170px"></div></div>
+    <div class="q"><div class="no">4</div><div class="body">预订酒店 <input class="blank" data-a="Hotelzimmer buchen|buchen|ein Hotel buchen" placeholder="…" style="width:200px"></div></div>
+    <div class="q"><div class="no">5</div><div class="body">认识一个人 <input class="blank" data-a="kennen" placeholder="…" style="width:130px"></div></div>
+    <div class="q"><div class="no">6</div><div class="body">陌生文化 <input class="blank" data-a="die fremde Kultur|fremde Kultur" placeholder="…" style="width:180px"></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>这三个词最容易混：<b>kennen</b> 是“认识”（人、地方），<b>wissen</b> 是“知道”（事实），<b>können</b> 是“会”（能力）。</p>
+      <p>页边还写了 <b>besprechen / sprechen</b>：besprechen 是“讨论、商量”，不可分；sprechen 是“说话”。<b>die Besprechung</b> 就是“会议”。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 4 · 电话约时间<span class="src">课本 p122 · 第 2 题</span></h3>
+    <p class="lead">课本给的关键词是：Herr Schneider – Termin mit dem Chef – Freitag, neun Uhr? – geht nicht – 13 Uhr? – o. k.。把它写成一段电话对话，一人一句。</p>
+    <textarea placeholder="A: Guten Tag, hier ist ... &#10;B: ... &#10;A: ..."></textarea>
+    <details class="sol"><summary>看参考答案</summary><div class="inner">
+      <p><b>A:</b> Guten Tag, hier ist Sarah Herbst. Kann ich bitte mit Herrn Schneider sprechen?<br>
+      <b>B:</b> Ja, einen Moment. Herr Schneider, Frau Herbst ist am Telefon.<br>
+      <b>A:</b> Guten Tag, Herr Schneider. Ich möchte einen Termin mit dem Chef machen. Geht es am Freitag um neun Uhr?<br>
+      <b>B:</b> Nein, das geht leider nicht. Um neun Uhr hat er eine Besprechung.<br>
+      <b>A:</b> Geht es dann um 13 Uhr?<br>
+      <b>B:</b> Ja, das ist o. k. Vielen Dank.<br>
+      <b>A:</b> Danke, auf Wiederhören.</p>
+      <p>注意约时间的三个说法：<b>einen Termin machen</b>（约）、<b>Geht es am Freitag?</b>（行不行）、<b>Das geht nicht / Das ist o. k.</b>（不行 / 行）。</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= 02 课本 123 ================= -->
+<section id="p123">
+  <div class="sec-head"><span class="num">02</span><h2>课本 123 页 · Klaus Stephan，汽修技师</h2><span class="sub">第 3、4 题</span></div>
+
+  <div class="card">
+    <h3>同一段话，两个版本<span class="src">课本 p123 · 第 3 题 a / b</span></h3>
+    <p class="lead">两段话都在说同一个人、同一份工作，但细节不一样。先读 a 版，再读 b 版，读的时候拿笔标出不同的地方。</p>
+    <p style="font-size:13.5px;color:#7a7066;margin:6px 0 4px">版本 a（课本上方）</p>
+    <div class="textblock">
+      <p>Mein Name ist Klaus Stephan. Ich arbeite als <span class="wort">Mechatroniker</span> in einer <span class="wort">Autowerkstatt</span> in Emden. Wir sind fünf <span class="wort">Kollegen</span>: ein <span class="wort">Meister</span>, drei <span class="wort">Azubis</span> und ich. Unsere Arbeitszeit ist von 7.30 bis 17 Uhr. <span class="wort">Mittagspause</span> machen wir von 12 bis 13 Uhr. Oft arbeiten wir bis 18 Uhr. Am Samstag müssen drei Kollegen bis zum Mittag arbeiten. Wir können wechseln.</p>
+      <p>Wir machen den <span class="wort">Service</span> für alle Audi-Modelle. Meine <span class="wort">Aufgaben</span> sind: <span class="wort">Diagnose</span>, Termine machen, reparieren und <span class="wort">Kunden</span> beraten. Der Service ist wichtig! Die Kunden bringen am Morgen ihre Autos und am Abend können sie sie oft schon abholen. Aber: Guter Service ist nicht <span class="wort">billig</span>. <span class="wort">Manchmal</span> gibt es <span class="wort">Diskussionen</span> mit den Kunden über die <span class="wort">Kosten</span>.</p>
+    </div>
+    <div class="audiobar"><button class="spk-light" data-audio="fee003797391.mp3">🔊 朗读全文</button></div>
+    <p style="font-size:13.5px;color:#7a7066;margin:14px 0 4px">版本 b（课本下方）</p>
+    <div class="textblock">
+      <p>Ich bin Klaus Stephan und arbeite als Mechatroniker bei Audi. Wir sind fünf Kollegen: zwei Meister und drei Azubis. Wir arbeiten von Montag bis Freitag von 7.30 bis 17 Uhr mit einer Pause von 12 bis 13 Uhr. Der Samstag ist frei.</p>
+      <p>Wir machen den Service für alle Audi-Modelle. Meine Aufgaben sind: Diagnose, Termine machen, reparieren und Kunden beraten. Der Service ist wichtig! Die Kunden bringen am Morgen ihre Autos und am Abend können sie sie oft schon abholen. Aber: Guter Service ist <span class="wort">teuer</span>. Doch es gibt keine Diskussionen mit den Kunden über die Kosten.</p>
+    </div>
+    <div class="audiobar"><button class="spk-light" data-audio="2772c6fd6c27.mp3">🔊 朗读全文</button></div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 5 · 找不同<span class="src">课本 p123 · 第 3 题 b</span></h3>
+    <p class="lead">b 版和 a 版有五处不一样，把 b 版的说法写出来。</p>
+    <div class="q"><div class="no">1</div><div class="body">a：ein Meister, drei Azubis → b：<input class="blank" data-a="zwei Meister|zwei Meister und drei Azubis" placeholder="…" style="width:260px"></div></div>
+    <div class="q"><div class="no">2</div><div class="body">a：Am Samstag müssen drei Kollegen arbeiten. → b：<input class="blank" data-a="Der Samstag ist frei|Am Samstag ist frei" placeholder="…" style="width:260px"></div></div>
+    <div class="q"><div class="no">3</div><div class="body">a：Oft arbeiten wir bis 18 Uhr. → b 里没有这一句，b 只说到 <input class="blank" data-a="17 Uhr|siebzehn Uhr" placeholder="…" style="width:130px"></div></div>
+    <div class="q"><div class="no">4</div><div class="body">a：Guter Service ist nicht billig. → b：Guter Service ist <input class="blank" data-a="teuer" placeholder="…" style="width:130px"></div></div>
+    <div class="q"><div class="no">5</div><div class="body">a：Manchmal gibt es Diskussionen … → b：<input class="blank" data-a="Es gibt keine Diskussionen|keine Diskussionen" placeholder="…" style="width:280px"></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>这两段的差别其实都是“程度”和“时间”：师傅人数、周六上不上班、加班到几点、服务贵不贵、有没有争论。第 4 题和第 5 题最关键：<b>nicht billig ≠ teuer</b>，<b>manchmal Diskussionen ≠ keine Diskussionen</b>。</p>
+      <p>页边笔记写的 <b>Mitarbeiter / Kollegen 同事</b> 两个词要分清：Mitarbeiter 是“员工”（对公司的关系），Kollege 是“同事”（一起干活的人，复数 Kollegen）。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 6 · 频率词<span class="src">课本 p123 页边 · 0%–100%</span></h3>
+    <p class="lead">先按尺子记：nie 0% · selten 20% · manchmal 40% · oft 60% · meistens 80% · immer 100%。再填句子，答案可能不止一个，合逻辑就行。</p>
+    <table class="tabelle">
+      <tr><th style="width:22%">百分比</th><th>德语</th><th style="width:26%">中文</th></tr>
+      <tr><td>0%</td><td><span class="wort">nie 从不</span></td><td>从来不</td></tr>
+      <tr><td>20%</td><td><span class="wort">selten 很少</span></td><td>偶尔、很少</td></tr>
+      <tr><td>40%</td><td><span class="wort">manchmal 有时</span></td><td>有时候</td></tr>
+      <tr><td>60%</td><td><span class="wort">oft 经常</span></td><td>经常</td></tr>
+      <tr><td>80%</td><td><span class="wort">meistens 大多时候</span></td><td>大多数时候</td></tr>
+      <tr><td>100%</td><td><span class="wort">immer 总是</span></td><td>总是</td></tr>
+    </table>
+    <div class="q"><div class="no">1</div><div class="body">Ich fahre <input class="blank" data-a="meistens|oft" placeholder="…" style="width:130px"> mit dem Fahrrad zur Arbeit. <span class="zh">（80% 左右）</span></div></div>
+    <div class="q"><div class="no">2</div><div class="body">Er kommt <input class="blank" data-a="nie" placeholder="…" style="width:100px"> zu spät. <span class="zh">（0%）</span></div></div>
+    <div class="q"><div class="no">3</div><div class="body">Wir essen <input class="blank" data-a="manchmal|oft" placeholder="…" style="width:130px"> in der Kantine. <span class="zh">（40–60%）</span></div></div>
+    <div class="q"><div class="no">4</div><div class="body">Am Samstag arbeite ich <input class="blank" data-a="selten|nie" placeholder="…" style="width:110px">. <span class="zh">（0–20%）</span></div></div>
+    <div class="q"><div class="no">5</div><div class="body">Der Chef ist <input class="blank" data-a="immer" placeholder="…" style="width:110px"> im Büro. <span class="zh">（100%）</span></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>频率词的位置：放在<b>变位动词后面</b>。Ich fahre <b>oft</b> mit dem Fahrrad. / Er kommt <b>nie</b> zu spät.</p>
+      <p>如果句子里有情态动词，频率词放<b>动词原形前面</b>：Ich muss <b>oft</b> bis 18 Uhr arbeiten.</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 7 · 看回答，写问句<span class="src">课本 p123 · 第 4 题</span></h3>
+    <p class="lead">课本上老师已经帮你写了第 1 题（Ist die Reparatur teuer?）。把剩下四题写完。</p>
+    <div class="q"><div class="no">1</div><div class="body">— Nein, die Reparatur ist nicht teuer, vielleicht 50 Euro. → <input class="blank" data-a="Ist die Reparatur teuer?" placeholder="…" style="width:70%"></div></div>
+    <div class="q"><div class="no">2</div><div class="body">— Leider ist der Motor kaputt. → <input class="blank" data-a="Was ist kaputt?|Was ist mit dem Motor?|Ist der Motor kaputt?" placeholder="…" style="width:70%"></div></div>
+    <div class="q"><div class="no">3</div><div class="body">— Ihr Auto ist am Dienstagabend fertig. → <input class="blank" data-a="Wann ist mein Auto fertig?|Wann ist das Auto fertig?" placeholder="…" style="width:70%"></div></div>
+    <div class="q"><div class="no">4</div><div class="body">— Das kostet 220 Euro. → <input class="blank" data-a="Was kostet das?|Wie viel kostet das?|Wie viel kostet die Reparatur?" placeholder="…" style="width:70%"></div></div>
+    <div class="q"><div class="no">5</div><div class="body">— Nein, am Samstag geht es nicht. → <input class="blank" data-a="Geht es am Samstag?|Geht es am Samstag nicht?" placeholder="…" style="width:70%"></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>这题练的是两种问句：<b>是非问句</b>（动词放第一位：Ist …? Geht …?）和 <b>W 问句</b>（Was …? Wann …? Wie viel …?）。</p>
+      <p>回答是 Nein 开头，问句就用是非问句；回答给的是信息（时间、价格、原因），问句就用 W 词。</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= 03 课本 130 ================= -->
+<section id="p130">
+  <div class="sec-head"><span class="num">03</span><h2>课本 130 页 · 第八个职业，从哪开始</h2><span class="sub">第七单元 Berufe</span></div>
+
+  <div class="card">
+    <h3>八个职业，先认脸<span class="src">课本 p130 · 第 1 题</span></h3>
+    <table class="tabelle">
+      <tr><th style="width:33%">阳性</th><th style="width:33%">阴性</th><th>中文 / 工作地点</th></tr>
+      <tr><td>der <span class="wort">Ingenieur 工程师</span></td><td>die Ingenieurin</td><td>工程师 · 工地、公司</td></tr>
+      <tr><td>der <span class="wort">Programmierer 程序员</span></td><td>die Programmiererin</td><td>程序员 · 办公室</td></tr>
+      <tr><td>der <span class="wort">Sekretär 秘书</span></td><td>die <span class="wort">Sekretärin 女秘书</span></td><td>秘书 · 办公室</td></tr>
+      <tr><td>der <span class="wort">Taxifahrer 出租车司机</span></td><td>die Taxifahrerin</td><td>出租车司机 · 路上</td></tr>
+      <tr><td>der <span class="wort">Krankenpfleger 男护士</span></td><td>die <span class="wort">Krankenschwester 女护士</span></td><td>护士 · 医院</td></tr>
+      <tr><td>der <span class="wort">Koch 厨师</span></td><td>die Köchin</td><td>厨师 · 餐厅</td></tr>
+      <tr><td>der <span class="wort">Friseur 理发师</span></td><td>die <span class="wort">Friseurin 女理发师</span></td><td>理发师 · 理发店</td></tr>
+      <tr><td>der <span class="wort">Florist 花店店员</span></td><td>die <span class="wort">Floristin 女花艺师</span></td><td>花店 · 花店</td></tr>
+    </table>
+    <div class="tipp"><b>页边线标在哪：</b>der Ingenieur、die Krankenschwester、die Floristin——这三个是今天课上专门点过的，注意 Krankenpfleger / Krankenschwester 不是简单的加 -in，是另一个词。</div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 8 · 冠词填空<span class="src">课本 p130 · 第 1 题</span></h3>
+    <div class="q"><div class="no">1</div><div class="body"><input class="blank" data-a="der" placeholder="…" style="width:80px"> Ingenieur arbeitet auf der Baustelle.</div></div>
+    <div class="q"><div class="no">2</div><div class="body"><input class="blank" data-a="die" placeholder="…" style="width:80px"> Sekretärin macht Termine.</div></div>
+    <div class="q"><div class="no">3</div><div class="body"><input class="blank" data-a="der" placeholder="…" style="width:80px"> Taxifahrer fährt durch die Stadt.</div></div>
+    <div class="q"><div class="no">4</div><div class="body"><input class="blank" data-a="die" placeholder="…" style="width:80px"> Krankenschwester arbeitet im Krankenhaus.</div></div>
+    <div class="q"><div class="no">5</div><div class="body"><input class="blank" data-a="der" placeholder="…" style="width:80px"> Koch arbeitet in einem Restaurant.</div></div>
+    <div class="q"><div class="no">6</div><div class="body"><input class="blank" data-a="die" placeholder="…" style="width:80px"> Friseurin schneidet Haare.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>所有表示“人”的阳性名词用 <b>der</b>，阴性加 -in 之后用 <b>die</b>。复数一律 <b>die</b>：die Ingenieure、die Programmierer。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 9 · 看描述，写职业<span class="src">课本 p130 图片 a–h</span></h3>
+    <p class="lead">按照片描述写职业，只写职业名。</p>
+    <div class="q"><div class="no">1</div><div class="body">Er steht neben einem Taxi. Er ist <input class="blank" data-a="Taxifahrer" placeholder="…" style="width:160px">.</div></div>
+    <div class="q"><div class="no">2</div><div class="body">Sie arbeitet im Krankenhaus und hilft Patienten. Sie ist <input class="blank" data-a="Krankenschwester" placeholder="…" style="width:200px">.</div></div>
+    <div class="q"><div class="no">3</div><div class="body">Er kocht in einem Restaurant. Er ist <input class="blank" data-a="Koch" placeholder="…" style="width:120px">.</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Sie hat Blumen in der Hand. Sie ist <input class="blank" data-a="Floristin" placeholder="…" style="width:140px">.</div></div>
+    <div class="q"><div class="no">5</div><div class="body">Er trägt einen Helm und arbeitet auf der Baustelle. Er ist <input class="blank" data-a="Ingenieur" placeholder="…" style="width:140px">.</div></div>
+    <div class="q"><div class="no">6</div><div class="body">Sie telefoniert und schreibt Termine. Sie ist <input class="blank" data-a="Sekretärin" placeholder="…" style="width:150px">.</div></div>
+    <div class="q"><div class="no">7</div><div class="body">Er arbeitet am Computer und schreibt Programme. Er ist <input class="blank" data-a="Programmierer" placeholder="…" style="width:170px">.</div></div>
+    <div class="q"><div class="no">8</div><div class="body">Sie schneidet Haare. Sie ist <input class="blank" data-a="Friseurin" placeholder="…" style="width:130px">.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>说“他是……”用 <b>Er ist + 职业（不加冠词）</b>：Er ist Koch.（不是 ein Koch）</p>
+      <p>只有带形容词的时候才加冠词：Er ist <b>ein guter</b> Koch.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= 04 课本 131 ================= -->
+<section id="p131">
+  <div class="sec-head"><span class="num">04</span><h2>课本 131 页 · 怎么问职业，怎么答</h2><span class="sub">第 2、3 题 Redemittel</span></div>
+
+  <div class="card">
+    <h3>两栏句子，背下来就能用<span class="src">课本 p131 · 第 3 题</span></h3>
+    <table class="dui">
+      <tr><th style="width:50%">nach dem Beruf fragen（问）</th><th>seinen Beruf nennen（答）</th></tr>
+      <tr>
+        <td>Was sind Sie von Beruf?<br>Was machen Sie beruflich?<br>Was machst du beruflich?<br>Was ist dein / Ihr Beruf?<br>Und was machst du?</td>
+        <td>Ich bin Student / Köchin / …<br>Ich bin … von Beruf.<br>Ich arbeite als …</td>
+      </tr>
+    </table>
+    <div class="tipp"><b>老师今天补的一句：</b>把“Was machen Sie beruflich?”换成更正式的说法，是 <b>Als was sind Sie tätig?</b>（您是做什么工作的？）。页边写的“Was sind Sie tätig?”少了一个 als，记完整版：<b>tätig sein</b> = 从事，<b>Als was sind Sie tätig?</b></div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 10 · 补全问句<span class="src">课本 p131 · 第 3 题</span></h3>
+    <div class="q"><div class="no">1</div><div class="body">Was sind Sie <input class="blank" data-a="von Beruf" placeholder="…" style="width:150px">?</div></div>
+    <div class="q"><div class="no">2</div><div class="body">Was machen Sie <input class="blank" data-a="beruflich" placeholder="…" style="width:150px">?</div></div>
+    <div class="q"><div class="no">3</div><div class="body">Was ist <input class="blank" data-a="Ihr Beruf|dein Beruf" placeholder="…" style="width:130px">?</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Als was sind Sie <input class="blank" data-a="tätig|taetig" placeholder="…" style="width:120px">?</div></div>
+    <div class="q"><div class="no">5</div><div class="body">Ich arbeite <input class="blank" data-a="als" placeholder="…" style="width:90px"> Sekretärin.</div></div>
+    <div class="q"><div class="no">6</div><div class="body">Ich bin Koch <input class="blank" data-a="von Beruf" placeholder="…" style="width:140px">.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>记住三个空位：<b>von Beruf</b>（职业上）、<b>beruflich</b>（职业方面，副词）、<b>als</b>（作为，后面直接跟职业名）。</p>
+      <p>正式场合对陌生人用 <b>Sie</b>，同学之间用 <b>du</b>：Was machst <b>du</b> beruflich? / Was ist <b>dein</b> Beruf?</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 11 · 一个职业，三种说法<span class="src">课本 p131 · Redemittel</span></h3>
+    <p class="lead">以 Koch 为例，写出三种介绍方式；再换成 Sekretärin 写一遍。</p>
+    <div class="q"><div class="no">1</div><div class="body">Koch：Ich <input class="blank" data-a="bin Koch" placeholder="…" style="width:180px">.</div></div>
+    <div class="q"><div class="no">2</div><div class="body">Koch：Ich bin Koch <input class="blank" data-a="von Beruf" placeholder="…" style="width:150px">.</div></div>
+    <div class="q"><div class="no">3</div><div class="body">Koch：Ich <input class="blank" data-a="arbeite als Koch" placeholder="…" style="width:200px">.</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Sekretärin：Ich <input class="blank" data-a="bin Sekretärin" placeholder="…" style="width:200px">.</div></div>
+    <div class="q"><div class="no">5</div><div class="body">Sekretärin：Ich arbeite <input class="blank" data-a="als Sekretärin" placeholder="…" style="width:200px">.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>三种说法意思一样，正式程度不一样：<b>Ich bin Koch.</b> 最简单；<b>Ich bin Koch von Beruf.</b> 书面一点；<b>Ich arbeite als Koch.</b> 最常用来介绍工作内容。</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= 05 课本 132 ================= -->
+<section id="p132">
+  <div class="sec-head"><span class="num">05</span><h2>课本 132 页 · 职业、工作内容、地点</h2><span class="sub">第 1、2、3 题</span></div>
+
+  <div class="card ex">
+    <h3>练习 12 · 工作内容配地点<span class="src">课本 p132 · 第 1 题</span></h3>
+    <p class="lead">左边是动作，右边是地点。把地点写进句子里。</p>
+    <div class="q"><div class="no">1</div><div class="body">Ein Kfz-Mechatroniker repariert Autos <input class="blank" data-a="in einer Werkstatt" placeholder="…" style="width:220px">.</div></div>
+    <div class="q"><div class="no">2</div><div class="body">Ein Lehrer unterrichtet Schüler <input class="blank" data-a="an einer Schule" placeholder="…" style="width:220px">.</div></div>
+    <div class="q"><div class="no">3</div><div class="body">Eine Verkäuferin verkauft Schuhe <input class="blank" data-a="im Schuhgeschäft|in einem Schuhgeschäft" placeholder="…" style="width:240px">.</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Ein Friseur schneidet Haare <input class="blank" data-a="im Friseursalon|in einem Friseursalon" placeholder="…" style="width:240px">.</div></div>
+    <div class="q"><div class="no">5</div><div class="body">Eine Programmiererin schreibt Programme <input class="blank" data-a="im Büro|in einem Büro" placeholder="…" style="width:200px">.</div></div>
+    <div class="q"><div class="no">6</div><div class="body">Ein Arzt untersucht Patienten <input class="blank" data-a="im Krankenhaus|in einer Praxis" placeholder="…" style="width:230px">.</div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>地点用第三格：<b>in + dem = im</b>（中性、阳性），<b>in + der = in der</b>（阴性）。所以 im Büro、im Krankenhaus、im Schuhgeschäft、im Friseursalon，但 in <b>einer</b> Werkstatt、an <b>einer</b> Schule。</p>
+      <p>课本的句型是 <b>der/die + 职业 + 动作 + 地点</b>，第 1 题要求“补阴性形式再报告”，所以每个职业后面都要能说出 die 版本。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 13 · 阴性形式<span class="src">课本 p132 · 第 2 题</span></h3>
+    <p class="lead">写阴性形式。注意规则和三个例外。</p>
+    <div class="q"><div class="no">1</div><div class="body">der Lehrer → die <input class="blank" data-a="Lehrerin" placeholder="…" style="width:160px"></div></div>
+    <div class="q"><div class="no">2</div><div class="body">der Taxifahrer → die <input class="blank" data-a="Taxifahrerin" placeholder="…" style="width:180px"></div></div>
+    <div class="q"><div class="no">3</div><div class="body">der Student → die <input class="blank" data-a="Studentin" placeholder="…" style="width:160px"></div></div>
+    <div class="q"><div class="no">4</div><div class="body">der Arzt → die <input class="blank" data-a="Ärztin|Aerztin" placeholder="…" style="width:140px"></div></div>
+    <div class="q"><div class="no">5</div><div class="body">der Koch → die <input class="blank" data-a="Köchin|Koechin" placeholder="…" style="width:140px"></div></div>
+    <div class="q"><div class="no">6</div><div class="body">der Ingenieur → die <input class="blank" data-a="Ingenieurin" placeholder="…" style="width:180px"></div></div>
+    <div class="q"><div class="no">7</div><div class="body">der Krankenpfleger → die <input class="blank" data-a="Krankenschwester" placeholder="…" style="width:220px"></div></div>
+    <div class="q"><div class="no">8</div><div class="body">der Hausmann → die <input class="blank" data-a="Hausfrau" placeholder="…" style="width:160px"></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p><b>规则：</b>阴性职业名一般加 <b>-in</b>（Lehrer → Lehrerin）。如果原词以 -er 结尾，-er 保留，直接加 -in（Taxifahrer → Taxifahrerin）。</p>
+      <p><b>三个例外（课本蓝框 Minimemo）：</b>der Krankenpfleger – die <b>Krankenschwester</b>；der Hausmann – die <b>Hausfrau</b>；der Arzt – die <b>Ärztin</b>（加变音 + in）。</p>
+      <p>页边笔记：<b>pflegen 护理</b>——der Pfleger / die Pflegerin 就是“护理人员”。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 14 · 听句子猜职业<span class="src">课本 p132 · 第 3 题</span></h3>
+    <p class="lead">每题一句话，猜职业。这题课上是“读出来猜”，答案可能不止一个，写你最先想到的。</p>
+    <div class="q"><div class="no">1</div><div class="body">„In die Theo-Brinkmann-Straße 43, bitte.“ → <input class="blank" data-a="Taxifahrer|der Taxifahrer" placeholder="…" style="width:190px"></div></div>
+    <div class="q"><div class="no">2</div><div class="body">„Die Heizung im Auto ist kaputt.“ → <input class="blank" data-a="Kfz-Mechatroniker|Mechatroniker|Automechaniker" placeholder="…" style="width:230px"></div></div>
+    <div class="q"><div class="no">3</div><div class="body">„Möchten Sie die Haare lang oder kurz?“ → <input class="blank" data-a="Friseur|Friseurin|der Friseur" placeholder="…" style="width:180px"></div></div>
+    <div class="q"><div class="no">4</div><div class="body">„Bringen Sie den Eistee in den Kühlschrank?“ → <input class="blank" data-a="Koch|Kellner|der Koch" placeholder="…" style="width:190px"></div></div>
+    <div class="q"><div class="no">5</div><div class="body">„Das Programm funktioniert nicht!“ → <input class="blank" data-a="Programmierer|der Programmierer" placeholder="…" style="width:210px"></div></div>
+    <div class="q"><div class="no">6</div><div class="body">„Welche Krankenkasse haben Sie?“ → <input class="blank" data-a="Arzt|Ärztin|der Arzt" placeholder="…" style="width:180px"></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>第 3 题课本要求“注意 ng 和 nk”——<b>Krankenkasse</b>、<b>funktioniert</b>、<b>Kühlschrank</b> 里的 ng / nk 要读清楚，不然听不出来。</p>
+      <p>第 4 题和第 6 题是开放题：Eistee 端到冰箱，可能是厨师也可是服务员；问医保卡，可能是医生、护士或前台。你写一个，说出理由就行。</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= 06 练习册 39 ================= -->
+<section id="wb39">
+  <div class="sec-head"><span class="num">06</span><h2>练习册 39 页 · 租房广告上的缩写</h2><span class="sub">第六单元收尾 Station 2 · 第 3 题</span></div>
+
+  <div class="card">
+    <h3>先把缩写拆开<span class="src">练习册 p39 · 第 3 题 a</span></h3>
+    <p class="lead">德国租房广告按行收费，能缩就缩。这一页的九个缩写是必须认识的，不然广告看不懂。老师页边写了一个词：<b>abkürzen</b>（缩写）。</p>
+    <table class="tabelle">
+      <tr><th style="width:20%">缩写</th><th style="width:40%">全称</th><th>中文</th></tr>
+      <tr><td>1. OG</td><td>erstes Obergeschoss</td><td>二楼（中国说二楼，德国是“第一上层”）</td></tr>
+      <tr><td>Bk</td><td>Balkon</td><td>阳台</td></tr>
+      <tr><td>2 Zi.</td><td>zwei Zimmer</td><td>两个房间（不含厨房卫生间）</td></tr>
+      <tr><td>EG</td><td>Erdgeschoss</td><td>底层（中国的一楼）</td></tr>
+      <tr><td>Kü.</td><td>Küche</td><td>厨房</td></tr>
+      <tr><td>NK</td><td>Nebenkosten</td><td>附加费（水电暖、物业）</td></tr>
+      <tr><td>qm</td><td>Quadratmeter</td><td>平方米</td></tr>
+      <tr><td>NB</td><td>Neubau</td><td>新建房</td></tr>
+      <tr><td>ZH</td><td>Zentralheizung</td><td>集中供暖</td></tr>
+    </table>
+    <div class="tipp">页边还写了 <b>Deutschland von Oben</b>——德国电视台的航拍纪录片系列，从空中看城市和房子。看这类片子，租房广告里的地形、区域名就活了。</div>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 15 · 缩写写全称<span class="src">练习册 p39 · 第 3 题 a</span></h3>
+    <p class="lead">写全称，德语。</p>
+    <div class="q"><div class="no">1</div><div class="body">1. OG = <input class="blank" data-a="erstes Obergeschoss" placeholder="…" style="width:260px"></div></div>
+    <div class="q"><div class="no">2</div><div class="body">Bk = <input class="blank" data-a="Balkon" placeholder="…" style="width:160px"></div></div>
+    <div class="q"><div class="no">3</div><div class="body">2 Zi. = <input class="blank" data-a="zwei Zimmer" placeholder="…" style="width:180px"></div></div>
+    <div class="q"><div class="no">4</div><div class="body">EG = <input class="blank" data-a="Erdgeschoss" placeholder="…" style="width:180px"></div></div>
+    <div class="q"><div class="no">5</div><div class="body">Kü. = <input class="blank" data-a="Küche|Kueche" placeholder="…" style="width:150px"></div></div>
+    <div class="q"><div class="no">6</div><div class="body">NK = <input class="blank" data-a="Nebenkosten" placeholder="…" style="width:180px"></div></div>
+    <div class="q"><div class="no">7</div><div class="body">qm = <input class="blank" data-a="Quadratmeter" placeholder="…" style="width:190px"></div></div>
+    <div class="q"><div class="no">8</div><div class="body">NB = <input class="blank" data-a="Neubau" placeholder="…" style="width:150px"></div></div>
+    <div class="q"><div class="no">9</div><div class="body">ZH = <input class="blank" data-a="Zentralheizung" placeholder="…" style="width:220px"></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p>老师课上连线：1.OG–g（erstes Obergeschoss）、Bk–h（Balkon）、2 Zi.–f（zwei Zimmer）、EG–e（Erdgeschoss）、Kü.–i（Küche）、NK–c（Nebenkosten）、qm–a（Quadratmeter）、NB–b（Neubau）、ZH–d（Zentralheizung）。</p>
+      <p>注意 <b>1. OG 不是一楼</b>：EG 才是一楼（中国的二楼 = 德国的 1. OG）。这个和第六单元图书馆那页的楼层是一套。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 16 · 四套房子，三个人<span class="src">练习册 p39 · 第 3 题 b</span></h3>
+    <p class="lead">先看四个人的条件，再选房。写字母。</p>
+    <table class="tabelle">
+      <tr><th style="width:8%">房</th><th>广告</th></tr>
+      <tr><td>a</td><td>Danckelmannstr., 1. OG, 3 Zi., 97 qm, Bad, Bk, <b>1150 € inkl. NK</b></td></tr>
+      <tr><td>b</td><td>Ostviertel, 2 Zi., 62 qm, EG, Garten, Kü., Bad, ruhig, <b>600 € + 180 € NK</b></td></tr>
+      <tr><td>c</td><td>Zentrum, 3 Zi., 85 qm, Kü., Bad, <b>700 € + NK</b></td></tr>
+      <tr><td>d</td><td>City, NB, 4 Zi., 110 qm, Kü., Bad, Bk, ZH, <b>1200 € + NK</b></td></tr>
+    </table>
+    <div class="q"><div class="no">1</div><div class="body">Susanne、Adriana、Sina 三个学生合租，要 3–4 个房间，合计最多 850 欧。→ <input class="blank" data-a="c" placeholder="…" style="width:70px"></div></div>
+    <div class="q"><div class="no">2</div><div class="body">Frau Hanselmann 一个人住，要小、有花园或阳台，房租加附加费最多 800 欧。→ <input class="blank" data-a="b" placeholder="…" style="width:70px"></div></div>
+    <div class="q"><div class="no">3</div><div class="body">Malinowski 夫妇要生孩子了，要市中心 3 个房间、100 平米左右，最多 1200 欧。→ <input class="blank" data-a="d" placeholder="…" style="width:70px"></div></div>
+    <div class="q"><div class="no">4</div><div class="body">哪套房子没人选？<input class="blank" data-a="a" placeholder="…" style="width:70px"></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p><b>1 – c：</b>700 + NK，三个人分摊，每人 250 左右，850 以内没问题；3 Zi. 正好。</p>
+      <p><b>2 – b：</b>600 + 180 = 780，800 以内；有 Garten，小，安静。</p>
+      <p><b>3 – d：</b>City 就是市中心，110 qm 够，4 Zi. 比要求多一间（孩子出生后正好）。1200 + NK 卡在上限，可以谈。如果严格按“全包 1200”，a（1150 全包）更保险，但 a 不在市中心、只有 97 平——题目强调“im Zentrum”，所以取 d。</p>
+      <p><b>4 – a：</b>没人选，因为它位置和价格都不占优势。</p>
+    </div></details>
+  </div>
+
+  <div class="card ex">
+    <h3>练习 17 · 算一算<span class="src">练习册 p39 · 第 3 题 b</span></h3>
+    <p class="lead">用德语数字写答案，不会写的写阿拉伯数字也行。</p>
+    <div class="q"><div class="no">1</div><div class="body">b 房每月总共多少钱？<input class="blank" data-a="780 Euro|780 €|siebenhundertachtzig Euro" placeholder="…" style="width:240px"></div></div>
+    <div class="q"><div class="no">2</div><div class="body">三个学生住 c 房，每人每月房租（不含 NK）多少？<input class="blank" data-a="233 Euro|233 €|rund 233 Euro|circa 233 Euro" placeholder="…" style="width:280px"></div></div>
+    <div class="q"><div class="no">3</div><div class="body">a 房 1150 欧是“inkl. NK”，意思是 NK 已经<input class="blank" data-a="包含在内|含在里面|inklusive" placeholder="…" style="width:200px"></div></div>
+    <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
+    <details class="sol"><summary>看解析</summary><div class="inner">
+      <p><b>inkl. = inklusive</b>（包含）。<b>zzgl. = zuzüglich</b>（另加），广告里也常见。看到 NK 单独写，就要自己加：600 + 180 = 780。</p>
+      <p>700 ÷ 3 ≈ 233.33。三个人合租，水电还要另算。</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ================= 07 记住这些 ================= -->
+<section id="merken">
+  <div class="sec-head"><span class="num">07</span><h2>今天必须记住的六件事</h2><span class="sub">页边笔记整理</span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>1. 频率词是一条尺子</h3>
+      <p style="font-size:14.5px">nie 0% · selten 20% · manchmal 40% · oft 60% · meistens 80% · immer 100%。位置：变位动词后面。</p>
+    </div>
+    <div class="card">
+      <h3>2. 阴性职业加 -in</h3>
+      <p style="font-size:14.5px">Lehrer → Lehrerin；Taxifahrer → Taxifahrerin。三个例外：Krankenschwester、Hausfrau、Ärztin。</p>
+    </div>
+    <div class="card">
+      <h3>3. 说职业不加冠词</h3>
+      <p style="font-size:14.5px">Ich bin Koch. / Sie ist Ärztin. 只有带形容词才加：Er ist ein guter Koch.</p>
+    </div>
+    <div class="card">
+      <h3>4. welch- 有指向性</h3>
+      <p style="font-size:14.5px">Welche Stadt? Welche Sprache? Welcher Beruf? 后面跟名词变格，不是随便的“什么”。</p>
+    </div>
+    <div class="card">
+      <h3>5. Mitarbeiter ≠ Kollege</h3>
+      <p style="font-size:14.5px">Mitarbeiter 员工（对公司），Kollege 同事（一起干活）。复数都是 -n / -n。</p>
+    </div>
+    <div class="card">
+      <h3>6. 九个租房缩写</h3>
+      <p style="font-size:14.5px">OG、EG、Zi.、qm、NK、Bk、Kü.、NB、ZH。看到 EG 想“一楼”，看到 1. OG 想“二楼”。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 课后复习 ================= -->
+<section id="review">
+  <div class="sec-head"><span class="num">08</span><h2>课后这样收尾</h2><span class="sub">建议，不是新作业</span></div>
+  <div class="card homework">
+    <h3>四天，每天二十分钟<span class="src">按今天课上内容排</span></h3>
+    <table class="tabelle">
+      <tr><th style="width:14%">第几天</th><th style="width:22%">做什么</th><th>怎么算做到了</th></tr>
+      <tr><td>第 1 天</td><td>读 p122 课文 3 遍</td><td>第 3 遍不看中文能读懂每句在说什么；点「朗读全文」跟读一遍</td></tr>
+      <tr><td>第 2 天</td><td>读 p123 两个版本，各 2 遍</td><td>合上书能说出五处不同</td></tr>
+      <tr><td>第 3 天</td><td>p130–132 职业词默写</td><td>八个职业 + 阴性形式，写对 12 个以上</td></tr>
+      <tr><td>第 4 天</td><td>练习册 p39 第 3 题重做</td><td>九个缩写不看表能写全称；三套房子能说出为什么</td></tr>
+    </table>
+    <div class="tipp"><b>朗读要出声。</b>这两篇课文都是第一人称自述，读的时候把自己当成 Sarah 和 Klaus，句子才连得起来。</div>
+  </div>
+</section>
+
+<!-- ================= 09 自检 ================= -->
+<section id="check">
+  <div class="sec-head"><span class="num">09</span><h2>今天做到了吗</h2><span class="sub">打勾，不用发给我</span></div>
+  <div class="card">
+    <ul class="check-list">
+      <li>我能用三句话说出 Sarah Herbst 一天做什么</li>
+      <li>我知道 <b>beantworten</b>（回复）和 <b>betreuen</b>（接待）不是一回事</li>
+      <li>我能说出 p123 两个版本的五处不同</li>
+      <li>我能按 0%–100% 排出六个频率词，并放进句子里</li>
+      <li>我能用 <b>Ist …?</b> 和 <b>Was/Wann/Wie viel …?</b> 两种问句提问</li>
+      <li>我能说出八个职业，并写出它们的阴性形式</li>
+      <li>我知道三个例外：Krankenschwester、Hausfrau、Ärztin</li>
+      <li>我能用三种说法介绍自己的职业（或想做的职业）</li>
+      <li>我能分清 <b>Mitarbeiter</b> 和 <b>Kollege</b></li>
+      <li>我能写出九个租房缩写的全称，并算清房租加附加费</li>
+    </ul>
+  </div>
+</section>
+
+<div class="footer-note">
+  易梓萌 · 交际德语教程 A1 · 2026 年 12 月 13 日专属练习｜依据学生用书第 122、123 页（Station 2 两篇职业文章）、第 130–132 页（第七单元 Berufe 第 1–3 题）、练习册第 39 页第 3 题（Wohnungsanzeigen），以及书上的手写批注整理。答案与解析在每道题下方的“看解析”里。
+</div>
+
+</main>
+
+<div class="progressbar">
+  <span>填空进度</span>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <span id="pct">0 / 0</span>
+</div>
+
+<script>
+(function(){
+  const norm = s => (s||'').toLowerCase()
+    .replace(/\s*\/\s*/g,' ')
+    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+    .replace(/[.,!?;:„“"']/g,'').replace(/\s+/g,' ').trim();
+
+  window.checkGroup = function(btn){
+    const box = btn.closest('.ex') || btn.closest('section') || document;
+    let ok=0,total=0;
+    box.querySelectorAll('input.blank[data-a]').forEach(inp=>{
+      total++;
+      const alts = inp.dataset.a.split('|').map(norm);
+      const v = norm(inp.value);
+      const good = v && alts.includes(v);
+      inp.classList.toggle('ok', !!good);
+      inp.classList.toggle('bad', !good && v.length>0);
+      inp.dataset.good = good ? '1' : '0';
+      if(good) ok++;
+    });
+    const sc = box.querySelector('.score');
+    if(sc) sc.textContent = total ? `答对 ${ok} / ${total}` : '';
+    update();
+  };
+
+  document.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      const grp = opt.closest('.mc');
+      if(!grp || grp.dataset.done) return;
+      const ok = opt.dataset.ok === '1';
+      opt.classList.add(ok ? 'correct' : 'wrong');
+      if(ok){ grp.dataset.done='1'; }
+    });
+  });
+
+  function update(){
+    const all = [...document.querySelectorAll('input.blank[data-a]')];
+    const done = all.filter(i=>i.dataset.good==='1').length;
+    const pct = all.length ? Math.round(done/all.length*100) : 0;
+    document.getElementById('fill').style.width = pct+'%';
+    document.getElementById('pct').textContent = done+' / '+all.length;
+  }
+  document.querySelectorAll('input.blank').forEach(i=>i.addEventListener('input',update));
+  update();
+
+  const inputs=[...document.querySelectorAll('input.blank')];
+  inputs.forEach((inp,idx)=>inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){ e.preventDefault(); const n=inputs[idx+1]; if(n) n.focus(); }
+  }));
+})();
+</script>
+
+<script>
+/* ---- 专属练习接入：口令门 + 点读 ---- */
+var AUDIO = {"Ich bin Sarah Herbst. Ich arbeite als Sekretärin bei der Firma Steiff in Giengen. Steiff produziert Teddybären und Stofftiere. Meine Arbeit ist sehr interessant und ich habe immer viel zu tun.\n\nIch mache alle typischen Büroarbeiten: Texte am Computer schreiben, Telefonate führen, E-Mails schreiben und beantworten, Faxe senden, für meinen Chef Termine machen und viel organisieren.\n\nUnsere Firma kooperiert mit vielen nationalen und internationalen Partnern. Für die Geschäftsreisen muss ich Termine koordinieren und Flüge und Hotelzimmer buchen. Oft kommen die Geschäftspartner auch in unsere Firma. Ich organisiere dann die Besprechungen mit meinem Chef, begrüße und betreue die Gäste und schreibe die Protokolle.\n\nKommunikation, Organisation und Fremdsprachenkenntnisse sind wichtig für die Karriere.":"5e4e32dd42ca.mp3","Mein Name ist Klaus Stephan. Ich arbeite als Mechatroniker in einer Autowerkstatt in Emden. Wir sind fünf Kollegen: ein Meister, drei Azubis und ich. Unsere Arbeitszeit ist von 7.30 bis 17 Uhr. Mittagspause machen wir von 12 bis 13 Uhr. Oft arbeiten wir bis 18 Uhr. Am Samstag müssen drei Kollegen bis zum Mittag arbeiten. Wir können wechseln.\n\nWir machen den Service für alle Audi-Modelle. Meine Aufgaben sind: Diagnose, Termine machen, reparieren und Kunden beraten. Der Service ist wichtig! Die Kunden bringen am Morgen ihre Autos und am Abend können sie sie oft schon abholen. Aber: Guter Service ist nicht billig. Manchmal gibt es Diskussionen mit den Kunden über die Kosten.":"fee003797391.mp3","Ich bin Klaus Stephan und arbeite als Mechatroniker bei Audi. Wir sind fünf Kollegen: zwei Meister und drei Azubis. Wir arbeiten von Montag bis Freitag von 7.30 bis 17 Uhr mit einer Pause von 12 bis 13 Uhr. Der Samstag ist frei.\n\nWir machen den Service für alle Audi-Modelle. Meine Aufgaben sind: Diagnose, Termine machen, reparieren und Kunden beraten. Der Service ist wichtig! Die Kunden bringen am Morgen ihre Autos und am Abend können sie sie oft schon abholen. Aber: Guter Service ist teuer. Doch es gibt keine Diskussionen mit den Kunden über die Kosten.":"2772c6fd6c27.mp3","Sekretärin":"92695a51cd3c.mp3","produziert":"7b6bfcf55220.mp3","Stofftiere":"88c249249a26.mp3","typischen":"8c67638e470a.mp3","Büroarbeiten":"c956a8d4c014.mp3","Telefonate":"f1390be5bc6f.mp3","beantworten":"c39bb23dc422.mp3","Faxe":"f288b9e36d06.mp3","kooperiert":"07294a29689a.mp3","Partnern":"7ef65a480192.mp3","Geschäftsreisen":"cd071e89bf06.mp3","koordinieren":"69b211664a98.mp3","buchen":"7a72379c0675.mp3","Besprechungen":"ff0d61de6744.mp3","begrüße":"3552afb7059b.mp3","betreue":"f053fe52dfb8.mp3","Protokolle":"f5bda549adbb.mp3","Kommunikation":"c1b0e516b725.mp3","Fremdsprachenkenntnisse":"88aed890dcb4.mp3","Karriere":"48f7f540631a.mp3","die Sekretärin":"c01368fb27ac.mp3","produzieren":"f828b266b5c4.mp3","das Stofftier":"d063e0bf0ce3.mp3","betreuen":"b93f236f5ae3.mp3","das Protokoll":"a5d454bf3cdd.mp3","kennen":"1499514ec90c.mp3","die fremde Kultur":"6e73667dc2db.mp3","DaF":"65df5bf1ef34.mp3","Mechatroniker":"e9c5a71a3dde.mp3","Autowerkstatt":"79654cb3c50d.mp3","Kollegen":"aa2dffce4d54.mp3","Meister":"90e06b7b9eaf.mp3","Azubis":"4b365e847427.mp3","Mittagspause":"46b63896eadd.mp3","Service":"329cb8b6ba8c.mp3","Aufgaben":"c667f1f22a05.mp3","Diagnose":"3f1c632a028f.mp3","Kunden":"6586cb39230d.mp3","billig":"ce99748dd532.mp3","Manchmal":"f636022032ae.mp3","Diskussionen":"6dfce4008cb7.mp3","Kosten":"9bc18433047d.mp3","teuer":"c35aa33b79c9.mp3","nie":"9df1ac4df853.mp3","selten":"3ff24fabc038.mp3","manchmal":"f6c77126d035.mp3","oft":"8528b539de63.mp3","meistens":"36c781a279a2.mp3","immer":"42969961735e.mp3","Ingenieur":"b404a12cb90a.mp3","Programmierer":"9ded92b2e386.mp3","Sekretär":"074b97ab2b18.mp3","Taxifahrer":"ebbed21f7eb4.mp3","Krankenpfleger":"467e3f2d47ca.mp3","Krankenschwester":"f875f012efc0.mp3","Koch":"40845545f72a.mp3","Friseur":"b1079a94301a.mp3","Friseurin":"cf3cff70d8c3.mp3","Florist":"ebda160e4a99.mp3","Floristin":"f28176c05852.mp3"};
+var KEY = 'stu_unlock_yizimeng';
+var PASS_HASH = 'b00e0e1d7ff2c226b472653851bb83ae10fe2780297d5a4e9cf637169141b55b';
+var audioEl = null;
+
+function playFile(f){
+  if (!f) return;
+  if (audioEl){ try { audioEl.pause(); } catch(e){} }
+  audioEl = new Audio('audio/yizimeng-1213/' + f);
+  var p = audioEl.play();
+  if (p && p.catch) p.catch(function(){});
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('.spk-light');
+  if (b){ playFile(b.dataset.audio); return; }
+  var w = e.target.closest('.wort');
+  if (w){
+    var t = w.textContent.split(/[一-鿿]/)[0].trim();
+    if (AUDIO[t]) playFile(AUDIO[t]);
+  }
+});
+
+function sha256(ascii){
+  function rightRotate(value, amount){ return (value >>> amount) | (value << (32 - amount)); }
+  var mathPow = Math.pow, maxWord = mathPow(2, 32), lengthProperty = 'length';
+  var i, j, result = '', words = [];
+  var asciiBitLength = ascii[lengthProperty] * 8;
+  var hash = sha256.h = sha256.h || [];
+  var k = sha256.k = sha256.k || [];
+  var primeCounter = k[lengthProperty];
+  var isComposite = {};
+  for (var candidate = 2; primeCounter < 64; candidate++){
+    if (!isComposite[candidate]){
+      for (i = 0; i < 313; i += candidate) { isComposite[i] = candidate; }
+      hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  ascii += '\x80';
+  while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+  for (i = 0; i < ascii[lengthProperty]; i++){
+    j = ascii.charCodeAt(i);
+    if (j >> 8) return;
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+  words[words[lengthProperty]] = (asciiBitLength);
+  for (j = 0; j < words[lengthProperty];){
+    var w = words.slice(j, j += 16);
+    var oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++){
+      var w15 = w[i - 15], w2 = w[i - 2];
+      var a = hash[0], e = hash[4];
+      var temp1 = hash[7]
+        + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+        + ((e & hash[5]) ^ ((~e) & hash[6]))
+        + k[i]
+        + (w[i] = (i < 16) ? w[i] : (
+            w[i - 16]
+            + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+          ) | 0
+        );
+      var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (i = 0; i < 8; i++){ hash[i] = (hash[i] + oldHash[i]) | 0; }
+  }
+  for (i = 0; i < 8; i++){
+    for (j = 3; j + 1; j--){
+      var b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? 0 : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
+function unlock(){
+  document.body.classList.remove('locked');
+}
+var input = document.getElementById('pw');
+var err = document.getElementById('err');
+function tryUnlock(){
+  var v = (input.value || '').trim().toLowerCase();
+  if (!v){ err.textContent = '请输入口令'; return; }
+  if (sha256(unescape(encodeURIComponent(v))) === PASS_HASH){
+    try { localStorage.setItem(KEY, JSON.stringify({ts: Date.now()})); } catch(e){}
+    err.textContent = '';
+    unlock();
+  } else {
+    err.textContent = '口令不对，请向老师确认。';
+    input.value = ''; input.focus();
+  }
+}
+document.getElementById('go').addEventListener('click', tryUnlock);
+input.addEventListener('keydown', function(e){ if (e.key === 'Enter') tryUnlock(); });
+document.getElementById('lockbtn').addEventListener('click', function(){
+  try { localStorage.removeItem(KEY); } catch(e){}
+  location.reload();
+});
+(function(){
+  try {
+    var r = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (r && Date.now() - r.ts < 30 * 864e5) unlock();
+  } catch(e){}
+})();
+</script>
+
+<!-- clear-tools:paper -->
+<style>
+/* ---- 清空工具 ---- */
+.xclr{border:1px solid #e0d3bd;background:#fbf5e8;color:#9a9083;border-radius:50%;
+  width:21px;height:21px;line-height:1;font-size:14px;padding:0;cursor:pointer;vertical-align:middle;margin-left:4px}
+.xclr:hover{color:#b3261e;border-color:#b3261e;background:#fdecea}
+.ct-clearall{flex:none;font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid currentColor;
+  background:transparent;cursor:pointer;margin-left:6px}
+@media print{.xclr,.ct-clearall{display:none!important}}
+</style>
+<script>
+/* 纸面型页面：单题清空 / 改选 / 清空本大题 / 清空全部 */
+(function(){
+  function boot(){
+    if (window.__clearTools) return;
+    window.__clearTools = 1;
+    function paint(scope){}
+    function refreshScore(card){
+      if(!card) return;
+      var all=[].slice.call(card.querySelectorAll('input.blank[data-a]'));
+      var sc=card.querySelector('.score');
+      if(!all.length||!sc||!sc.textContent) return;
+      var ok=all.filter(function(i){return i.dataset.good==='1';}).length;
+      sc.textContent='答对 '+ok+' / '+all.length;
+    }
+    function dirty(el){
+      var first=el||document.querySelector('input.blank, textarea');
+      if(first) first.dispatchEvent(new Event('input',{bubbles:true}));
+      document.dispatchEvent(new Event('stu:reset'));
+    }
+    function clearField(el){
+      el.value=''; el.classList.remove('ok','bad'); delete el.dataset.good;
+      refreshScore(el.closest('.card'));
+      el.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+    function addX(el){
+      if(el.dataset.clr) return;
+      el.dataset.clr='1';
+      var b=document.createElement('button');
+      b.type='button'; b.className='xclr'; b.textContent='×';
+      b.title='清空这一题'; b.setAttribute('aria-label','清空这一题');
+      b.addEventListener('click',function(e){ e.preventDefault(); clearField(el); });
+      el.insertAdjacentElement('afterend',b);
+    }
+    function clearMC(mc){
+      [].slice.call(mc.querySelectorAll('.opt')).forEach(function(o){o.classList.remove('correct','wrong');});
+      delete mc.dataset.done;
+    }
+    [].slice.call(document.querySelectorAll('input.blank, textarea')).forEach(addX);
+    [].slice.call(document.querySelectorAll('.mc')).forEach(function(mc){
+      if(mc.dataset.clr) return;
+      mc.dataset.clr='1';
+      var b=document.createElement('button');
+      b.type='button'; b.className='xclr'; b.textContent='×';
+      b.title='清空这一题'; b.setAttribute('aria-label','清空这一题');
+      b.addEventListener('click',function(e){ e.preventDefault(); clearMC(mc); dirty(); });
+      mc.appendChild(b);
+    });
+    // 改选 / 再点取消：接管选择题点击
+    document.addEventListener('click',function(e){
+      var opt=e.target.closest && e.target.closest('.mc .opt');
+      if(!opt) return;
+      e.preventDefault(); e.stopPropagation();
+      var grp=opt.closest('.mc');
+      var was=opt.classList.contains('correct')||opt.classList.contains('wrong');
+      clearMC(grp);
+      if(!was){
+        opt.classList.add(opt.dataset.ok==='1'?'correct':'wrong');
+        if(opt.dataset.ok==='1') grp.dataset.done='1';
+      }
+      dirty();
+    },true);
+    function clearInputs(scope){
+      [].slice.call(scope.querySelectorAll('input.blank')).forEach(function(i){
+        i.value=''; i.classList.remove('ok','bad'); delete i.dataset.good;
+      });
+      [].slice.call(scope.querySelectorAll('textarea')).forEach(function(t){t.value='';});
+      [].slice.call(scope.querySelectorAll('.mc')).forEach(clearMC);
+      [].slice.call(scope.querySelectorAll('.score')).forEach(function(s){s.textContent='';});
+      [].slice.call(scope.querySelectorAll('details.sol')).forEach(function(d){d.open=false;});
+    }
+    [].slice.call(document.querySelectorAll('button.btn[onclick*="checkGroup"]')).forEach(function(btn){
+      if(btn.dataset.ctRedo) return;
+      btn.dataset.ctRedo='1';
+      var b=document.createElement('button');
+      b.type='button'; b.className='btn ghost'; b.textContent='清空本大题';
+      b.style.marginLeft='8px';
+      b.addEventListener('click',function(){
+        var card=btn.closest('.card'); if(!card) return;
+        clearInputs(card); dirty(card.querySelector('input.blank, textarea'));
+      });
+      btn.insertAdjacentElement('afterend',b);
+    });
+    var bar=document.querySelector('.progressbar');
+    if(bar && !bar.querySelector('.ct-clearall')){
+      var c=document.createElement('button');
+      c.type='button'; c.className='ct-clearall'; c.textContent='清空全部';
+      c.addEventListener('click',function(){
+        if(!confirm('清空整页作答？已存的云端记录会一起清掉，然后可以重新写一遍。')) return;
+        clearInputs(document); dirty(document);
+      });
+      bar.appendChild(c);
+    }
+    if (window.update) { try{window.update();}catch(e){} }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot);
+  else boot();
+})();
+</script>
+<!-- stu-record:form -->
+<script>
+window.STU_SLUG='yizimeng';window.STU_TOKEN='b00e0e1d7ff2c226b472653851bb83ae10fe2780297d5a4e9cf637169141b55b';window.STU_PAGE='yizimeng-1213';
+(function(){ if (window.StuRecord) StuRecord.bindForm(window.STU_PAGE); })();
+</script>
+</body>
+</html>
