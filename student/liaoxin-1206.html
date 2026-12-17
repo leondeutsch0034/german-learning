@@ -71,6 +71,19 @@ input.blank{
 input.blank:focus{border-bottom-color:var(--rot);background:#fff8e8}
 input.blank.ok{border-bottom-color:#2f8f4e;background:#effaf1;color:#1c6b38}
 input.blank.bad{border-bottom-color:#c0392b;background:#fdf0ee}
+textarea.blank{
+  display:inline-block;vertical-align:baseline;width:auto;max-width:100%;border:none;border-radius:0;
+  background-color:transparent;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.55em - 1.6px), #b9a98d calc(1.55em - 1.6px), #b9a98d 1.55em);
+  background-origin:content-box;background-clip:content-box;
+  font:inherit;font-size:15.5px;color:#1d2f6b;padding:1px 3px;line-height:1.55;
+  resize:none;overflow:hidden;min-height:1.55em;box-sizing:border-box;outline:none;
+}
+textarea.blank:focus{background-color:#fff8e8}
+textarea.blank.ok{background-color:#effaf1;color:#1c6b38}
+textarea.blank.bad{background-color:#fdf0ee}
+textarea.blank.free{display:block;width:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='24'%3E%3Cline x1='0' y1='23.2' x2='10' y2='23.2' stroke='%23b9a98d' stroke-width='1.6' stroke-dasharray='5 4'/%3E%3C/svg%3E");background-repeat:repeat;background-size:10px 1.55em}
+.tabelle td textarea.blank{display:block;width:100%;min-width:0}
 textarea{width:100%;min-height:88px;border:1px solid var(--linie);border-radius:8px;padding:10px;
   font:inherit;font-size:15px;background:#fff;resize:vertical;color:#1d2f6b}
 .btn{
@@ -249,13 +262,13 @@ body.locked{overflow:hidden}
     <table class="tabelle">
       <tr><th style="width:34%">Land 国家</th><th>Sprache(n) 语言</th></tr>
       <tr><td>Belgien 比利时</td><td class="given">Französisch, Deutsch, Niederländisch</td></tr>
-      <tr><td>Dänemark 丹麦</td><td><input class="blank" data-a="Dänisch, Deutsch|Dänisch und Deutsch" placeholder="…" style="width:100%"></td></tr>
+      <tr><td>Dänemark 丹麦</td><td><textarea rows="1" class="blank" data-a="Dänisch, Deutsch|Dänisch und Deutsch" placeholder="…" style="width:100%"></textarea></td></tr>
       <tr><td>Frankreich 法国</td><td><input class="blank" data-a="Französisch" placeholder="…" style="width:100%"></td></tr>
-      <tr><td>Luxemburg 卢森堡</td><td><input class="blank" data-a="Deutsch, Französisch, Luxemburgisch|Deutsch, Französisch und Luxemburgisch" placeholder="…" style="width:100%"></td></tr>
-      <tr><td>Niederlande 荷兰</td><td><input class="blank" data-a="Niederländisch, Friesisch|Niederländisch und Friesisch" placeholder="…" style="width:100%"></td></tr>
-      <tr><td>Österreich 奥地利</td><td><input class="blank" data-a="Deutsch, Slowenisch|Deutsch und Slowenisch" placeholder="…" style="width:100%"></td></tr>
+      <tr><td>Luxemburg 卢森堡</td><td><textarea rows="1" class="blank" data-a="Deutsch, Französisch, Luxemburgisch|Deutsch, Französisch und Luxemburgisch" placeholder="…" style="width:100%"></textarea></td></tr>
+      <tr><td>Niederlande 荷兰</td><td><textarea rows="1" class="blank" data-a="Niederländisch, Friesisch|Niederländisch und Friesisch" placeholder="…" style="width:100%"></textarea></td></tr>
+      <tr><td>Österreich 奥地利</td><td><textarea rows="1" class="blank" data-a="Deutsch, Slowenisch|Deutsch und Slowenisch" placeholder="…" style="width:100%"></textarea></td></tr>
       <tr><td>Polen 波兰</td><td><input class="blank" data-a="Polnisch" placeholder="…" style="width:100%"></td></tr>
-      <tr><td>Schweiz 瑞士</td><td><input class="blank" data-a="Deutsch, Italienisch, Französisch, Rätoromanisch|Deutsch, Französisch, Italienisch und Rätoromanisch" placeholder="…" style="width:100%"></td></tr>
+      <tr><td>Schweiz 瑞士</td><td><textarea rows="1" class="blank" data-a="Deutsch, Italienisch, Französisch, Rätoromanisch|Deutsch, Französisch, Italienisch und Rätoromanisch" placeholder="…" style="width:100%"></textarea></td></tr>
       <tr><td>Tschechien 捷克</td><td><input class="blank" data-a="Tschechisch" placeholder="…" style="width:100%"></td></tr>
     </table>
     <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
@@ -310,7 +323,7 @@ body.locked{overflow:hidden}
     <div class="q"><div class="no">2</div><div class="body">Wo <input class="blank" data-a="arbeitet" placeholder="…"> sie? — An der Universität.</div></div>
     <div class="q"><div class="no">3</div><div class="body">Was sagt sie? — „Der Beruf macht <input class="blank" data-a="Spaß" placeholder="…">.“</div></div>
     <div class="q"><div class="no">4</div><div class="body"><input class="blank" data-a="Woher kommen ihre Studenten|Woher kommen die Studenten" placeholder="____________?" style="width:70%"> — Aus China, Russland, aus der Türkei und Südamerika.</div></div>
-    <div class="q"><div class="no">5</div><div class="body">Was macht sie? — Sie arbeitet mit <input class="blank" data-a="Lehrbüchern, Wörterbüchern, Video, dem Whiteboard und dem Internet|Lehrbüchern und Wörterbüchern" placeholder="…" style="width:80%">.</div></div>
+    <div class="q"><div class="no">5</div><div class="body">Was macht sie? — Sie arbeitet mit <textarea rows="1" class="blank" data-a="Lehrbüchern, Wörterbüchern, Video, dem Whiteboard und dem Internet|Lehrbüchern und Wörterbüchern" placeholder="…" style="width:80%"></textarea>.</div></div>
     <div class="q"><div class="no">6</div><div class="body"><span class="zh">追问（用完整德语句子回答）：</span><br>
       Seit wann arbeitet sie als Deutschlehrerin? <input class="blank" data-a="Seit 20 Jahren|Seit zwanzig Jahren" placeholder="…" style="width:60%"><br>
       Was macht sie abends? <input class="blank" data-a="Sie korrigiert|Sie korrigiert abends|Abends korrigiert sie" placeholder="…" style="width:60%"></div></div>
@@ -343,7 +356,7 @@ body.locked{overflow:hidden}
     <div class="q"><div class="no">5</div><div class="body">Er findet in Jena keine Freunde. <span class="mc"><button class="opt" data-ok="0">richtig</button><button class="opt" data-ok="1">falsch</button></span></div></div>
     <p style="margin:12px 0 4px;font-weight:600;color:#5b3a20">把错的两句改成正确的：</p>
     <div class="q"><div class="no">✎</div><div class="body"><input class="blank" data-a="Andrick studiert in Jena|Er studiert in Jena|Andrick studiert Deutsch in Jena" placeholder="Satz 1: …" style="width:100%"></div></div>
-    <div class="q"><div class="no">✎</div><div class="body"><input class="blank" data-a="Er hat 18 Stunden Unterricht in der Woche|Er hat 18 Stunden Unterricht pro Woche|Andrick hat 18 Stunden Unterricht in der Woche" placeholder="Satz 3: …" style="width:100%"></div></div>
+    <div class="q"><div class="no">✎</div><div class="body"><textarea rows="1" class="blank" data-a="Er hat 18 Stunden Unterricht in der Woche|Er hat 18 Stunden Unterricht pro Woche|Andrick hat 18 Stunden Unterricht in der Woche" placeholder="Satz 3: …" style="width:100%"></textarea></div></div>
     <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
     <details class="sol"><summary>看解析</summary><div class="inner">
       <ol>
@@ -809,7 +822,7 @@ body.locked{overflow:hidden}
     <h3>任务 C · 口头：介绍你家 + 问三个问题</h3>
     <p class="lead">对着手机录音，说 60 秒：你家几间房、你最喜欢哪个房间、为什么。然后写下你想问德国朋友的三个问题。</p>
     <div class="q"><div class="no">1</div><div class="body"><input class="blank" data-a="Wo wohnst du|Wo wohnst du?" placeholder="Frage 1: …" style="width:80%"></div></div>
-    <div class="q"><div class="no">2</div><div class="body"><input class="blank" data-a="Wie groß ist deine Wohnung|Wie viele Zimmer hat deine Wohnung|Hast du ein eigenes Zimmer" placeholder="Frage 2: …" style="width:80%"></div></div>
+    <div class="q"><div class="no">2</div><div class="body"><textarea rows="1" class="blank" data-a="Wie groß ist deine Wohnung|Wie viele Zimmer hat deine Wohnung|Hast du ein eigenes Zimmer" placeholder="Frage 2: …" style="width:80%"></textarea></div></div>
     <div class="q"><div class="no">3</div><div class="body"><input class="blank" data-a="Was machst du im Sommer|Gehst du im Sommer an den See|Hast du eine Klimaanlage" placeholder="Frage 3: …" style="width:80%"></div></div>
     <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
     <details class="sol"><summary>看参考问题</summary><div class="inner">
@@ -874,7 +887,7 @@ body.locked{overflow:hidden}
   window.checkGroup = function(btn){
     const box = btn.closest('.ex') || btn.closest('section') || document;
     let ok=0,total=0;
-    box.querySelectorAll('input.blank[data-a]').forEach(inp=>{
+    box.querySelectorAll('.blank[data-a]').forEach(inp=>{
       total++;
       const alts = inp.dataset.a.split('|').map(norm);
       const v = norm(inp.value);
@@ -900,17 +913,17 @@ body.locked{overflow:hidden}
   });
 
   function update(){
-    const all = [...document.querySelectorAll('input.blank[data-a]')];
+    const all = [...document.querySelectorAll('.blank[data-a]')];
     const done = all.filter(i=>i.dataset.good==='1').length;
     const pct = all.length ? Math.round(done/all.length*100) : 0;
     document.getElementById('fill').style.width = pct+'%';
     document.getElementById('pct').textContent = done+' / '+all.length;
   }
-  document.querySelectorAll('input.blank').forEach(i=>i.addEventListener('input',update));
+  document.querySelectorAll('.blank').forEach(i=>i.addEventListener('input',update));
   update();
 
   // 输入框按回车跳到下一个
-  const inputs=[...document.querySelectorAll('input.blank')];
+  const inputs=[...document.querySelectorAll('.blank')];
   inputs.forEach((inp,idx)=>inp.addEventListener('keydown',e=>{
     if(e.key==='Enter'){ e.preventDefault(); const n=inputs[idx+1]; if(n) n.focus(); }
   }));
@@ -1020,14 +1033,14 @@ window.STU_SLUG='liaoxin';window.STU_TOKEN='fc1e4ec93c5818727b0ebdcabe7d7ae673cc
     function paint(scope){}
     function refreshScore(card){
       if(!card) return;
-      var all=[].slice.call(card.querySelectorAll('input.blank[data-a]'));
+      var all=[].slice.call(card.querySelectorAll('.blank[data-a]'));
       var sc=card.querySelector('.score');
       if(!all.length||!sc||!sc.textContent) return;
       var ok=all.filter(function(i){return i.dataset.good==='1';}).length;
       sc.textContent='答对 '+ok+' / '+all.length;
     }
     function dirty(el){
-      var first=el||document.querySelector('input.blank, textarea');
+      var first=el||document.querySelector('.blank, textarea');
       if(first) first.dispatchEvent(new Event('input',{bubbles:true}));
       document.dispatchEvent(new Event('stu:reset'));
     }
@@ -1049,7 +1062,7 @@ window.STU_SLUG='liaoxin';window.STU_TOKEN='fc1e4ec93c5818727b0ebdcabe7d7ae673cc
       [].slice.call(mc.querySelectorAll('.opt')).forEach(function(o){o.classList.remove('correct','wrong');});
       delete mc.dataset.done;
     }
-    [].slice.call(document.querySelectorAll('input.blank, textarea')).forEach(addX);
+    [].slice.call(document.querySelectorAll('.blank, textarea')).forEach(addX);
     [].slice.call(document.querySelectorAll('.mc')).forEach(function(mc){
       if(mc.dataset.clr) return;
       mc.dataset.clr='1';
@@ -1074,7 +1087,7 @@ window.STU_SLUG='liaoxin';window.STU_TOKEN='fc1e4ec93c5818727b0ebdcabe7d7ae673cc
       dirty();
     },true);
     function clearInputs(scope){
-      [].slice.call(scope.querySelectorAll('input.blank')).forEach(function(i){
+      [].slice.call(scope.querySelectorAll('.blank')).forEach(function(i){
         i.value=''; i.classList.remove('ok','bad'); delete i.dataset.good;
       });
       [].slice.call(scope.querySelectorAll('textarea')).forEach(function(t){t.value='';});
@@ -1090,7 +1103,7 @@ window.STU_SLUG='liaoxin';window.STU_TOKEN='fc1e4ec93c5818727b0ebdcabe7d7ae673cc
       b.style.marginLeft='8px';
       b.addEventListener('click',function(){
         var card=btn.closest('.card'); if(!card) return;
-        clearInputs(card); dirty(card.querySelector('input.blank, textarea'));
+        clearInputs(card); dirty(card.querySelector('.blank, textarea'));
       });
       btn.insertAdjacentElement('afterend',b);
     });
@@ -1110,5 +1123,6 @@ window.STU_SLUG='liaoxin';window.STU_TOKEN='fc1e4ec93c5818727b0ebdcabe7d7ae673cc
   else boot();
 })();
 </script>
+<script src="blank-fit.js"></script>
 </body>
 </html>

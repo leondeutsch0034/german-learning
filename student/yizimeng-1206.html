@@ -64,6 +64,19 @@ input.blank{
 input.blank:focus{border-bottom-color:var(--rot);background:#fff8e8}
 input.blank.ok{border-bottom-color:#2f8f4e;background:#effaf1;color:#1c6b38}
 input.blank.bad{border-bottom-color:#c0392b;background:#fdf0ee}
+textarea.blank{
+  display:inline-block;vertical-align:baseline;width:auto;max-width:100%;border:none;border-radius:0;
+  background-color:transparent;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.55em - 1.6px), #b9a98d calc(1.55em - 1.6px), #b9a98d 1.55em);
+  background-origin:content-box;background-clip:content-box;
+  font:inherit;font-size:15.5px;color:#1d2f6b;padding:1px 3px;line-height:1.55;
+  resize:none;overflow:hidden;min-height:1.55em;box-sizing:border-box;outline:none;
+}
+textarea.blank:focus{background-color:#fff8e8}
+textarea.blank.ok{background-color:#effaf1;color:#1c6b38}
+textarea.blank.bad{background-color:#fdf0ee}
+textarea.blank.free{display:block;width:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='24'%3E%3Cline x1='0' y1='23.2' x2='10' y2='23.2' stroke='%23b9a98d' stroke-width='1.6' stroke-dasharray='5 4'/%3E%3C/svg%3E");background-repeat:repeat;background-size:10px 1.55em}
+.tabelle td textarea.blank{display:block;width:100%;min-width:0}
 textarea{width:100%;min-height:88px;border:1px solid var(--linie);border-radius:8px;padding:10px;
   font:inherit;font-size:15px;background:#fff;resize:vertical;color:#1d2f6b}
 .btn{
@@ -281,9 +294,9 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
     <div class="q"><div class="no">1</div><div class="body">Entschuldigung, wo ist die Unibibliothek? — Die „Albertina“ ist <input class="blank" data-a="in der Beethovenstraße 6|Beethovenstraße 6|in der Beethovenstrasse 6" placeholder="…" style="width:55%">.</div></div>
     <div class="q"><div class="no">2</div><div class="body">Entschuldigung, wo sind hier die Wörterbücher? — <input class="blank" data-a="In der zweiten Etage|in der 2. Etage|zweite Etage" placeholder="…" style="width:35%">.</div></div>
     <div class="q"><div class="no">3</div><div class="body"><input class="blank" data-a="Wo ist hier die Cafébar|Wo ist die Cafébar|Wo ist hier die Cafebar|Wo ist die Cafebar|Wo ist bitte die Cafébar" placeholder="____________?" style="width:45%"> — Im Erdgeschoss.</div></div>
-    <div class="q"><div class="no">4</div><div class="body">Entschuldigung, wo finde ich Frau Salewski? — <input class="blank" data-a="Das Büro von Frau Salewski ist in der vierten Etage|in der vierten Etage|Frau Salewski ist in der vierten Etage|In der vierten Etage" placeholder="…" style="width:60%">.</div></div>
-    <div class="q"><div class="no">5</div><div class="body"><input class="blank" data-a="Wo ist der Lesesaal|Wo ist bitte der Lesesaal|In welcher Etage ist der Lesesaal" placeholder="____________?" style="width:45%"> — In der ersten Etage.</div></div>
-    <div class="q"><div class="no">6</div><div class="body"><input class="blank" data-a="Wo ist der Gruppenarbeitsraum A|Wo ist bitte der Gruppenarbeitsraum A|In welcher Etage ist der Gruppenarbeitsraum A" placeholder="____________?" style="width:45%"> — In der dritten Etage.</div></div>
+    <div class="q"><div class="no">4</div><div class="body">Entschuldigung, wo finde ich Frau Salewski? — <textarea rows="1" class="blank" data-a="Das Büro von Frau Salewski ist in der vierten Etage|in der vierten Etage|Frau Salewski ist in der vierten Etage|In der vierten Etage" placeholder="…" style="width:60%"></textarea>.</div></div>
+    <div class="q"><div class="no">5</div><div class="body"><textarea rows="1" class="blank" data-a="Wo ist der Lesesaal|Wo ist bitte der Lesesaal|In welcher Etage ist der Lesesaal" placeholder="____________?" style="width:45%"></textarea> — In der ersten Etage.</div></div>
+    <div class="q"><div class="no">6</div><div class="body"><textarea rows="1" class="blank" data-a="Wo ist der Gruppenarbeitsraum A|Wo ist bitte der Gruppenarbeitsraum A|In welcher Etage ist der Gruppenarbeitsraum A" placeholder="____________?" style="width:45%"></textarea> — In der dritten Etage.</div></div>
     <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
     <details class="sol"><summary>看解析</summary><div class="inner">
       <p>这篇课文是按<b>楼层</b>写的，记住这条线，6 个答案自己就出来了：</p>
@@ -347,9 +360,9 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   <div class="card ex">
     <h3>练习 3 · 把对话补完整<span class="src">课本 p109 · 第 3 题 a/b</span></h3>
     <p class="lead">根据中文提示，写出德语问句或回答。答案不唯一，意思对、冠词对就行。</p>
-    <div class="q"><div class="no">1</div><div class="body"><span class="zh">你找词典。</span> <input class="blank" data-a="Entschuldigung, wo sind die Wörterbücher|Wo sind die Wörterbücher|Entschuldigung, wo finde ich die Wörterbücher" placeholder="…" style="width:65%"> — In der zweiten Etage.</div></div>
-    <div class="q"><div class="no">2</div><div class="body"><span class="zh">你找 A 小组讨论室。</span> <input class="blank" data-a="Wo ist der Gruppenarbeitsraum A|Entschuldigung, wo ist der Gruppenarbeitsraum A|In welcher Etage ist der Gruppenarbeitsraum A" placeholder="…" style="width:65%"> — In der dritten Etage.</div></div>
-    <div class="q"><div class="no">3</div><div class="body"><span class="zh">你问厕所。</span> <input class="blank" data-a="Wo sind die Toiletten|Entschuldigung, wo sind die Toiletten|Wo sind bitte die Toiletten" placeholder="…" style="width:55%"> — Im Erdgeschoss und in der zweiten Etage.</div></div>
+    <div class="q"><div class="no">1</div><div class="body"><span class="zh">你找词典。</span> <textarea rows="1" class="blank" data-a="Entschuldigung, wo sind die Wörterbücher|Wo sind die Wörterbücher|Entschuldigung, wo finde ich die Wörterbücher" placeholder="…" style="width:65%"></textarea> — In der zweiten Etage.</div></div>
+    <div class="q"><div class="no">2</div><div class="body"><span class="zh">你找 A 小组讨论室。</span> <textarea rows="1" class="blank" data-a="Wo ist der Gruppenarbeitsraum A|Entschuldigung, wo ist der Gruppenarbeitsraum A|In welcher Etage ist der Gruppenarbeitsraum A" placeholder="…" style="width:65%"></textarea> — In der dritten Etage.</div></div>
+    <div class="q"><div class="no">3</div><div class="body"><span class="zh">你问厕所。</span> <textarea rows="1" class="blank" data-a="Wo sind die Toiletten|Entschuldigung, wo sind die Toiletten|Wo sind bitte die Toiletten" placeholder="…" style="width:55%"></textarea> — Im Erdgeschoss und in der zweiten Etage.</div></div>
     <div class="q"><div class="no">4</div><div class="body">In welcher Etage ist die Verwaltung? — <input class="blank" data-a="In der vierten Etage|in der 4. Etage" placeholder="…" style="width:45%">.</div></div>
     <button class="btn" onclick="checkGroup(this)">对答案</button><span class="score"></span>
     <details class="sol"><summary>看解析</summary><div class="inner">
@@ -786,7 +799,7 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   window.checkGroup = function(btn){
     const box = btn.closest('.ex') || btn.closest('section') || document;
     let ok=0,total=0;
-    box.querySelectorAll('input.blank[data-a]').forEach(inp=>{
+    box.querySelectorAll('.blank[data-a]').forEach(inp=>{
       total++;
       const alts = inp.dataset.a.split('|').map(norm);
       const v = norm(inp.value);
@@ -812,16 +825,16 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   });
 
   function update(){
-    const all = [...document.querySelectorAll('input.blank[data-a]')];
+    const all = [...document.querySelectorAll('.blank[data-a]')];
     const done = all.filter(i=>i.dataset.good==='1').length;
     const pct = all.length ? Math.round(done/all.length*100) : 0;
     document.getElementById('fill').style.width = pct+'%';
     document.getElementById('pct').textContent = done+' / '+all.length;
   }
-  document.querySelectorAll('input.blank').forEach(i=>i.addEventListener('input',update));
+  document.querySelectorAll('.blank').forEach(i=>i.addEventListener('input',update));
   update();
 
-  const inputs=[...document.querySelectorAll('input.blank')];
+  const inputs=[...document.querySelectorAll('.blank')];
   inputs.forEach((inp,idx)=>inp.addEventListener('keydown',e=>{
     if(e.key==='Enter'){ e.preventDefault(); const n=inputs[idx+1]; if(n) n.focus(); }
   }));
@@ -966,14 +979,14 @@ window.STU_SLUG='yizimeng';window.STU_TOKEN='b00e0e1d7ff2c226b472653851bb83ae10f
     function paint(scope){}
     function refreshScore(card){
       if(!card) return;
-      var all=[].slice.call(card.querySelectorAll('input.blank[data-a]'));
+      var all=[].slice.call(card.querySelectorAll('.blank[data-a]'));
       var sc=card.querySelector('.score');
       if(!all.length||!sc||!sc.textContent) return;
       var ok=all.filter(function(i){return i.dataset.good==='1';}).length;
       sc.textContent='答对 '+ok+' / '+all.length;
     }
     function dirty(el){
-      var first=el||document.querySelector('input.blank, textarea');
+      var first=el||document.querySelector('.blank, textarea');
       if(first) first.dispatchEvent(new Event('input',{bubbles:true}));
       document.dispatchEvent(new Event('stu:reset'));
     }
@@ -995,7 +1008,7 @@ window.STU_SLUG='yizimeng';window.STU_TOKEN='b00e0e1d7ff2c226b472653851bb83ae10f
       [].slice.call(mc.querySelectorAll('.opt')).forEach(function(o){o.classList.remove('correct','wrong');});
       delete mc.dataset.done;
     }
-    [].slice.call(document.querySelectorAll('input.blank, textarea')).forEach(addX);
+    [].slice.call(document.querySelectorAll('.blank, textarea')).forEach(addX);
     [].slice.call(document.querySelectorAll('.mc')).forEach(function(mc){
       if(mc.dataset.clr) return;
       mc.dataset.clr='1';
@@ -1020,7 +1033,7 @@ window.STU_SLUG='yizimeng';window.STU_TOKEN='b00e0e1d7ff2c226b472653851bb83ae10f
       dirty();
     },true);
     function clearInputs(scope){
-      [].slice.call(scope.querySelectorAll('input.blank')).forEach(function(i){
+      [].slice.call(scope.querySelectorAll('.blank')).forEach(function(i){
         i.value=''; i.classList.remove('ok','bad'); delete i.dataset.good;
       });
       [].slice.call(scope.querySelectorAll('textarea')).forEach(function(t){t.value='';});
@@ -1036,7 +1049,7 @@ window.STU_SLUG='yizimeng';window.STU_TOKEN='b00e0e1d7ff2c226b472653851bb83ae10f
       b.style.marginLeft='8px';
       b.addEventListener('click',function(){
         var card=btn.closest('.card'); if(!card) return;
-        clearInputs(card); dirty(card.querySelector('input.blank, textarea'));
+        clearInputs(card); dirty(card.querySelector('.blank, textarea'));
       });
       btn.insertAdjacentElement('afterend',b);
     });
@@ -1056,5 +1069,6 @@ window.STU_SLUG='yizimeng';window.STU_TOKEN='b00e0e1d7ff2c226b472653851bb83ae10f
   else boot();
 })();
 </script>
+<script src="blank-fit.js"></script>
 </body>
 </html>

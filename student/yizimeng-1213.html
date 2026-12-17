@@ -72,6 +72,19 @@ input.blank{
 input.blank:focus{border-bottom-color:var(--rot);background:#fff8e8}
 input.blank.ok{border-bottom-color:#2f8f4e;background:#effaf1;color:#1c6b38}
 input.blank.bad{border-bottom-color:#c0392b;background:#fdf0ee}
+textarea.blank{
+  display:inline-block;vertical-align:baseline;width:auto;max-width:100%;border:none;border-radius:0;
+  background-color:transparent;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.55em - 1.6px), #b9a98d calc(1.55em - 1.6px), #b9a98d 1.55em);
+  background-origin:content-box;background-clip:content-box;
+  font:inherit;font-size:15.5px;color:#1d2f6b;padding:1px 3px;line-height:1.55;
+  resize:none;overflow:hidden;min-height:1.55em;box-sizing:border-box;outline:none;
+}
+textarea.blank:focus{background-color:#fff8e8}
+textarea.blank.ok{background-color:#effaf1;color:#1c6b38}
+textarea.blank.bad{background-color:#fdf0ee}
+textarea.blank.free{display:block;width:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='24'%3E%3Cline x1='0' y1='23.2' x2='10' y2='23.2' stroke='%23b9a98d' stroke-width='1.6' stroke-dasharray='5 4'/%3E%3C/svg%3E");background-repeat:repeat;background-size:10px 1.55em}
+.tabelle td textarea.blank{display:block;width:100%;min-width:0}
 textarea{width:100%;min-height:88px;border:1px solid var(--linie);border-radius:8px;padding:10px;
   font:inherit;font-size:15px;background:#fff;resize:vertical;color:#1d2f6b}
 .btn{
@@ -757,7 +770,7 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   window.checkGroup = function(btn){
     const box = btn.closest('.ex') || btn.closest('section') || document;
     let ok=0,total=0;
-    box.querySelectorAll('input.blank[data-a]').forEach(inp=>{
+    box.querySelectorAll('.blank[data-a]').forEach(inp=>{
       total++;
       const alts = inp.dataset.a.split('|').map(norm);
       const v = norm(inp.value);
@@ -783,16 +796,16 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   });
 
   function update(){
-    const all = [...document.querySelectorAll('input.blank[data-a]')];
+    const all = [...document.querySelectorAll('.blank[data-a]')];
     const done = all.filter(i=>i.dataset.good==='1').length;
     const pct = all.length ? Math.round(done/all.length*100) : 0;
     document.getElementById('fill').style.width = pct+'%';
     document.getElementById('pct').textContent = done+' / '+all.length;
   }
-  document.querySelectorAll('input.blank').forEach(i=>i.addEventListener('input',update));
+  document.querySelectorAll('.blank').forEach(i=>i.addEventListener('input',update));
   update();
 
-  const inputs=[...document.querySelectorAll('input.blank')];
+  const inputs=[...document.querySelectorAll('.blank')];
   inputs.forEach((inp,idx)=>inp.addEventListener('keydown',e=>{
     if(e.key==='Enter'){ e.preventDefault(); const n=inputs[idx+1]; if(n) n.focus(); }
   }));
@@ -932,14 +945,14 @@ document.getElementById('lockbtn').addEventListener('click', function(){
     function paint(scope){}
     function refreshScore(card){
       if(!card) return;
-      var all=[].slice.call(card.querySelectorAll('input.blank[data-a]'));
+      var all=[].slice.call(card.querySelectorAll('.blank[data-a]'));
       var sc=card.querySelector('.score');
       if(!all.length||!sc||!sc.textContent) return;
       var ok=all.filter(function(i){return i.dataset.good==='1';}).length;
       sc.textContent='答对 '+ok+' / '+all.length;
     }
     function dirty(el){
-      var first=el||document.querySelector('input.blank, textarea');
+      var first=el||document.querySelector('.blank, textarea');
       if(first) first.dispatchEvent(new Event('input',{bubbles:true}));
       document.dispatchEvent(new Event('stu:reset'));
     }
@@ -961,7 +974,7 @@ document.getElementById('lockbtn').addEventListener('click', function(){
       [].slice.call(mc.querySelectorAll('.opt')).forEach(function(o){o.classList.remove('correct','wrong');});
       delete mc.dataset.done;
     }
-    [].slice.call(document.querySelectorAll('input.blank, textarea')).forEach(addX);
+    [].slice.call(document.querySelectorAll('.blank, textarea')).forEach(addX);
     [].slice.call(document.querySelectorAll('.mc')).forEach(function(mc){
       if(mc.dataset.clr) return;
       mc.dataset.clr='1';
@@ -986,7 +999,7 @@ document.getElementById('lockbtn').addEventListener('click', function(){
       dirty();
     },true);
     function clearInputs(scope){
-      [].slice.call(scope.querySelectorAll('input.blank')).forEach(function(i){
+      [].slice.call(scope.querySelectorAll('.blank')).forEach(function(i){
         i.value=''; i.classList.remove('ok','bad'); delete i.dataset.good;
       });
       [].slice.call(scope.querySelectorAll('textarea')).forEach(function(t){t.value='';});
@@ -1002,7 +1015,7 @@ document.getElementById('lockbtn').addEventListener('click', function(){
       b.style.marginLeft='8px';
       b.addEventListener('click',function(){
         var card=btn.closest('.card'); if(!card) return;
-        clearInputs(card); dirty(card.querySelector('input.blank, textarea'));
+        clearInputs(card); dirty(card.querySelector('.blank, textarea'));
       });
       btn.insertAdjacentElement('afterend',b);
     });
@@ -1027,5 +1040,6 @@ document.getElementById('lockbtn').addEventListener('click', function(){
 window.STU_SLUG='yizimeng';window.STU_TOKEN='b00e0e1d7ff2c226b472653851bb83ae10fe2780297d5a4e9cf637169141b55b';window.STU_PAGE='yizimeng-1213';
 (function(){ if (window.StuRecord) StuRecord.bindForm(window.STU_PAGE); })();
 </script>
+<script src="blank-fit.js"></script>
 </body>
 </html>

@@ -83,6 +83,19 @@ input.blank.free{width:100%;border-bottom-style:dashed}
 input.blank:focus{border-bottom-color:var(--rot);background:#fff8e8}
 input.blank.ok{border-bottom-color:#2f8f4e;background:#effaf1;color:#1c6b38}
 input.blank.bad{border-bottom-color:#c0392b;background:#fdf0ee}
+textarea.blank{
+  display:inline-block;vertical-align:baseline;width:auto;max-width:100%;border:none;border-radius:0;
+  background-color:transparent;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.55em - 1.6px), #b9a98d calc(1.55em - 1.6px), #b9a98d 1.55em);
+  background-origin:content-box;background-clip:content-box;
+  font:inherit;font-size:15.5px;color:#1d2f6b;padding:1px 3px;line-height:1.55;
+  resize:none;overflow:hidden;min-height:1.55em;box-sizing:border-box;outline:none;
+}
+textarea.blank:focus{background-color:#fff8e8}
+textarea.blank.ok{background-color:#effaf1;color:#1c6b38}
+textarea.blank.bad{background-color:#fdf0ee}
+textarea.blank.free{display:block;width:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='24'%3E%3Cline x1='0' y1='23.2' x2='10' y2='23.2' stroke='%23b9a98d' stroke-width='1.6' stroke-dasharray='5 4'/%3E%3C/svg%3E");background-repeat:repeat;background-size:10px 1.55em}
+.tabelle td textarea.blank{display:block;width:100%;min-width:0}
 textarea{width:100%;min-height:88px;border:1px solid var(--linie);border-radius:8px;padding:10px;
   font:inherit;font-size:15px;background:#fff;resize:vertical;color:#1d2f6b}
 .btn{
@@ -323,9 +336,9 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
 
   <div class="card">
     <h3>C 用课文原句回答<span class="src">口述或写下都行</span></h3>
-    <div class="q"><div class="no">1</div><div class="body">Wo wohnt Anja? <span class="zh">（她在哪儿住？）</span><br><input class="blank free" placeholder="Im Studentenwohnheim in Dresden."></div></div>
-    <div class="q"><div class="no">2</div><div class="body">Wie findet Anja ihr Zimmer? <span class="zh">（14 qm，太小，宿舍太吵）</span><br><input class="blank free" placeholder="Sie findet das Zimmer sehr klein und das Wohnheim zu laut."></div></div>
-    <div class="q"><div class="no">3</div><div class="body">Wie groß ist Anjas Zimmer?<br><input class="blank free" placeholder="14 qm."></div></div>
+    <div class="q"><div class="no">1</div><div class="body">Wo wohnt Anja? <span class="zh">（她在哪儿住？）</span><br><textarea rows="1" class="blank free" placeholder="Im Studentenwohnheim in Dresden."></textarea></div></div>
+    <div class="q"><div class="no">2</div><div class="body">Wie findet Anja ihr Zimmer? <span class="zh">（14 qm，太小，宿舍太吵）</span><br><textarea rows="1" class="blank free" placeholder="Sie findet das Zimmer sehr klein und das Wohnheim zu laut."></textarea></div></div>
+    <div class="q"><div class="no">3</div><div class="body">Wie groß ist Anjas Zimmer?<br><textarea rows="1" class="blank free" placeholder="14 qm."></textarea></div></div>
     <div class="tipp">注意 <b>finden</b> 后面跟第 4 格：Ich finde <b>den</b> Garten zu groß. / Ich finde <b>das</b> Zimmer klein. / Ich finde <b>die</b> Küche schön.</div>
   </div>
 </section>
@@ -358,11 +371,11 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
 
   <div class="card">
     <h3>B 汉译德<span class="src">写完整句，写完对照</span></h3>
-    <div class="q"><div class="no">1</div><div class="body">我住在南昌。<br><input class="blank free"></div></div>
-    <div class="q"><div class="no">2</div><div class="body">我们住在乡下。<br><input class="blank free"></div></div>
-    <div class="q"><div class="no">3</div><div class="body">我们有一栋带花园的房子。<br><input class="blank free"></div></div>
-    <div class="q"><div class="no">4</div><div class="body">我的公寓很小，但是很舒适。<br><input class="blank free"></div></div>
-    <div class="q"><div class="no">5</div><div class="body">我们的房子在歌德大街（Goethestraße）。<br><input class="blank free"></div></div>
+    <div class="q"><div class="no">1</div><div class="body">我住在南昌。<br><textarea rows="1" class="blank free"></textarea></div></div>
+    <div class="q"><div class="no">2</div><div class="body">我们住在乡下。<br><textarea rows="1" class="blank free"></textarea></div></div>
+    <div class="q"><div class="no">3</div><div class="body">我们有一栋带花园的房子。<br><textarea rows="1" class="blank free"></textarea></div></div>
+    <div class="q"><div class="no">4</div><div class="body">我的公寓很小，但是很舒适。<br><textarea rows="1" class="blank free"></textarea></div></div>
+    <div class="q"><div class="no">5</div><div class="body">我们的房子在歌德大街（Goethestraße）。<br><textarea rows="1" class="blank free"></textarea></div></div>
     <details class="sol"><summary>参考答案</summary><div class="inner">
       <ol>
         <li>Ich wohne in Nanchang.</li>
@@ -482,10 +495,10 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   <div class="card">
     <h3>D 用 hast du …? 问，用 ja / nein 答</h3>
     <p class="lead">照着第 3 题 b 的样子：Hast du einen Keller? — Nein, ich habe keinen Keller.</p>
-    <div class="q"><div class="no">1</div><div class="body">Balkon（有）<br><input class="blank free" placeholder="Hast du einen Balkon? — Ja, ich habe einen Balkon."></div></div>
-    <div class="q"><div class="no">2</div><div class="body">Arbeitszimmer（没有）<br><input class="blank free" placeholder="Hast du ein Arbeitszimmer? — Nein, ich habe kein Arbeitszimmer."></div></div>
-    <div class="q"><div class="no">3</div><div class="body">Garten（有）<br><input class="blank free" placeholder="Hast du einen Garten? — Ja, ich habe einen Garten."></div></div>
-    <div class="q"><div class="no">4</div><div class="body">Küche（有）<br><input class="blank free" placeholder="Hast du eine Küche? — Ja, ich habe eine Küche."></div></div>
+    <div class="q"><div class="no">1</div><div class="body">Balkon（有）<br><textarea rows="1" class="blank free" placeholder="Hast du einen Balkon? — Ja, ich habe einen Balkon."></textarea></div></div>
+    <div class="q"><div class="no">2</div><div class="body">Arbeitszimmer（没有）<br><textarea rows="1" class="blank free" placeholder="Hast du ein Arbeitszimmer? — Nein, ich habe kein Arbeitszimmer."></textarea></div></div>
+    <div class="q"><div class="no">3</div><div class="body">Garten（有）<br><textarea rows="1" class="blank free" placeholder="Hast du einen Garten? — Ja, ich habe einen Garten."></textarea></div></div>
+    <div class="q"><div class="no">4</div><div class="body">Küche（有）<br><textarea rows="1" class="blank free" placeholder="Hast du eine Küche? — Ja, ich habe eine Küche."></textarea></div></div>
     <details class="sol"><summary>参考答案</summary><div class="inner">
       <ol>
         <li>Hast du einen Balkon? — Ja, ich habe einen Balkon.</li>
@@ -558,11 +571,11 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   <div class="card">
     <h3>C 77 页蓝色框：把词排成句</h3>
     <p class="lead">词块给你，句子自己排。注意动词第二位。</p>
-    <div class="q"><div class="no">1</div><div class="body">deine Wohnung / ich / finden / sehr schön<br><input class="blank free"></div></div>
-    <div class="q"><div class="no">2</div><div class="body">unser Haus / alt / sein<br><input class="blank free"></div></div>
-    <div class="q"><div class="no">3</div><div class="body">wo / eure Toilette / sein<br><input class="blank free"></div></div>
-    <div class="q"><div class="no">4</div><div class="body">ihr Wohnzimmer / haben / kein Balkon<br><input class="blank free"></div></div>
-    <div class="q"><div class="no">5</div><div class="body">die Kinderzimmer / chaotisch / sein<br><input class="blank free"></div></div>
+    <div class="q"><div class="no">1</div><div class="body">deine Wohnung / ich / finden / sehr schön<br><textarea rows="1" class="blank free"></textarea></div></div>
+    <div class="q"><div class="no">2</div><div class="body">unser Haus / alt / sein<br><textarea rows="1" class="blank free"></textarea></div></div>
+    <div class="q"><div class="no">3</div><div class="body">wo / eure Toilette / sein<br><textarea rows="1" class="blank free"></textarea></div></div>
+    <div class="q"><div class="no">4</div><div class="body">ihr Wohnzimmer / haben / kein Balkon<br><textarea rows="1" class="blank free"></textarea></div></div>
+    <div class="q"><div class="no">5</div><div class="body">die Kinderzimmer / chaotisch / sein<br><textarea rows="1" class="blank free"></textarea></div></div>
     <details class="sol"><summary>参考答案</summary><div class="inner">
       <ol>
         <li>Ich finde deine Wohnung sehr schön.</li>
@@ -788,7 +801,7 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   window.checkGroup = function(btn){
     const box = btn.closest('.ex') || btn.closest('.card') || document;
     let ok=0,total=0;
-    box.querySelectorAll('input.blank[data-a]').forEach(inp=>{
+    box.querySelectorAll('.blank[data-a]').forEach(inp=>{
       total++;
       const alts = inp.dataset.a.split('|').map(norm);
       const v = norm(inp.value);
@@ -819,7 +832,7 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
 
   const KEY='liaoxin-a1-20261211';
   function update(){
-    const all = [...document.querySelectorAll('input.blank[data-a]')];
+    const all = [...document.querySelectorAll('.blank[data-a]')];
     const done = all.filter(i=>i.dataset.good==='1').length;
     const pct = all.length ? Math.round(done/all.length*100) : 0;
     document.getElementById('fill').style.width = pct+'%';
@@ -827,7 +840,7 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   }
 
   // 保存与恢复
-  const fields=[...document.querySelectorAll('input.blank, textarea')];
+  const fields=[...document.querySelectorAll('.blank, textarea')];
   let store={};
   try{ store = JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ store={}; }
   fields.forEach((f,i)=>{
@@ -840,7 +853,7 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   });
   update();
 
-  const inputs=[...document.querySelectorAll('input.blank')];
+  const inputs=[...document.querySelectorAll('.blank')];
   inputs.forEach((inp,idx)=>inp.addEventListener('keydown',e=>{
     if(e.key==='Enter'){ e.preventDefault(); const n=inputs[idx+1]; if(n) n.focus(); }
   }));
@@ -848,7 +861,7 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
   /* ── 单题清空 ──────────────────────────────────────── */
   function refreshScore(card){
     if(!card) return;
-    const all=[...card.querySelectorAll('input.blank[data-a]')];
+    const all=[...card.querySelectorAll('.blank[data-a]')];
     const sc=card.querySelector('.score');
     if(!all.length || !sc || !sc.textContent) return;
     const ok=all.filter(i=>i.dataset.good==='1').length;
@@ -862,7 +875,7 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
     el.dispatchEvent(new Event('input',{bubbles:true}));
     update();
   }
-  document.querySelectorAll('input.blank, textarea').forEach(el=>{
+  document.querySelectorAll('.blank, textarea').forEach(el=>{
     if(el.dataset.clr) return;
     el.dataset.clr='1';
     const b=document.createElement('button');
@@ -889,13 +902,13 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
     mc.appendChild(b);
   });
   function markDirty(){
-    const first=document.querySelector('input.blank, textarea');
+    const first=document.querySelector('.blank, textarea');
     if(first) first.dispatchEvent(new Event('input',{bubbles:true}));
   }
 
   /* ── 重做 / 清空 ───────────────────────────────────── */
   function clearInputs(scope){
-    scope.querySelectorAll('input.blank').forEach(i=>{
+    scope.querySelectorAll('.blank').forEach(i=>{
       i.value=''; i.classList.remove('ok','bad'); delete i.dataset.good;
     });
     scope.querySelectorAll('textarea').forEach(t=>{ t.value=''; });
@@ -907,7 +920,7 @@ body.locked header.hero,body.locked nav.top,body.locked main,body.locked .progre
     scope.querySelectorAll('details.sol').forEach(d=>{ d.open=false; });
   }
   function notify(scope){
-    const first = scope.querySelector('input.blank, textarea');
+    const first = scope.querySelector('.blank, textarea');
     if(first) first.dispatchEvent(new Event('input',{bubbles:true}));
     document.dispatchEvent(new Event('stu:reset'));
     update();
@@ -1053,5 +1066,6 @@ document.getElementById('lockbtn').addEventListener('click', function(){
 window.STU_SLUG='liaoxin';window.STU_TOKEN='fc1e4ec93c5818727b0ebdcabe7d7ae673ccbd78690a624767780e87f23586f4';window.STU_PAGE='liaoxin-1211';
 (function(){ if (window.StuRecord) StuRecord.bindForm(window.STU_PAGE); })();
 </script>
+<script src="blank-fit.js"></script>
 </body>
 </html>
