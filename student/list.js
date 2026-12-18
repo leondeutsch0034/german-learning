@@ -4,8 +4,8 @@ window.STUDENT_LINKS = [
     "slug": "liaoxin",
     "name": "廖同学",
     "level": "A1",
-    "tagline": "第四单元 Menschen und Häuser · 物主冠词 · 第 4 格",
-    "updated": "2026-12-11"
+    "tagline": "第四单元收尾 · 家具与复合词 · WG · 搬家邮件 · 形容词词尾",
+    "updated": "2026-12-18"
   },
   {
     "slug": "yizimeng",
