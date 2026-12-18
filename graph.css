@@ -1,0 +1,33 @@
+body{background:radial-gradient(ellipse at 48% 45%,#1c3937,#102423 68%,#0d201f)}
+#search-bar{top:18px;width:min(430px,92vw);align-items:center}
+#search-input{width:100%;max-width:none;min-width:0;background:#233f3bf5;border:1px solid #93b9a956;border-radius:18px;font-size:15px;padding:14px 42px 14px 18px;color:#f0eadc;box-shadow:0 6px 24px #0002}
+#search-input::placeholder{color:#b6c9bf}
+#search-input:focus{border-color:#e7c29e;box-shadow:0 0 0 3px #e7c29e22}
+#search-clear{position:absolute;right:6px;width:36px;height:36px;color:#edc39d}
+#hint{top:78px;color:#bbd0c5;font-size:.77rem;white-space:normal;width:min(92vw,720px);line-height:1.65;text-shadow:0 1px 4px #102423}
+#legend,#lvkey,#node-card{background:#203c38e8;border:1px solid #bad2c32b;border-radius:18px;padding:16px;backdrop-filter:blur(12px);box-shadow:0 8px 30px #0002}
+#legend .lg,#lvkey .lv,#lvkey .lv b{font-size:.76rem}
+#legend .lg .l,#lvkey .lv,#node-card .nc-rel{color:#d0dfd4}
+#lvkey .lv b,#node-card .nc-rel b{color:#efc298}
+#node-card{width:390px;padding:22px;max-height:65dvh;overflow:auto;bottom:clamp(24px,7vh,80px)}
+#node-card .nc-title{color:#f2e9d7;line-height:1.5}
+#node-card .nc-close{color:#dcdfd4;padding:6px}
+#node-card .nc-rel,#node-card .nc-sub{font-size:.88rem}
+#node-card .nc-sub{background:#34574e;color:#dfebde;border-color:#9dbfaa55}
+#node-card .nc-go{background:#edc49e;color:#223733;box-shadow:none}
+@media(max-width:760px),(max-height:600px){
+ #legend,#lvkey{padding:7px;gap:6px;background:#152e29c9;backdrop-filter:none}
+ #legend .lg,#lvkey .lv,#lvkey .lv b{font-size:.63rem;gap:4px}
+ #hint{font-size:.68rem;top:67px}
+ #search-bar{top:10px}#search-input{font-size:16px;padding:12px 32px 12px 12px}
+ #lvkey{top:auto;bottom:74px;transform:none}
+ #node-card{bottom:72px;padding:16px;max-height:55dvh}
+}
+@media(max-width:760px) and (min-height:620px){
+ #legend,#lvkey{left:50%;right:auto;top:auto;transform:translateX(-50%);width:max-content;max-width:96vw;flex-direction:row;justify-content:center;flex-wrap:wrap;gap:5px 10px;background:#142e2be6;border-radius:12px}
+ #legend{bottom:114px}
+ #legend .lg{margin:0!important}
+ #legend .lg .d{width:7px;height:7px}
+ #lvkey{bottom:76px}
+ #search-input::placeholder{font-size:13px}
+}
