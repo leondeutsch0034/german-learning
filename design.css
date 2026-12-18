@@ -1,0 +1,99 @@
+:root{--paper:#f7f6f1;--ink:#122c43;--gold:#f4cb79;--line:#ffffff25;--ui:system-ui,"PingFang SC",sans-serif}
+html body,body #page-index,body .page.hub-page{background:#0c2033!important;font-family:var(--ui)}
+#page-index .ib-beams{display:none}
+body #page-index,body .page.hub-page{background:radial-gradient(ellipse 75% 510px at 78% 0,#214660,transparent),#0c2033!important}
+#page-index .hero{animation:none;opacity:1;padding:38px 18px 16px}
+#page-index .hero h1,.hub-page .a1hub-hero h1{font:600 clamp(2rem,4.6vw,3.65rem)/1.12 Georgia,serif;letter-spacing:-.04em;background:none!important;color:#fff9ea!important;-webkit-text-fill-color:currentColor!important;animation:none;text-shadow:none}
+#page-index .hero-brand-cn{color:var(--gold);font-size:.94rem}
+#page-index .hero-flag{box-shadow:none}
+#page-index #news-feature,#page-index #news-rot,#page-index .hero-links{max-width:100%;width:100%}
+#page-index #news-feature{margin:26px auto 16px;padding:0}
+#news-feature .nf-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px;text-align:left}
+#news-feature .nf-title{color:#fff;font-size:1.22rem;letter-spacing:.02em}
+#news-feature .nf-title em,#news-feature .nf-lede b{color:var(--gold)}
+#news-feature .nf-lede{margin:0;color:#b6c9da}
+#news-feature #news-rot .nr-card{background:var(--paper);border:0;padding:0;overflow:hidden;border-radius:18px;box-shadow:0 14px 36px #04101d33;gap:0;text-align:left}
+#news-feature #news-rot .nr-photo{width:36%;flex:0 0 36%;height:auto;min-height:270px;border-radius:0;position:relative}
+#news-feature .nr-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#news-feature #news-rot .nr-main{padding:clamp(18px,3vw,36px);min-width:0}
+#news-feature #news-rot .nr-hook{color:var(--ink);font-size:clamp(1.35rem,2.3vw,1.85rem);line-height:1.35;text-shadow:none}
+#news-feature #news-rot :is(.nr-sub,#nr-meta){color:#506477}
+#news-feature #news-rot .nr-de{font:italic 1.07rem/1.5 Georgia,serif;color:#875221}
+#news-feature #news-rot .nr-meta{border-color:#d3dce0;flex-wrap:wrap;gap:10px}
+#news-feature #news-rot .nr-dots i{background:#c4ced3}
+#news-feature #news-rot .nr-dots i.on{background:#b07929}
+#news-feature #news-rot :is(.nr-start,.nr-shot){background:var(--ink);color:white;box-shadow:none;border:1px solid var(--ink);border-radius:9px;padding:10px 14px}
+#news-feature #news-rot .nr-shot{color:var(--ink);background:transparent}
+#page-index .hero-btn,.hub-page .a1hub-path{background:#ffffff08;border:1px solid var(--line);border-radius:10px;color:#f1e6ce;box-shadow:none}
+#page-index .sec-title{margin-top:18px;color:#fff}
+#page-index .card,.hub-page .a1hub-card{background:#163149!important;border:1px solid #ffffff20!important;border-radius:15px;box-shadow:none!important;padding:22px;animation:none;opacity:1;transition:background .2s,transform .2s}
+#page-index .card::after,.hub-page .a1hub-card::after{display:none}
+#page-index .card:hover,.hub-page .a1hub-card:hover,#page-index .hero-btn:hover{background:#20445f!important;transform:translateY(-3px);border-color:#edcd8c99!important}
+#page-index .card p,.hub-page .a1hub-desc{font-size:.87rem;color:#d2dee7;line-height:1.7}
+#page-index .card .card-sub-de,.hub-page .a1hub-tip{color:#a9c1d3;font-size:.79rem}
+#page-index .card h2,.hub-page .a1hub-titles h3{font-size:1.16rem;line-height:1.4}
+.hub-page .a1hub-hero{padding:38px 12px 24px}
+.hub-page .a1hub-sub{line-height:1.8;color:#c4d4e3}
+.hub-page .a1hub-grid{gap:16px}
+body .page:has(>header):has(.section){background:#f3f5f6!important}
+body .page>header,body .page>#score-bar{background:linear-gradient(115deg,#112c44,#214c63)!important;color:white!important;border-radius:14px!important;box-shadow:none!important}
+body .page>header h1{color:#fff9ed!important;text-shadow:none;line-height:1.4}
+body .page>#score-bar{background:#20445c!important}
+body .page>.section{border:1px solid #dee5ea!important;border-radius:14px!important;box-shadow:0 4px 16px #16324908!important}
+body .page .audio-card{background:#edf4f5!important;border:1px solid #ccdee1!important;box-shadow:none!important}
+body .page .audio-title{color:#174662!important}
+body .page .sec-badge{background:#1c5366!important;color:white!important}
+#float-nav .float-btn{border-radius:14px;box-shadow:0 4px 12px #07142425}
+body :focus-visible{outline:3px solid #e6a441;outline-offset:3px}
+@media(max-width:700px){
+ #page-index .hero{padding:26px 4px 12px}
+ #page-index .hero h1{font-size:8vw}
+ #news-feature .nf-head{gap:5px}
+ #news-feature #news-rot .nr-card{flex-direction:column}
+ #news-feature #news-rot .nr-photo{width:100%;flex:none;min-height:180px}
+ #page-index .hero-links{grid-template-columns:1fr;gap:6px}
+ #page-index .card,.hub-page .a1hub-card{padding:16px}
+}
+#page-index #news-feature .nf-head{max-width:none;width:100%;margin-inline:0;padding-inline:0}
+
+/* 松林暮色 */
+:root{--ink:#233f39;--gold:#e9c29c;--paper:#294641}
+html body{background:#182f2e!important}
+body #page-index,body .page.hub-page{
+ background:radial-gradient(ellipse 75% 560px at 94% 0%,#a8805640,transparent),radial-gradient(ellipse 70% 580px at 15% 0%,#456b6066,transparent),#192f2e!important}
+#page-index .hero{padding-top:clamp(34px,5vw,68px)}
+#page-index .hero h1,.hub-page .a1hub-hero h1{font-family:Georgia,"Songti SC",serif;font-weight:400;letter-spacing:-.035em;color:#eee6d4!important}
+#page-index .hero-brand-cn{font-weight:400;letter-spacing:.34em;margin-top:12px}
+#page-index .hero-flag{opacity:.68;height:3px;width:54px}
+#page-index #news-feature{margin-top:36px}
+#news-feature .nf-title,#page-index .sec-title .sec-zh{color:#e9e4d6;font-weight:550}
+#news-feature .nf-lede,#news-feature .nf-lede b{color:#b6c9be}
+#news-feature #news-rot .nr-card{background:#304b45;border-radius:26px;box-shadow:0 12px 34px #10231e24;border:1px solid #d1e5cf16}
+#news-feature #news-rot .nr-photo img{filter:saturate(.8) brightness(.92)}
+#news-feature #news-rot .nr-hook{color:#f1eada;font-weight:600;line-height:1.48}
+#news-feature #news-rot :is(.nr-sub,#nr-meta){color:#c3d1c8}
+#news-feature #news-rot .nr-de{color:#edc7a5}
+#news-feature #news-rot .nr-meta{border-color:#ffffff20}
+#news-feature #news-rot .nr-dots i{background:#90a89c}
+#news-feature #news-rot .nr-dots i.on{background:#edbd95}
+#news-feature #news-rot :is(.nr-start,.nr-shot){background:#eac1a0;color:#302e24;border:1px solid transparent;border-radius:30px}
+#news-feature #news-rot .nr-shot{background:transparent;border-color:#aec3b6;color:#e1e9da}
+#page-index .hero-links{gap:14px;margin-top:20px}
+#page-index .hero-btn,.hub-page .a1hub-path{border-radius:22px;background:#ffffff05;border-color:#d0e5cf30;color:#d3e0d4;font-weight:500}
+#page-index .grid,.hub-page .a1hub-grid{gap:20px}
+#page-index .card,.hub-page .a1hub-card{background:#263f3c!important;border:1px solid #c6dbc113!important;border-radius:22px;padding:clamp(17px,2vw,26px)}
+#page-index .card:hover,.hub-page .a1hub-card:hover,#page-index .hero-btn:hover{background:#324e47!important;transform:translateY(-2px);border-color:#a9cab559!important}
+#page-index .card h2,.hub-page .a1hub-titles h3{color:#efe8da;font-weight:600}
+#page-index .card p,.hub-page .a1hub-desc,.hub-page .a1hub-sub{color:#c8d5cc;line-height:1.82}
+#page-index .card .card-sub-de,.hub-page .a1hub-tip,#page-index .card-count{color:#a8beb3}
+#page-index .card .tag,.hub-page .a1hub-tag,#page-index .card-icon-wrap,.hub-page .a1hub-icon{background:#bad4be15!important;color:#d7dfc6!important;border-color:transparent!important}
+#page-index .card-icon-lv,.hub-page .a1hub-skill,.hub-page .a1hub-go{color:#edc4a0!important}
+#page-index .res-band{background:#24413e;border-color:#aec8b433}
+body .page:has(>header):has(.section){background:#e0e6de!important}
+body .page>header,body .page>#score-bar{background:#304e47!important;border-radius:20px!important}
+body .page>#score-bar{background:#425f56!important}
+body .page:has(>header)>.section{background:#f3f1e9!important;border-color:#d2dccf!important;border-radius:20px!important}
+body .page .audio-card{background:#e3ebe1!important;border-color:#cddbcf!important}
+body .page .audio-title{color:#315349!important}
+body .page .sec-badge{background:#45675b!important}
+@media(max-width:700px){#page-index .hero-links,#page-index .grid,.hub-page .a1hub-grid{gap:12px}}
