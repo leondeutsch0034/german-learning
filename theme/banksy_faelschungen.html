@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>近千件 Banksy 疑似假画：谁在卖？ | Leon 德语</title>
+<meta name="description" content="十二月的一个下午，林夏在柏林一家小画廊的橱窗里看到一张「Banksy」喷画：彩色喷漆的小人，右下角有铅笔签名，标价 4,800 欧。店员说，限量编号，证书齐全。她有点心动，拍了张照发给 Felix——半小时后，手机亮了：先别买，查一下那个签名。">
+<meta property="og:title" content="近千件 Banksy 疑似假画：谁在卖？">
+<meta property="og:description" content="一项国际调查在 25 国 136 家画廊和拍卖行查看了 1,061 件 Banksy 作品，至少 983 件疑似赝品。签名、尺寸、喷线、证书，哪里露了馅？">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://leonsdeutschzentrum.com/images/og/t-banksy_faelschungen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://leonsdeutschzentrum.com/theme/banksy_faelschungen.html">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --bg:#0a1428; --card:#0f1e3a; --gold:#f6d365; --gold-dim:#b8860b; --gold-light:#fde68a;
+          --text:#e2e8f0; --dim:#94a3b8; --muted:#64748b; --blue:#60a5fa; }
+  body { font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
+         background:var(--bg); color:var(--text); line-height:1.8;
+         background-image:radial-gradient(circle at 20% 0%,rgba(246,211,101,.06),transparent 45%),
+                          radial-gradient(circle at 85% 15%,rgba(96,165,250,.06),transparent 40%); }
+  .topbar { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(10,20,40,0.92);
+            backdrop-filter:blur(12px); border-bottom:1px solid rgba(246,211,101,0.12);
+            padding:10px 18px; display:flex; align-items:center; justify-content:space-between; font-size:0.85rem; }
+  .topbar .logo { color:var(--gold); font-weight:700; text-decoration:none; }
+  .topbar .logo span { color:var(--dim); font-weight:400; }
+  .page { max-width:760px; margin:0 auto; padding:0 20px 56px; }
+
+  .cover { margin:0 -20px 0; padding:104px 24px 44px; text-align:center;
+           background:linear-gradient(165deg,#16304f 0%,#0f1e3a 45%,#0a1428 100%);
+           border-bottom:1px solid rgba(246,211,101,.14); }
+  .cover .badge { display:inline-block; background:var(--gold); color:var(--bg); padding:5px 16px;
+                  border-radius:14px; font-size:0.76rem; font-weight:800; letter-spacing:.05em; margin-bottom:16px; }
+  .cover h1 { font-size:clamp(1.9rem,5.4vw,2.9rem); font-weight:900; color:#fff; line-height:1.18; margin-bottom:12px; }
+  .cover .sub { color:var(--gold-light); font-size:0.98rem; }
+  .cover .lead { color:var(--dim); font-size:0.9rem; margin-top:14px; max-width:560px; margin-left:auto; margin-right:auto; }
+
+  .act { margin:52px 0; }
+  .act-h { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  .act-n { flex:0 0 auto; width:34px; height:34px; border-radius:50%; background:var(--gold); color:var(--bg);
+           font-weight:900; display:flex; align-items:center; justify-content:center; font-size:0.95rem; }
+  .act-h h2 { font-size:1.24rem; font-weight:800; color:var(--gold); }
+  .act-h .from { margin-left:auto; font-size:0.74rem; color:var(--muted); }
+  .act-lead { color:var(--dim); font-size:0.92rem; margin-bottom:16px; }
+
+  .dlg { background:var(--card); border:1px solid rgba(246,211,101,.12); border-radius:14px; padding:20px; }
+  .dlg .who { font-size:0.78rem; font-weight:800; color:var(--gold); margin-bottom:6px; }
+  .dlg .de { font-size:0.95rem; color:#bfdbfe; line-height:1.85; }
+  .dlg .zh { font-size:0.82rem; color:var(--dim); margin-top:4px; }
+  .dlg .line + .line { margin-top:18px; padding-top:18px; border-top:1px dashed rgba(148,163,184,.22); }
+
+  /* 故事里的示意小图（可选 hook_figure；手势/动作类主题用） */
+  .fig { background:var(--card); border:1px solid rgba(246,211,101,.12); border-radius:14px;
+         padding:18px 20px 14px; margin-top:22px; }
+  .fig svg { display:block; width:100%; height:auto; }
+  .fig .cap { font-size:0.82rem; color:var(--dim); margin-top:12px; line-height:1.75; }
+  .fig .cap b { color:var(--gold-light); }
+  @media (max-width:560px) { .fig { padding:14px 8px 12px; } }
+
+  .quiz { background:rgba(246,211,101,.05); border:1px solid rgba(246,211,101,.22);
+          border-radius:14px; padding:20px; margin-top:22px; }
+  .quiz .q { font-weight:700; color:var(--gold-light); margin-bottom:12px; font-size:0.95rem; }
+  .quiz button { display:block; width:100%; text-align:left; background:rgba(15,30,58,.9); color:var(--text);
+                 border:1px solid rgba(148,163,184,.25); border-radius:10px; padding:12px 16px;
+                 font-size:0.9rem; font-family:inherit; cursor:pointer; margin-bottom:9px; transition:.18s; }
+  .quiz button:hover { border-color:var(--gold); }
+  .quiz button.ok { background:rgba(34,197,94,.14); border-color:#22c55e; color:#bbf7d0; }
+  .quiz button.no { background:rgba(239,68,68,.12); border-color:#ef4444; color:#fecaca; }
+  .quiz .exp { display:none; font-size:0.86rem; color:var(--gold-light); background:rgba(10,20,40,.6);
+               border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:12px 16px; margin-top:12px; }
+
+  .fact { background:var(--card); border:1px solid rgba(246,211,101,.12); border-radius:14px;
+          padding:22px; margin-bottom:14px; }
+  .fact h3 { font-size:1.04rem; color:var(--gold); margin-bottom:8px; }
+  .fact p { font-size:0.92rem; margin-bottom:10px; }
+  .fact .fun { background:rgba(246,211,101,.06); border-left:3px solid var(--gold);
+               border-radius:0 8px 8px 0; padding:10px 16px; font-size:0.85rem; color:var(--gold-light); }
+
+  table.pairs { width:100%; border-collapse:collapse; background:var(--card);
+                border:1px solid rgba(246,211,101,.12); border-radius:14px; overflow:hidden; }
+  table.pairs th { background:rgba(246,211,101,.09); color:var(--gold); font-size:0.8rem;
+                   font-weight:800; padding:12px 14px; text-align:left; }
+  table.pairs td { padding:13px 14px; font-size:0.87rem; border-top:1px solid rgba(148,163,184,.14);
+                   vertical-align:top; }
+  table.pairs td.say { color:#fde68a; }
+  table.pairs td.write { color:#93c5fd; }
+  table.pairs td.zh { color:var(--dim); font-size:0.8rem; }
+
+  .gram { background:rgba(59,130,246,.07); border-left:3px solid rgba(96,165,250,.55);
+          border-radius:0 12px 12px 0; padding:18px 20px; margin-top:16px; }
+  .gram h3 { font-size:0.98rem; color:var(--blue); margin-bottom:8px; }
+  .gram p { font-size:0.88rem; color:rgba(191,219,254,.92); }
+  .gram .fun { font-size:0.84rem; color:var(--gold-light); margin-top:10px; }
+
+  .refs { display:grid; gap:12px; }
+  .ref { display:block; text-decoration:none; background:var(--card); border:1px solid rgba(246,211,101,.16);
+         border-radius:14px; padding:18px 20px; transition:.2s; }
+  .ref:hover { border-color:rgba(246,211,101,.5); transform:translateY(-2px); }
+  .ref .kind { font-size:0.72rem; font-weight:800; letter-spacing:.05em; color:var(--muted); }
+  .ref .t { font-size:1.02rem; font-weight:700; color:var(--text); margin:5px 0 4px; }
+  .ref .note { font-size:0.8rem; color:var(--dim); }
+  .ref .go { font-size:0.8rem; color:var(--gold-dim); margin-top:8px; }
+
+  /* ── 日常怎么说（主题包带来的 ECHT 对照）── */
+  .echt-teaser { display:grid; gap:12px; }
+  .et-card { background:var(--card); border:1px solid rgba(246,211,101,.12); border-radius:14px; padding:18px 20px; }
+  .et-cat { font-size:0.74rem; font-weight:800; letter-spacing:.06em; color:var(--gold); margin-bottom:10px; }
+  .et-row { display:flex; gap:10px; align-items:baseline; margin-bottom:8px; }
+  .et-tag { flex:0 0 auto; font-size:0.72rem; font-weight:800; border-radius:6px; padding:2px 9px; white-space:nowrap; }
+  .et-tag.book { background:rgba(148,163,184,.16); color:#cbd5e1; }
+  .et-tag.real { background:rgba(34,197,94,.16); color:#86efac; }
+  .et-txt { font-size:0.92rem; line-height:1.7; }
+  .et-txt.book { color:#cbd5e1; }
+  .et-txt.real { color:#eafff2; }
+  .et-note { font-size:0.83rem; color:var(--dim); margin-top:4px; }
+  .et-note b { color:var(--gold-light); }
+  .et-more { display:inline-block; margin-top:2px; font-size:0.84rem; color:var(--gold-dim); text-decoration:none; }
+  .et-more:hover { color:var(--gold); }
+
+  .soft-cta { background:linear-gradient(135deg,rgba(246,211,101,0.08),rgba(184,134,11,0.05));
+              border:1px solid rgba(246,211,101,0.22); border-radius:14px; padding:28px;
+              margin:44px 0; text-align:center; }
+  .soft-cta h3 { color:var(--gold); font-size:1.1rem; margin-bottom:6px; }
+  .soft-cta p { color:var(--dim); font-size:0.9rem; margin-bottom:16px; }
+  .soft-cta a.cta-btn { display:inline-block; background:linear-gradient(135deg,var(--gold-dim),var(--gold));
+                        color:var(--bg); font-weight:700; padding:11px 30px; border-radius:24px;
+                        text-decoration:none; font-size:0.92rem; transition:.2s; }
+  .soft-cta a.cta-btn:hover { opacity:.9; transform:translateY(-2px); box-shadow:0 4px 20px rgba(246,211,101,.3); }
+  .footer { text-align:center; padding:32px 0 20px; border-top:1px solid rgba(246,211,101,0.1); }
+  .footer p { color:var(--muted); font-size:0.78rem; }
+  .footer a { color:var(--gold-dim); text-decoration:none; }
+
+  @media (max-width:600px) {
+    .page { padding:0 14px 40px; }
+    .cover { padding:92px 18px 34px; }
+    .act { margin:40px 0; }
+    table.pairs th, table.pairs td { padding:10px 10px; font-size:0.8rem; }
+    table.pairs th:nth-child(1), table.pairs td:nth-child(1) { display:none; }
+    .et-row { flex-wrap:wrap; gap:6px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a href="https://leonsdeutschzentrum.com/" class="logo">Leon <span>德语学习中心</span></a>
+  <a href="https://leonsdeutschzentrum.com/k-list.html" class="logo" style="font-weight:400;font-size:.8rem">专栏目录 →</a>
+</div>
+<div class="page">
+
+<div class="cover">
+  <div class="badge">🎨 Banksy · 艺术赝品 · 街头艺术</div>
+  <h1>🎨 近千件 Banksy<br>可能是假画</h1>
+  <p class="sub">25 国 136 家画廊在卖 · 而他从不签名</p>
+  <p class="lead">十二月的一个下午，林夏在柏林一家小画廊的橱窗里看到一张「Banksy」喷画：彩色喷漆的小人，右下角有铅笔签名，标价 4,800 欧。店员说，限量编号，证书齐全。她有点心动，拍了张照发给 Felix——半小时后，手机亮了：先别买，查一下那个签名。</p>
+</div>
+
+<!-- ═══ 第一幕 · 故事 ═══ -->
+<div class="act">
+  <div class="act-h"><div class="act-n">1</div><h2>先看故事</h2>
+    <span class="from">林夏在德国 · 本期新写</span></div>
+  <p class="act-lead">柏林一家小画廊的橱窗里，挂着一张 Banksy 的喷画：彩色的小人，右下角有铅笔签名，标价 4,800 欧。店员说，限量编号，证书也有。林夏拍了张照发给 Felix。半小时后，手机亮了。</p>
+  <div class="dlg">
+    <div class="who" style="color:var(--gold-light);font-size:.95rem;margin-bottom:14px">🎨 橱窗里的「限量版」</div>
+    <div class="line">
+      <div class="who">Felix</div>
+      <div class="de">Banksy? Steht eine Signatur drauf?</div>
+      <div class="zh">Banksy 的？上面有签名吗？</div>
+    </div>
+    <div class="line">
+      <div class="who">林夏</div>
+      <div class="de">Ja, unten rechts. Und eine Nummer: 12 von 150.</div>
+      <div class="zh">有，在右下角。还有一个编号：150 张里的第 12 张。</div>
+    </div>
+    <div class="line">
+      <div class="who">Felix</div>
+      <div class="de">Das ist komisch. Banksy unterschreibt seine Werke nie.</div>
+      <div class="zh">这就奇怪了。Banksy 从不给自己的作品签名。</div>
+    </div>
+    <div class="line">
+      <div class="who">林夏</div>
+      <div class="de">Wirklich? Die Verkäuferin sagt, das Zertifikat ist dabei.</div>
+      <div class="zh">真的吗？店员说，证书也在。</div>
+    </div>
+    <div class="line">
+      <div class="who">Felix</div>
+      <div class="de">Ein Zertifikat kann man auch fälschen. Lass es lieber.</div>
+      <div class="zh">证书也能伪造。你还是别买了。</div>
+    </div>
+    <div class="line">
+      <div class="who">林夏</div>
+      <div class="de">Und wie erkennt man, ob es echt ist?</div>
+      <div class="zh">那怎么认得出是不是真的？</div>
+    </div>
+    <div class="line">
+      <div class="who">Felix</div>
+      <div class="de">Fachleute schauen auf die Größe, die Nummer und die Linien. Bei diesem Bild stimmt vieles nicht.</div>
+      <div class="zh">专家会看尺寸、编号和线条。这幅画好多地方都对不上。</div>
+    </div>
+    <div class="line">
+      <div class="who">林夏</div>
+      <div class="de">Und die Galerie? Die sieht so seriös aus.</div>
+      <div class="zh">那画廊呢？看起来很正规。</div>
+    </div>
+    <div class="line">
+      <div class="who">Felix</div>
+      <div class="de">Laut einer neuen Untersuchung haben auch Galerien in 25 Ländern Fälschungen verkauft.</div>
+      <div class="zh">据一项新调查，25 个国家的画廊都卖过赝品。</div>
+    </div>
+    <div class="line">
+      <div class="who">林夏</div>
+      <div class="de">Dann lass ich das Bild lieber hängen.</div>
+      <div class="zh">那我还是让它挂着吧。</div>
+    </div>
+  </div>
+  <div class="quiz">
+    <div class="q">Felix 为什么觉得这张「Banksy」可疑？</div>
+      <button onclick="themeQuiz(this,true,'banksy_faelschungen-exp')">上面有 Banksy 的签名——但他从不给作品签名</button>
+      <button onclick="themeQuiz(this,false,'banksy_faelschungen-exp')">因为 Banksy 从来不卖画</button>
+      <button onclick="themeQuiz(this,false,'banksy_faelschungen-exp')">因为他不喜欢喷漆的颜色</button>
+    <div class="exp" id="banksy_faelschungen-exp"><b>Banksy</b> 从不给自己的作品签<b>名</b>（<b>Unterschrift</b>）。出现在画上的签名，本身就是个危险信号——调查里还发现过拼错字的假签名。</div>
+  </div>
+</div>
+
+<!-- ═══ 第二幕 · 文化 ═══ -->
+<div class="act">
+  <div class="act-h"><div class="act-n">2</div><h2>再看背后的规则</h2>
+    <span class="from">你不知道的德国</span></div>
+  <p class="act-lead">这不是个例。一项跨国调查把 25 个国家的画廊、拍卖行和网络平台翻了一遍——假的，远不止橱窗里这一张。</p>
+  <div class="fact">
+    <h3>📊 1,061 件里，983 件疑似赝品</h3>
+    <p>由比利时报纸 <b>De Tijd</b> 牵头，联合 <i>The Times</i>、<i>Der Spiegel</i>、<i>ZDF</i>、<i>Follow the Money</i>、<i>OCCRP</i> 等媒体，记者查看了 <b>25 个国家</b> <b>136 家</b>画廊、拍卖行和网络平台上的 <b>1,061 件</b> Banksy 作品。至少 <b>983 件</b>（约 <b>88%</b>）疑似赝品。</p>
+    <div class="fun">💡 价格从约 150 欧到数万欧不等；最贵的疑似假作在一家德国拍卖行卖了超过 <b>4 万欧元</b>。</div>
+  </div>
+  <div class="fact">
+    <h3>🔍 怎么露馅：尺寸、编号、喷线、签名</h3>
+    <p>专家比对发现：有的作品比原件大或小，有的版号不对，有的喷线线条不精准。还有伪造的签名——其中一个甚至拼错了字。调查里也出现了假的 <b>MoMA</b> 印章和假的 <b>Dismaland</b> 证书。</p>
+    <div class="fun">💡 最简单的一条：Banksy 从不签名——印着「Banksy 签名」的，反而最可疑。</div>
+  </div>
+  <div class="fact">
+    <h3>🏷️ 为什么好仿：匿名 + 一张证书</h3>
+    <p>Banksy 的艺名背后是谁，至今没有官方确认；作品只通过 <b>Pest Control Office</b>（2008 年成立）认证。苏富比、佳士得等大拍卖行表示，只凭 Pest Control 的证书才卖他的作品。被记者询问后，几家机构撤下了约 <b>20 件</b>作品。</p>
+    <div class="fun">💡 匿名让造假更容易，也让维权更难——要证明版权，可能得先说出他是谁。</div>
+  </div>
+</div>
+
+<!-- ═══ 第三幕 · 语言 ═══ -->
+<div class="act">
+  <div class="act-h"><div class="act-n">3</div><h2>带走这些说法</h2>
+    <span class="from">口语 ↔ 书面</span></div>
+  <p class="act-lead">同一句「这是假的」，画廊里怎么说，报纸里又怎么写？左边是嘴边话，右边是报道里的书面说法。</p>
+  <table class="pairs">
+    <tr><th>故事里怎么说（口语）</th><th>文化篇怎么写（书面）</th><th>中文</th></tr>
+    <tr><td class="say">Das Bild ist eine Fälschung.</td><td class="write">Bei dem Werk handelt es sich um eine Fälschung.</td><td class="zh">这幅画是假的。／该作品系赝品。</td></tr>
+    <tr><td class="say">Banksy unterschreibt seine Sachen nie.</td><td class="write">Banksy signiert seine Werke nicht.</td><td class="zh">Banksy 从不签他的作品。／Banksy 不为自己的作品签名。</td></tr>
+    <tr><td class="say">Das Zertifikat ist auch gefälscht.</td><td class="write">Auch das Zertifikat ist eine Fälschung.</td><td class="zh">证书也是假的。／该证书同样系伪造。</td></tr>
+    <tr><td class="say">Die Nummer passt nicht.</td><td class="write">Die Auflagenummer stimmt nicht mit dem Original überein.</td><td class="zh">编号对不上。／版号与原件不一致。</td></tr>
+    <tr><td class="say">Das Bild ist zu klein.</td><td class="write">Die Maße weichen vom Original ab.</td><td class="zh">这幅画太小了。／尺寸与原件不符。</td></tr>
+  </table>
+  <div class="gram">
+    <h3>🔤 顺带一个语法点：sollen 也能表示「据说」</h3>
+    <p>新闻标题里的 <b>sollen</b> 不是「应该」，而是转述别人的说法：「据说、据称」。<br>例：<i>Fast 1000 Banksy-Werke sollen Fälschungen sein.</i>（据称近千件 Banksy 作品是赝品。）<br>记者还没自己下结论，用 sollen 把话交给调查方。类似的还有 <b>will</b>：<i>Er will nichts gewusst haben.</i>（他声称自己不知情。）</p>
+    <div class="fun">✍️ 记住：sollen = 据说（说的人不是作者本人）；想表达「必须」时才用 müssen。</div>
+  </div>
+</div>
+
+
+<!-- ═══ 延伸阅读 ═══ -->
+<div class="act">
+  <div class="act-h"><div class="act-n">📖</div><h2>去看原文</h2></div>
+  <div class="refs">
+    <a class="ref" href="https://leonsdeutschzentrum.com/serie/23.html">
+      <div class="kind">SERIE · 林夏在德国 · 第 23 集</div>
+      <div class="t">🏛️ 柏林之旅</div>
+      <div class="note">林夏在柏林逛到东边画廊（East Side Gallery）——一整条画满街头壁画的墙，和 Banksy 同一种艺术语言</div>
+      <div class="go">打开全文 →</div>
+    </a>
+    <a class="ref" href="https://leonsdeutschzentrum.com/k13.html">
+      <div class="kind">KULTUR · 你不知道的德国 · 第 13 期</div>
+      <div class="t">德国人如何面对自己的黑暗历史？</div>
+      <div class="note">另一位艺术家的作品：10 欧元一块的「绊脚石」，把真名刻在普通人每天走过的路上</div>
+      <div class="go">打开全文 →</div>
+    </a>
+    <a class="ref" href="https://leonsdeutschzentrum.com/news/14.html">
+      <div class="kind">NEWS · 德语新闻 · 第 14 期</div>
+      <div class="t">德国人做了张「无障碍博物馆地图」</div>
+      <div class="note">看画之前先看展馆：德国人怎么把博物馆的门槛一层层拆掉</div>
+      <div class="go">打开全文 →</div>
+    </a>
+  </div>
+</div>
+
+<div class="soft-cta">
+  <h3>📚 想系统地学德语？</h3>
+  <p>A1–B2 全套课程 · 分级阅读 · 发音评测，都在 Leon 德语学习中心。</p>
+  <a class="cta-btn" href="https://leonsdeutschzentrum.com/" target="_blank" rel="noopener">进入网站</a>
+</div>
+
+<div class="footer">
+  <p>Leons Deutschzentrum · 通过故事讲文化，通过文化学语言</p>
+  <p style="margin-top:8px"><a href="https://leonsdeutschzentrum.com/k-list.html">你不知道的德国</a> ·
+     <a href="https://leonsdeutschzentrum.com/">返回首页</a></p>
+</div>
+
+</div>
+<script>
+function themeQuiz(el, ok, expId) {
+  var box = el.parentNode, btns = box.querySelectorAll('button');
+  for (var i = 0; i < btns.length; i++) { btns[i].disabled = true; }
+  el.className = ok ? 'ok' : 'no';
+  var e = document.getElementById(expId);
+  if (e) { e.style.display = 'block'; }
+}
+
+(function(){
+  var hs = document.querySelectorAll('h2');
+  if (!hs.length) return;
+  var t = null;
+  window.addEventListener('scroll', function(){
+    if (t) return;
+    t = setTimeout(function(){
+      t = null;
+      var i = -1;
+      for (var k = 0; k < hs.length; k++) {
+        if (hs[k].getBoundingClientRect().top <= 120) i = k;
+      }
+      var h = i < 0 ? '' : ('#a=' + i);
+      if (location.hash === h) return;
+      try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {}
+    }, 350);
+  }, { passive: true });
+  var m = (location.hash || '').match(/^#a=(\d+)$/);
+  if (m) {
+    var n = parseInt(m[1], 10);
+    setTimeout(function(){ if (hs[n]) hs[n].scrollIntoView(); }, 250);
+  }
+})();
+</script>
+</body>
+</html>
