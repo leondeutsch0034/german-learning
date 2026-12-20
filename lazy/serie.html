@@ -7,14 +7,66 @@
     <div class="se-vignette"></div>
   </div>
   <div class="se-wrap">
-    <div class="se-header">
-      <div class="se-show">DEUTSCHE SERIE · 德语连续剧</div>
-      <h2>🎬 林夏在德国</h2>
-      <div class="se-sub">跟着林夏在德国生活，每集一个真实场景 · A1–A2 难度</div>
-    </div>
-
-    <div class="se-eplist">
-      <select class="se-ep-select" onchange="showSerieEp(this.value)">
+    <style>
+#page-serie#page-serie{background:#0c1c23;padding:20px clamp(12px,3vw,36px) 70px;color:#eff7f5}
+#page-serie .se-beams{display:none}
+#page-serie .se-wrap{max-width:880px;overflow-wrap:anywhere}
+#page-serie .se-header{position:relative;isolation:isolate;overflow:hidden;text-align:left;background:linear-gradient(115deg,#153f43,#32726a);border-radius:22px;padding:clamp(20px,4vw,38px);margin:0}
+#page-serie .se-header svg{position:absolute;right:0;bottom:0;height:100%;z-index:-1}
+#page-serie .se-header .se-show{color:#ffdc96;font:700 12px system-ui;letter-spacing:.14em}
+#page-serie .se-header h2{font:normal clamp(32px,5vw,49px)/1.1 Georgia,serif;color:#fff9e9;letter-spacing:-.035em;margin:14px 0}
+#page-serie .se-header .se-sub{color:#dcf1ea;line-height:1.7}
+#page-serie .se-eplist{display:grid;grid-template-columns:44px minmax(0,1fr) 44px auto;gap:8px;margin:14px 0 22px}
+#page-serie .se-eplist :is(button,select,label){background:#19343d;color:#effaf6;border:1px solid #36535a;min-height:46px;border-radius:12px;font:600 15px system-ui;cursor:pointer;min-width:0;padding:0 12px;width:auto;max-width:none;appearance:auto}
+#page-serie .se-eplist label{display:flex;align-items:center;gap:6px;accent-color:#71dcc1}
+#page-serie .se-eplist :is(button,label,select):hover{border-color:#77ddbf}
+#page-serie .se-eplist button{font-size:20px;padding:0}
+#page-serie .se-eplist:has(option[value="1"]:checked) button:first-child,#page-serie .se-eplist:has(option[value="62"]:checked) button:last-of-type{opacity:.4;cursor:default}
+#page-serie .se-wrap:has(.lx-hide:checked) .se-zh{display:none}
+#page-serie .se-cast{background:none;border:0;padding:0 4px}
+#page-serie .se-cast .se-avatar{background:#23484b;font-size:30px;width:50px;height:50px}
+#page-serie .se-cast .se-name,#page-serie .se-bubble .se-spk{color:#90dec7}
+#page-serie .se-cast .se-bio,#page-serie .se-bubble .se-zh,#page-serie .se-vocab .se-word .w-zh{color:#b5cbcf;font-size:14px;line-height:1.7}
+#page-serie :is(.se-intro,.se-narr){background:#122c34;border-left:3px solid #72cfb4;color:#d7e7e9;font-size:15px;line-height:1.85;padding:16px 20px}
+#page-serie .se-sec-title{font-size:19px;color:#fff2ce;margin-top:36px;line-height:1.5}
+#page-serie .se-sec-title:after{content:"";flex:1;height:1px;background:#355159}
+#page-serie :is(.se-audio,.se-gram,.se-vocab .se-word,.se-trap,.se-bubble){background:#172f39;border:1px solid #29464f;border-radius:16px;padding:15px 18px}
+#page-serie .se-line .se-bubble{border-top-left-radius:3px;min-width:0}
+#page-serie .se-line.right .se-bubble{background:#16433f;border-color:#255954;border-radius:16px 3px 16px 16px}
+#page-serie .se-bubble .se-de{font-size:18px;line-height:1.55;font-weight:500}
+#page-serie .se-bubble .se-spk{font-size:12px}
+#page-serie .se-vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}
+#page-serie .se-vocab .se-word .w-de{font-size:16px}
+#page-serie .se-next{background:linear-gradient(120deg,#174942,#17343f);border:1px solid #367569;border-radius:18px;padding:24px}
+#page-serie .se-next[onclick]:hover{border-color:#8fe2c4}
+@media(max-width:720px){
+#page-serie .se-header svg{opacity:.33;height:75%}
+#page-serie .se-header h2{max-width:220px}
+#page-serie .se-eplist{grid-template-columns:44px minmax(0,1fr) 44px}
+#page-serie .se-eplist label{grid-column:1/-1;justify-content:center;min-height:40px}
+#page-serie .se-line{max-width:98%;gap:6px}
+#page-serie .se-line .se-who{width:30px;height:30px;font-size:19px}
+#page-serie .se-line .se-bubble{padding:12px}
+#page-serie .se-bubble .se-de{font-size:17px}
+#page-serie .se-audio{flex-wrap:wrap}
+#page-serie .se-audio audio{min-width:0;max-width:100%}
+}
+</style>
+<div class="se-header">
+<svg viewBox="0 0 340 220" aria-hidden="true">
+<circle cx="232" cy="92" r="61" fill="#ffdb98"/>
+<path fill="#50877d" d="M0 220L100 136 129 154 194 101 234 142 300 87 340 121V220"/>
+<path fill="#235450" d="M0 220L122 160 189 182 274 134 340 158V220"/>
+<path fill="#103438" d="M0 220L67 191V170L92 152 117 170V192H135V95H132Q130 84 146 72L149 52 152 72Q168 84 166 95H163V144L181 124 199 144V95H196Q194 84 210 72L213 52 216 72Q232 84 230 95H227V182L259 158 291 182V196L319 174 340 188V220"/>
+<path stroke="#ffd793" stroke-width="5" stroke-dasharray="10 7" d="M149 104v34m64-34v34M82 175v10m16-10v10m163 2v11m12-11v11"/>
+</svg>
+<div class="se-show">MÜNCHEN　·　A1 – A2</div>
+<h2>Lin Xia in Deutschland</h2>
+<div class="se-sub">林夏在德国　/　德语连续剧 · 58 集 + 4 集特别篇</div>
+</div>
+<div class="se-eplist">
+<button type="button" aria-label="上一集" onclick="let s=this.nextElementSibling;if(s.selectedIndex>0)showSerieEp(s.options[s.selectedIndex-1].value)">←</button>
+<select aria-label="选择剧集" class="se-ep-select" onchange="showSerieEp(this.value)">
         <option value="1">第 1 集 · 落地与登记</option>
         <option value="2">第 2 集 · 开银行账户</option>
         <option value="3">第 3 集 · 看医生</option>
@@ -73,7 +125,9 @@
             <option value="56">第 56 集 · B1 考试日</option>
             <option value="57">第 57 集 · 成绩单</option>
             <option value="58">第 58 集 · 申请永居</option>
-      </select>
+      <optgroup label="特别篇"><option value="59">特别篇 1 · 无障碍出行</option><option value="60">特别篇 2 · 德国工资单</option><option value="61">特别篇 3 · 德国养老金</option><option value="62">特别篇 4 · 班级群里的那条消息</option></optgroup></select>
+<button type="button" aria-label="下一集" onclick="let s=this.previousElementSibling;if(s.selectedIndex+1<s.length)showSerieEp(s.options[s.selectedIndex+1].value)">→</button>
+<label><input type="checkbox" class="lx-hide">隐藏对话译文</label>
     </div>
 
     <!-- ───── 第 1 集 ───── -->
@@ -6654,7 +6708,7 @@
         <div class="se-trap"><div class="se-trap-ic">🤝</div><div class="se-trap-tx">德国的<b>Du vs. Sie</b>是一条无形的线：对外/新人多先"Sie"，直到对方主动提出"wechseln wir zum Du"。对上级"Du"在年轻公司很常见，但对官方（外管局、税局）永远"Sie"。贸然"duzen"可能被当成没规矩。</div></div>
         <div class="se-trap"><div class="se-trap-ic">☕</div><div class="se-trap-tx"><b>Kaffeeküche</b>（咖啡角）是德国职场的社交心脏——很多"重要的话"不发生在会议室，而发生在端咖啡的两分钟里。新人大可以端着咖啡站过去听，这就是最好的社交课。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='45-德国式会议.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 45 集 · 德国式会议</div><div class="se-next-desc">第一次部门例会，林夏发现德国人开会"当场反驳"很正常——"我不同意"不是冒犯，是专业。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(45)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 45 集 · 德国式会议</div><div class="se-next-desc">第一次部门例会，林夏发现德国人开会"当场反驳"很正常——"我不同意"不是冒犯，是专业。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="44" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 44 集《入职第一天》</a></div>
@@ -6729,7 +6783,7 @@
         <div class="se-trap"><div class="se-trap-ic">🗣️</div><div class="se-trap-tx">德国人开会<b>先结论后理由</b>，与中国人"先铺垫后点题"相反。你说"这个方案有点难"，德国人可能会直接回一句"然后呢？我们要不要做？"——把结论放前面，后面再讲背景，是最省事的开会技巧。</div></div>
         <div class="se-trap"><div class="se-trap-ic">⏱️</div><div class="se-trap-tx"><b>准时＋有议程＋有纪要</b>是德国会议三件套。迟到 5 分钟会被当众问"你是从哪个会议过来的？"。因此很多德国职场人会在会前 5 分钟就坐在位子上，而不是"踩着点推门"。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='46-居家办公.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 46 集 · 居家办公</div><div class="se-next-desc">公司宣布每周可以两天 Homeoffice。林夏第一次在家办公，学会了什么是"下班就是下班"。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(46)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 46 集 · 居家办公</div><div class="se-next-desc">公司宣布每周可以两天 Homeoffice。林夏第一次在家办公，学会了什么是"下班就是下班"。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="45" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 45 集《德国式会议》</a></div>
@@ -6805,7 +6859,7 @@
         <div class="se-trap"><div class="se-trap-ic">🚪</div><div class="se-trap-tx">德国人特别看重<b>Kernzeit</b>（核心时段）与<b>Feierabend</b>的边界。周五下午四点后"消失"是常态，但在 9-15 点的核心时段内必须秒回。家里办公照样要在核心时段写"在线"状态——这不是去咖啡店打卡，而是承诺。</div></div>
         <div class="se-trap"><div class="se-trap-ic">⏰</div><div class="se-trap-tx"><b>Gleitzeit</b> 不等于"想上就上"。它是"弹性到岗，固定核心时段"，每周总时长（通常 40 小时）必须达标，多出来的叫<b>Überstunde</b>，可以折算成休假。但记住：它是你的<b>权利</b>——别把属于自己的弹性当成公司的恩赐。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='47-蓝卡.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 47 集 · 蓝卡</div><div class="se-next-desc">学生居留快到期，林夏要去外管局换成工作居留——德国给高学历人才的"蓝卡"。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(47)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 47 集 · 蓝卡</div><div class="se-next-desc">学生居留快到期，林夏要去外管局换成工作居留——德国给高学历人才的"蓝卡"。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="46" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 46 集《居家办公》</a></div>
@@ -6877,7 +6931,7 @@
         <div class="se-trap"><div class="se-trap-ic">💙</div><div class="se-trap-tx"><b>蓝卡 vs. 学生居留 vs. 永居</b>是三件事。学生居留是"学习期间"的；蓝卡是"高学历工作类"的（换工作更自由）；永居是"无限期"的。三者的德语关键词分别是 Aufenthaltserlaubnis / Blaue Karte / Niederlassungserlaubnis，别混。</div></div>
         <div class="se-trap"><div class="se-trap-ic">⏳</div><div class="se-trap-tx">拿永居的两个时间点：是 <b>21 个月（B1德语）</b>或 <b>33 个月（A1德语）</b>。所以"现在就开始学德语"本质上是在"提前 12 个月拿到永居"。德语水平直接换算成时间成本。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='48-试用期结束.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 48 集 · 试用期结束</div><div class="se-next-desc">十二月，试用期结束，林夏收到转正通知。同一周，公司举行圣诞派对。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(48)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 48 集 · 试用期结束</div><div class="se-next-desc">十二月，试用期结束，林夏收到转正通知。同一周，公司举行圣诞派对。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="47" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 47 集《蓝卡》</a></div>
@@ -6951,7 +7005,7 @@
         <div class="se-trap"><div class="se-trap-ic">🎁</div><div class="se-trap-tx"><b>Wichteln</b> 是德国公司圣诞的社交惯例：每人抽一个人，匿名送小礼物（预算约 5-10 欧）。重点是"神秘的惊喜感"，不是礼物的价值。中文职场里没有，但如果被邀请，抽到谁送谁说——都是人情味。</div></div>
         <div class="se-trap"><div class="se-trap-ic">📄</div><div class="se-trap-tx"><b>Probezeit（试用期）</b>期间，双方均可提前 2 周解约，无需理由。转正（<b>Entfristung</b>）后通常是正式的 3 个月解约期。所以"转正通知"不是一句客套——它在法律上意味着你正式受保护了。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='49-新年与永居倒计时.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 49 集 · 新年与永居倒计时</div><div class="se-next-desc">新年决心：考过 B1，申请永居。林夏把蓝卡条款反复研究了 21 个月的倒计时。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(49)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 49 集 · 新年与永居倒计时</div><div class="se-next-desc">新年决心：考过 B1，申请永居。林夏把蓝卡条款反复研究了 21 个月的倒计时。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="48" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 48 集《试用期结束》</a></div>
@@ -7022,7 +7076,7 @@
         <div class="se-trap"><div class="se-trap-ic">🗓️</div><div class="se-trap-tx">德国人把目标写得<b>可测量</b>：不是"多学德语"，而是"12 月 31 日通过 B1"。这不是较真，是一种生存智慧——能测量的目标才追得回来。</div></div>
         <div class="se-trap"><div class="se-trap-ic">📚</div><div class="se-trap-tx">蓝卡转永居的时间点是拿<b>蓝卡签发日起</b>算，不是入职日。所以"21 个月"是从那张卡生效那一刻开始倒数。晚申请一个月，就是晚两个月拿到永居——这类事德国官方处处卡着日子，早规划才是省时间。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='50-报B1德语班.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 50 集 · 报 B1 德语班</div><div class="se-next-desc">林夏到市民大学（VHS）报名晚间 B1 班——白天上班、晚上上课，边工作边学德语。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(50)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 50 集 · 报 B1 德语班</div><div class="se-next-desc">林夏到市民大学（VHS）报名晚间 B1 班——白天上班、晚上上课，边工作边学德语。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="49" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 49 集《新年与永居倒计时》</a></div>
@@ -7096,7 +7150,7 @@
         <div class="se-trap"><div class="se-trap-ic">🎓</div><div class="se-trap-tx"><b>VHS（民众高校）</b>是德国最亲民的继续教育：学费比私立语言班便宜一半以上，且很多课程给"积分"（Bildungsgutschein）可用于抵扣。缺点是班型大、节奏慢，适合"想长期泡着学"的人。</div></div>
         <div class="se-trap"><div class="se-trap-ic">⚖️</div><div class="se-trap-tx">VHS 的 <b>Einstufungstest</b>（分级测试）很重要——把你分错班，比没报名更浪费。测前可以诚实说"我工作很忙，想快一点"，老师往往能帮你调到更适合的班，而不是直接给你"最难"的。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='51-出差的机会.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 51 集 · 出差的机会</div><div class="se-next-desc">公司要去上海参展，需要一个"文化桥梁"随行。所有人的目光都落在林夏身上。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(51)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 51 集 · 出差的机会</div><div class="se-next-desc">公司要去上海参展，需要一个"文化桥梁"随行。所有人的目光都落在林夏身上。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="50" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 50 集《报 B1 德语班》</a></div>
@@ -7166,7 +7220,7 @@
         <div class="se-trap"><div class="se-trap-ic">✈️</div><div class="se-trap-tx">德国<b>出差流程</b>几乎像军规：机票/酒店/餐补/打车都有固定标准和报销上限。第一次出差的人常觉得"繁琐"，但这其实保护了你——超出标准的钱自己出，没超的都能报。</div></div>
         <div class="se-trap"><div class="se-trap-ic">🌉</div><div class="se-trap-tx">"文化桥梁"听起来光鲜，实际是<b>两边都要求你"完全像本地人"</b>：德国人觉得你"该懂德国规矩"，中国客户觉得你"该懂中国文化"。真正的桥梁是学会在中间重新定义自己的位置，而不是讨好任何一边。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='52-出差准备.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 52 集 · 出差准备</div><div class="se-next-desc">订机票、印名片、翻译手册——德国人"凡事提前"。林夏开始有条不紊地准备。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(52)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 52 集 · 出差准备</div><div class="se-next-desc">订机票、印名片、翻译手册——德国人"凡事提前"。林夏开始有条不紊地准备。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="51" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 51 集《出差的机会》</a></div>
@@ -7237,7 +7291,7 @@
         <div class="se-trap"><div class="se-trap-ic">💳</div><div class="se-trap-tx">德国差旅的<b>Tagegeld</b>（每日餐补）是一大精髓：定额、无需发票、超出自付。这意味着"餐饮花多了自己扛，花少了也不退"，所以德国出差常有人靠省餐贴"补贴家用"——但报销时千万别省了再虚报，那会被财务查。</div></div>
         <div class="se-trap"><div class="se-trap-ic">🪪</div><div class="se-trap-tx">中德双语名片在展会<b>极其加分</b>——德国人看重"你连我的桌面礼仪都懂了"；中国客户则在你递出中文名时感到被尊重。一个双语名片，本质上是一次双赢的自我介绍。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='53-回到上海.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 53 集 · 回到上海</div><div class="se-next-desc">三年后回到家乡，林夏却以"德国员工"的身份落地浦东。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(53)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 53 集 · 回到上海</div><div class="se-next-desc">三年后回到家乡，林夏却以"德国员工"的身份落地浦东。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="52" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 52 集《出差准备》</a></div>
@@ -7308,7 +7362,7 @@
         <div class="se-trap"><div class="se-trap-ic">🏠</div><div class="se-trap-tx">德语里 <b>die Heimat</b> 比"家乡"复杂多了——它指"让你感到被接住的地方"，可以是一个村子、一个味道，甚至一种感觉，不一定是你护照上的国家。很多移民会在两种 Heimat 之间摇摆，这很正常。</div></div>
         <div class="se-trap"><div class="se-trap-ic">✈️</div><div class="se-trap-tx">从留学生到<b>出差员工</b>的转变，让林夏第一次以"被需要"的身份回来，而非"待定"。身份感的变化，往往比语言更能决定一个人能不能真正"融入"。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='54-展会上当翻译.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 54 集 · 展会上当翻译</div><div class="se-next-desc">中德客户之间来回切换——展会上最忙的那个人，是林夏。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(54)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 54 集 · 展会上当翻译</div><div class="se-next-desc">中德客户之间来回切换——展会上最忙的那个人，是林夏。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="53" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 53 集《回到上海》</a></div>
@@ -7381,7 +7435,7 @@
         <div class="se-trap"><div class="se-trap-ic">🙋‍♀️</div><div class="se-trap-tx">展会翻译的终极考验不是词汇，而是<b>文化转译</b>：德国人说"我们要看数据"，中国人说"再看看"。真正优秀的译者会把这句"再看"译成"还在谈，别松"，保住客户的颜面，又让德方不误判。</div></div>
         <div class="se-trap"><div class="se-trap-ic">🤝</div><div class="se-trap-tx">德国人谈判<b>先给结论和条件</b>（"满一百台八折"）；中国人则习惯<b>先交情再谈条件</b>。聪明的桥梁在两个节奏之间切换，而不是强行把一种文化翻译成另一种。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='55-出差报销.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 55 集 · 出差报销</div><div class="se-next-desc">回到慕尼黑，一叠小票和一叠发票——德国式"凭票说话"。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(55)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 55 集 · 出差报销</div><div class="se-next-desc">回到慕尼黑，一叠小票和一叠发票——德国式"凭票说话"。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="54" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 54 集《展会上当翻译》</a></div>
@@ -7453,7 +7507,7 @@
         <div class="se-trap"><div class="se-trap-ic">🧾</div><div class="se-trap-tx">德国报销的<b>Tagegeld</b>机制很特别：餐饮给定额、不用凭证；但酒店、出租车、机票<b>必须凭票</b>。所以德国出差的潜规则是——吃饭随意（有补贴），车票酒店一张都不能少。</div></div>
         <div class="se-trap"><div class="se-trap-ic">🚕</div><div class="se-trap-tx">丢了出租车小票怎么办？别慌：可以向<b>出租车公司</b>申请副本，或用信用卡对账单佐证。德国多数公司允许"合理说明"，前提是你诚实。凭一张丢了的票硬撑，比补一张，风险大得多。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='56-B1考试日.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 56 集 · B1 考试日</div><div class="se-next-desc">阅读、听力、写作、口语四科连考。为永居拼了。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(56)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 56 集 · B1 考试日</div><div class="se-next-desc">阅读、听力、写作、口语四科连考。为永居拼了。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="55" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 55 集《出差报销》</a></div>
@@ -7525,7 +7579,7 @@
         <div class="se-trap"><div class="se-trap-ic">📝</div><div class="se-trap-tx">歌德 B1 总分达标即通过（不设单科线），但<b>每科至少要拿到最低分</b>。备考最容易被忽略的是<b>Sprechen</b>——它不测"正确"，而测"敢说、说得出"。考前多练"开口"，比背语法更提分。</div></div>
         <div class="se-trap"><div class="se-trap-ic">🧠</div><div class="se-trap-tx">听力做不好，往往不是词汇，而是<b>没跟上语速、习惯性想完整翻译</b>。B1 小窍门：先抓"谁、做了什么、在哪"，再抠细节；宁可漏掉一个词，别让一句话的停顿断掉整段。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='57-成绩单.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 57 集 · 成绩单</div><div class="se-next-desc">等了四周的那封信终于到了——成绩单上，会不会有那个大大的 "bestanden"？</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(57)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 57 集 · 成绩单</div><div class="se-next-desc">等了四周的那封信终于到了——成绩单上，会不会有那个大大的 "bestanden"？</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="56" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 56 集《B1 考试日》</a></div>
@@ -7594,7 +7648,7 @@
         <div class="se-trap"><div class="se-trap-ic">📮</div><div class="se-trap-tx">B1 <b>成绩＝一张 Nachweis（证明）</b>，不是终点。真正用它办永居，关键是要凑齐<b>德语证书＋社会保险＋收入＋租房合同</b>四样，缺一不可。对证明的补交，德国官方同样"凭票说话"。</div></div>
         <div class="se-trap"><div class="se-trap-ic">🎬</div><div class="se-trap-tx">这一季到这里告一段落：从"入职第一天"到"B1 通过"。但对林夏来说，这才是她德国生活真正的起点——永居申请、入籍选择、以及与上海的重新连接，都在下一季继续。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='58-申请永居.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 58 集 · 申请永居</div><div class="se-next-desc">从"登记"到"定居"——整整四年的路，终于走到终点。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(58)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">第 58 集 · 申请永居</div><div class="se-next-desc">从"登记"到"定居"——整整四年的路，终于走到终点。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="57" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 57 集《成绩单》</a></div>
@@ -7679,7 +7733,7 @@
         <div class="se-trap"><div class="se-trap-ic">📄</div><div class="se-trap-tx">德国永居（<b>Niederlassungserlaubnis</b>）与入籍（<b>Einbürgerung</b>）是两回事：永居是"无限期居留"，保留中国护照、享有几乎与德国人同等的居住和工作权利，但投票等政治权利需入籍才有。对多数在德中国人，永居是更务实的选择。</div></div>
         <div class="se-trap"><div class="se-trap-ic">🏛️</div><div class="se-trap-tx">拿到永居后要注意：① 长期离开德国（通常超 6 个月）可能失效，需提前申请证明；② 永居不等于放弃中国国籍；③ 很多人拿到永居后，会继续考虑入籍——那是另一个故事了。对林夏而言，这既是四年的终点，也是新生活的起点。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='59-无障碍出行.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">特别加更 · 特别篇《无障碍出行》</div><div class="se-next-desc">林夏约坐轮椅的老朋友 Jonas 看一次展。官网只写了一个词 „barrierefrei"——它到底保证什么？一连串具体的德语疑问，都在这集里。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(59)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">特别加更 · 特别篇《无障碍出行》</div><div class="se-next-desc">林夏约坐轮椅的老朋友 Jonas 看一次展。官网只写了一个词 „barrierefrei"——它到底保证什么？一连串具体的德语疑问，都在这集里。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="58" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 第 58 集《申请永居》</a></div>
@@ -7763,7 +7817,7 @@
         <div class="se-trap"><div class="se-trap-ic">♿</div><div class="se-trap-tx">「陪同免票」（<b>Begleitperson frei</b>）通常指<b>必要陪同</b>——因为本人有残障、需要有人陪，票务上才会写这句。它不是「随便带个朋友就免票」。这个区别，在德国查票时说得清。</div></div>
         <div class="se-trap"><div class="se-trap-ic">🧰</div><div class="se-trap-tx">德国的做法是「把信息标准化」：与其每家自己写一句含糊的 barrierefrei，不如拆成可核对的项。工具如 <b>Museums-Atlas</b>（按电梯／车位／陪同免费筛博物馆）、<b>Wheelmap</b>（众包红黄绿灯）、<b>„Reisen für alle"</b>（无障碍认证）。可查、可筛，才谈得上真的无障碍。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='60-德国工资单.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">特别篇 · 德国工资单</div><div class="se-next-desc">林夏第一次拆自己的工资单：合同写 4000，卡里只进了 2600。Brutto、Netto、税和社保——一笔一笔看明白。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(60)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">特别篇 · 德国工资单</div><div class="se-next-desc">林夏第一次拆自己的工资单：合同写 4000，卡里只进了 2600。Brutto、Netto、税和社保——一笔一笔看明白。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="59" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 特别篇《无障碍出行》</a></div>
@@ -7842,7 +7896,7 @@
         <div class="se-trap"><div class="se-trap-ic">📊</div><div class="se-trap-tx">「平均工资」容易骗人：Destatis 报的 4.850 euro 是<b>算术平均</b>，会被高薪拉高；<b>中位数</b>通常明显更低。看数字时，先分清是平均还是中位。</div></div>
         <div class="se-trap"><div class="se-trap-ic">🧾</div><div class="se-trap-tx">被扣掉的税不是「有去无回」：年底可以做 <b>Steuererklärung</b>（报税），把通勤、进修等支出申报上去，多扣的部分会被<b>退还</b>。在德国，报税对多数雇员是退税，不是补钱。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='61-德国养老金.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">特别篇 · 德国养老金</div><div class="se-next-desc">每个月的工资单上，那份 Rentenversicherung 到底进了哪里？林夏收到一封来自养老保险机构的信——上面写着她将来能拿多少。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(61)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">特别篇 · 德国养老金</div><div class="se-next-desc">每个月的工资单上，那份 Rentenversicherung 到底进了哪里？林夏收到一封来自养老保险机构的信——上面写着她将来能拿多少。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="60" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 特别篇《德国工资单》</a></div>
@@ -7915,7 +7969,7 @@
         <div class="se-trap"><div class="se-trap-ic">📊</div><div class="se-trap-tx">看养老金数字要注意口径：<b>平均养老金</b>会被高薪和工龄长的人拉高；<b>东西德</b>、<b>男女</b>之间差距都不小。报一个「平均」数就下结论，很容易失真。</div></div>
         <div class="se-trap"><div class="se-trap-ic">🧮</div><div class="se-trap-tx">养老金由 <b>Entgeltpunkte</b>（点数）× <b>Rentenwert</b>（点值）算出来。点值是每年调整的，所以「缴得越久、赚得越多，涨得越多」——这也是 <i>je … desto</i> 这个句型在德国最常出现的场合之一。</div></div>
         </div>
-        <div class="se-next" style="cursor:pointer" onclick="location.href='62-班级群里的那条消息.html'"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">特别篇 · 班级群里的那条消息</div><div class="se-next-desc">林夏接了一份家教，学生 Lisa 总把手机扣在桌上。没写名字的一条消息，藏着说不出口的事——网络霸凌。</div></div>
+        <div class="se-next" style="cursor:pointer" onclick="showSerieEp(62)"><div class="se-next-tag">NÄCHSTE FOLGE</div><div class="se-next-title">特别篇 · 班级群里的那条消息</div><div class="se-next-desc">林夏接了一份家教，学生 Lisa 总把手机扣在桌上。没写名字的一条消息，藏着说不出口的事——网络霸凌。</div></div>
         
                 <div class="se-watermark"><span class="sw-brand">Leons Deutschzentrum · 德语连续剧</span></div>
                 <div class="se-share-ep" data-share-ep="61" style="text-align:center;margin:6px 0 2px"><a href="javascript:void(0)" style="display:inline-block;background:linear-gradient(135deg,#b8860b,#f6d365);color:#0a1428;padding:8px 22px;border-radius:18px;text-decoration:none;font-weight:700;font-size:.8rem;transition:.2s">📤 分享本集 · 特别篇《德国养老金》</a></div>
@@ -8001,8 +8055,6 @@
         
         </div>
         <!-- /第62集 -->
-
-
 
 
 
