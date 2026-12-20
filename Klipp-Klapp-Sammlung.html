@@ -567,8 +567,90 @@ body{background:#f5f7f4;color:#183c38}
 
 
 <script>
+const voiceHost='https://leonsdeutschzentrum.com';
+const domesticOrigins=['https://leondeutsch.cn','https://www.leondeutsch.cn'];
+const domesticVoice=domesticOrigins.includes(location.origin);
+const audioFrame=location.origin===voiceHost && window.parent!==window && location.search==='?stadt-audio=1220';
+async function cloudGermanAudio(text){
+  const FC_TTS_URL = 'https://pronunci-german-fyexooxdsx.cn-hangzhou.fcapp.run';
+  const FC_TTS_USER = 'guest';
+  const FC_TTS_PASS = 'a1trial';
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    try {
+      const resp = await fetch(FC_TTS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'tts',
+          username: FC_TTS_USER, password: FC_TTS_PASS,
+          text: text, lang: 'de-DE'
+        }),
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      if (!resp.ok) throw new Error('FC TTS HTTP ' + resp.status);
+      const ct = resp.headers.get('content-type') || '';
+      if (!ct.includes('audio')) {
+        throw new Error('Invalid TTS audio');
+      }
+      const blob = await resp.blob();
+      const dataUrl = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = () => rej(new Error('FileReader failed'));
+        r.readAsDataURL(blob);
+      });
+      return dataUrl;
+    }finally{clearTimeout(timer);}
+}
+if(audioFrame){
+  window.addEventListener('message',async event=>{
+    const {source,origin,data}=event;
+    if(source!==window.parent || !domesticOrigins.includes(origin) ||
+       data?.type!=='stadt-de' || !Number.isInteger(data.id) ||
+       typeof data.text!=='string' || !data.text.length || data.text.length>360)return;
+    let audio=null;
+    try{audio=await cloudGermanAudio(data.text);}catch{}
+    source.postMessage({type:'stadt-audio',id:data.id,audio},origin);
+  });
+}
+let voiceFrame,voiceSeq=0;
+function prepareGermanAudio(){
+  if(!domesticVoice || voiceFrame)return;
+  const frame=document.createElement('iframe');
+  frame.hidden=true;
+  frame.title='德语音频';
+  frame.referrerPolicy='no-referrer';
+  frame.src=voiceHost+'/Klipp-Klapp-Sammlung.html?stadt-audio=1220';
+  frame.ready=new Promise(resolve=>frame.onload=resolve);
+  voiceFrame=frame;
+  document.body.appendChild(frame);
+}
+function requestGermanAudio(text){
+  prepareGermanAudio();
+  const frame=voiceFrame,id=++voiceSeq;
+  return new Promise((resolve,reject)=>{
+    let pending=true;
+    function finish(audio){
+      pending=false;
+      clearTimeout(timer);
+      window.removeEventListener('message',receive);
+      if(typeof audio==='string' && audio.startsWith('data:audio/'))resolve(audio);
+      else reject(new Error('德语音频暂不可用'));
+    }
+    function receive({source,origin,data}){
+      if(origin===voiceHost && source===frame.contentWindow && data?.type==='stadt-audio' && data.id===id)finish(data.audio);
+    }
+    const timer=setTimeout(()=>{if(voiceFrame===frame){frame.remove();voiceFrame=null;}finish(null);},9500);
+    window.addEventListener('message',receive);
+    frame.ready.then(()=>{if(pending)frame.contentWindow.postMessage({type:'stadt-de',text,id},voiceHost);});
+  });
+}
+
 // Load Three.js with fallback CDN
 (function(){
+  if(audioFrame)return;
   const BASE3 = 'https://unpkg.com/three@0.157.0/';
   var s = document.createElement('script');
   s.src = BASE3 + 'build/three.min.js';
@@ -3029,7 +3111,7 @@ function showBook(bookId) {
 
 // Support both #book-stadt and #stadt links for all topics.
 const initialTopic=location.hash.replace(/^#(book-)?/,'');
-showBook(kkTabs.some(tab=>tab.dataset.book===initialTopic)?initialTopic:'schaf');
+if(!audioFrame)showBook(kkTabs.some(tab=>tab.dataset.book===initialTopic)?initialTopic:'schaf');
 
 // ═══════════════════════════════════════════
 // 3D STADT NAVIGATION — 德国城市指路场景
@@ -5905,7 +5987,7 @@ ctx.fillStyle = '#e53e3e';
   let demoStartNode = null;
   let demoStartFacing = null;
 
-  function runDemoWalkthrough() {
+  function runDemoWalkthrough(fromTap=false) {
     if (!currentScenario) return;
     isDemoMode = true;
     demoStepIndex = 0;
@@ -5924,9 +6006,17 @@ ctx.fillStyle = '#e53e3e';
     }
     // Announce demo start in German
     const lm = LANDMARKS[currentScenario.dest];
-    speakInOrder(`Passen Sie auf! Ich zeige Ihnen den Weg ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'zur' : 'zum'} ${lm.name}.`);
+    const intro=`Passen Sie auf! Ich zeige Ihnen den Weg ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'zur' : 'zum'} ${lm.name}.`;
+    const epoch=voiceEpoch;
+    if(fromTap && intro===openingLine){
+      // The first play() must run synchronously inside the mobile tap handler.
+      speechQueue=playFcAudio(openingAudio,false).catch(()=>{
+        soundReady=false;
+        if(epoch===voiceEpoch){isDemoMode=false;startMobileDemo();}
+      });
 
-    setTimeout(() => demoStep(), 2000);
+    }else speakInOrder(intro);
+    setTimeout(()=>{if(epoch===voiceEpoch && soundReady)demoStep();},2000);
   }
 
   function demoStep() {
@@ -5934,12 +6024,12 @@ ctx.fillStyle = '#e53e3e';
     if (demoStepIndex >= getCurrentPath().length) {
       // Demo complete — show arrival, then reset
       const lm = LANDMARKS[currentScenario.dest];
-      speakInOrder(`Sehen Sie? Da ist ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : 'das'} ${lm.name}. Jetzt sind Sie dran!`);
+      speakInOrder(`Sehen Sie? Da ist ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : lm.name === 'Hauptbahnhof' ? 'der' : 'das'} ${lm.name}. Jetzt sind Sie dran!`);
       const dialog = document.getElementById('stadt-dialog');
       if (dialog) {
         dialog.innerHTML = `<div class="stadt-bubble" style="background:linear-gradient(135deg,#22543d,#38a169);color:#fff;border-color:#38a169">
           <div class="bubble-avatar">✅</div>
-          <div class="bubble-text"><div class="npc-name" style="color:#f6e05e">Demo beendet</div>🎉 Sehen Sie? Da ist ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : 'das'} ${lm.name}! <strong>Jetzt sind Sie dran!</strong></div>
+          <div class="bubble-text"><div class="npc-name" style="color:#f6e05e">Demo beendet</div>🎉 Sehen Sie? Da ist ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : lm.name === 'Hauptbahnhof' ? 'der' : 'das'} ${lm.name}! <strong>Jetzt sind Sie dran!</strong></div>
         </div>`;
       }
       // Reset to start for student
@@ -6011,6 +6101,7 @@ ctx.fillStyle = '#e53e3e';
 
   window._stadtSkipDemo = function() {
     if (!currentScenario || !isDemoMode) return;
+    resetSpeech();
     isDemoMode = false;
     isAnimating = false;
     resetToStart();
@@ -6085,8 +6176,8 @@ ctx.fillStyle = '#e53e3e';
     updateTextMap();
     document.getElementById('stadt-menu').classList.remove('open');
 
-    // Start demo mode first
-    runDemoWalkthrough();
+    resetSpeech();
+    startMobileDemo();
   }
 
   // ── Get available directions from current node ──
@@ -6194,9 +6285,9 @@ ctx.fillStyle = '#e53e3e';
     const sideDe = side === 'links' ? 'auf der linken Seite' : side === 'rechts' ? 'auf der rechten Seite' : 'direkt vor Ihnen';
     const templates = [
       `Sie sind angekommen! ${lm.icon} ${lm.name} befindet sich ${sideDe}.`,
-      `Da ist ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : 'das'} ${lm.name}, ${sideDe}!`,
+      `Da ist ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : lm.name === 'Hauptbahnhof' ? 'der' : 'das'} ${lm.name}, ${sideDe}!`,
       `Das Ziel ist ${sideDe}: ${lm.icon} ${lm.name}.`,
-      `Sehen Sie ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : 'das'} ${lm.name}? ${sideDe.replace('auf der', 'auf der')}!`,
+      `Sehen Sie ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : lm.name === 'Hauptbahnhof' ? 'den' : 'das'} ${lm.name}? ${sideDe.replace('auf der', 'auf der')}!`,
     ];
     return templates[Math.floor(Math.random() * templates.length)];
   }
@@ -6222,64 +6313,71 @@ ctx.fillStyle = '#e53e3e';
     return null;
   }
   let deVoice = null;
-  let voicesReady = false;
+  const isGermanVoice = v => /^de(?:[-_]|$)/i.test(v.lang || '');
   function initVoice() {
-    if (!window.speechSynthesis) return false;
-    const voices = speechSynthesis.getVoices();
-    if (!voices || voices.length === 0) return false;
-    // Prefer natural-sounding voices in order: Google > Microsoft > others
-    const ranked = [];
-    voices.forEach(v => {
-      if (!v.lang || !v.lang.toLowerCase().startsWith('de')) return;
-      const name = (v.name || '').toLowerCase();
-      if (name.includes('google')) ranked.unshift(v);       // Google voices are most natural
-      else if (name.includes('microsoft') || name.includes('hedda') || name.includes('katja') || name.includes('anna') || name.includes('helena')) ranked.push(v);
-      else ranked.push(v);
-    });
-    // Sort: localService first (usually better quality), then by name priority
-    ranked.sort((a, b) => {
-      if (a.localService && !b.localService) return -1;
-      if (!a.localService && b.localService) return 1;
-      return 0;
-    });
-    deVoice = ranked[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith('de')) || null;
-    voicesReady = true;
+    const voices=window.speechSynthesis?.getVoices() || [];
+    const rank=v=>(/^de[-_]DE$/i.test(v.lang)?8:0)+(v.localService?4:0)+
+      (/Anna|Katja|Conrad|Google Deutsch/i.test(v.name)?2:0)+(v.default?1:0);
+    deVoice=voices.filter(isGermanVoice).sort((a,b)=>rank(b)-rank(a))[0] || null;
     return !!deVoice;
   }
   initVoice();
-  if (window.speechSynthesis) speechSynthesis.onvoiceschanged = initVoice;
-  // Mobile browsers (iOS Safari, Android Chrome) often load voices asynchronously
-  // and may not fire voiceschanged reliably — poll for up to 6 seconds.
-  (function pollVoices() {
-    if (!window.speechSynthesis) return;
-    let tries = 0;
-    const t = setInterval(() => {
-      tries++;
-      if (initVoice() || tries > 30) clearInterval(t);
-    }, 200);
-  })();
-
-  function waitForVoice(maxMs) {
-    return new Promise((resolve) => {
-      if (deVoice || voicesReady) return resolve();
-      let waited = 0;
-      const step = 100;
-      const t = setInterval(() => {
-        initVoice();
-        waited += step;
-        if (deVoice || voicesReady || waited >= maxMs) { clearInterval(t); resolve(); }
-      }, step);
-    });
+  window.speechSynthesis?.addEventListener('voiceschanged',initVoice);
+  async function waitForVoice(ms){
+    const end=Date.now()+ms;
+    while(!initVoice() && Date.now()<end) await new Promise(r=>setTimeout(r,100));
+    return deVoice;
+  }
+  function germanSpeechText(text){
+    return (text||'').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'')
+      .replace(/\bSt\.\s+Marien/g,'Sankt Marien')
+      .replace(/([A-Za-zäöüÄÖÜß])str\.(?=\.|\s|$|[,!?:/])/g,'$1straße')
+      .replace(/\bStr\./g,'Straße').replace(/\s*\/\s*/g,' und ')
+      .replace(/\s+([,.!?])/g,'$1').replace(/\s+/g,' ').trim();
+  }
+  function voiceNotice(message){
+    let note=container.querySelector('#stadt-voice-note');
+    if(!message && !note)return;
+    if(!note){
+      note=document.createElement('button');
+      note.id='stadt-voice-note';
+      note.style.cssText='position:absolute;top:60px;left:50%;transform:translateX(-50%);max-width:70%;padding:9px 14px;border:0;border-radius:10px;color:white;background:#174a49;z-index:35;cursor:pointer';
+      note.onclick=()=>window._stadtVoiceDiag();
+      wrap.appendChild(note);
+    }
+    note.hidden=!message;
+    note.textContent=message;
   }
 
   // ════════ FC 后端 TTS（Azure 德语 KatjaNeural + OSS 缓存）════════
-  const FC_TTS_URL = 'https://pronunci-german-fyexooxdsx.cn-hangzhou.fcapp.run';
-  const FC_TTS_USER = 'guest';
-  const FC_TTS_PASS = 'a1trial';
-  const TTS_LS_KEY = 'stadt-tts-cache-v1';
+  const TTS_LS_KEY = 'stadt-tts-de-DE-v2';
   const TTS_MAX_ENTRIES = 400;
-  let fcTtsBroken = false;        // 检测到后端故障后，本会话跳过 FC，直接用浏览器 TTS
-  let currentFcAudio = null;
+  let retryCloudAt = 0;
+  const mobileSpeech=navigator.maxTouchPoints>0 || matchMedia('(pointer:coarse)').matches;
+  const mobilePlayer=mobileSpeech?new Audio():null;
+  let currentFcAudio=null, cancelPlayback=null;
+  let soundReady=!mobileSpeech, voiceEpoch=0;
+  const openingLine='Passen Sie auf! Ich zeige Ihnen den Weg zum Hauptbahnhof.';
+  const openingAudio='data:audio/mpeg;base64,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//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NIxHwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+  function resetSpeech(){
+    voiceEpoch++;
+    cancelPlayback?.();
+    window.speechSynthesis?.cancel();
+    speechQueue=Promise.resolve();
+  }
+  function startMobileDemo(){
+    const menu=container.querySelector('#stadt-menu-btn');
+    menu.disabled=!soundReady;
+    if(soundReady){runDemoWalkthrough();return;}
+    const panel=container.querySelector('#stadt-dialog');
+    panel.innerHTML='<div style="background:#fff;border-radius:16px;padding:16px;text-align:center;color:#163e38"><strong>Wegbeschreibung · 城市问路</strong><p style="margin:6px 0 12px;font-size:14px">轻点开启德语语音，听示范再指路。</p><button type="button" id="stadt-enable-audio" style="border:0;background:#12675b;color:white;padding:13px 24px;border-radius:12px;font-weight:600">▶ 开启德语语音</button></div>';
+    panel.querySelector('button').onclick=()=>{
+      soundReady=true;
+      menu.disabled=false;
+      runDemoWalkthrough(true);
+    };
+  }
+
   const ttsMemCache = new Map();  // text -> data:audio/mpeg;base64,...
 
   // 启动时从 localStorage 恢复缓存
@@ -6313,110 +6411,90 @@ ctx.fillStyle = '#e53e3e';
 
   async function fetchFcTts(text) {
     if (ttsMemCache.has(text)) return ttsMemCache.get(text);
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 8000);
-    try {
-      const resp = await fetch(FC_TTS_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'tts',
-          username: FC_TTS_USER, password: FC_TTS_PASS,
-          text: text, lang: 'de-DE'
-        }),
-        signal: ctrl.signal
-      });
-      clearTimeout(timer);
-      if (!resp.ok) throw new Error('FC TTS HTTP ' + resp.status);
-      const ct = resp.headers.get('content-type') || '';
-      if (!ct.includes('audio')) {
-        const t = await resp.text();
-        throw new Error('FC TTS non-audio: ' + ct + ' / ' + t.slice(0, 100));
-      }
-      const blob = await resp.blob();
-      const dataUrl = await new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result);
-        r.onerror = () => rej(new Error('FileReader failed'));
-        r.readAsDataURL(blob);
-      });
-      ttsMemCache.set(text, dataUrl);
-      saveTtsCacheDebounced();
-      return dataUrl;
-    } catch (e) {
-      clearTimeout(timer);
-      throw e;
-    }
+    const dataUrl=await (domesticVoice ? requestGermanAudio(text) : cloudGermanAudio(text));
+    ttsMemCache.set(text,dataUrl);
+    saveTtsCacheDebounced();
+    return dataUrl;
   }
 
-  function playFcAudio(dataUrl, noCancel) {
-    return new Promise((resolve) => {
-      if (!noCancel && currentFcAudio) {
-        try { currentFcAudio.pause(); currentFcAudio.currentTime = 0; } catch(_) {}
+  function playFcAudio(dataUrl,noCancel){
+    return new Promise((resolve,reject)=>{
+      cancelPlayback?.();
+      const audio=mobilePlayer||new Audio();
+      currentFcAudio=audio;
+      let done=false;
+      const timer=setTimeout(()=>finish(new Error('音频播放超时')),25000);
+      function finish(error){
+        if(done)return;
+        done=true;
+        clearTimeout(timer);
+        currentFcAudio=null;
+        cancelPlayback=null;
+        audio.onended=audio.onerror=null;
+        if(error){audio.pause();reject(error);}else resolve();
       }
-      const a = new Audio(dataUrl);
-      currentFcAudio = a;
-      a.onended = () => resolve();
-      a.onerror = () => resolve();
-      a.play().catch(() => resolve());
+      cancelPlayback=()=>{finish();audio.pause();};
+      audio.onended=()=>finish();
+      audio.onerror=()=>finish(new Error('音频解码失败'));
+      audio.src=dataUrl;
+      audio.play().catch(finish);
     });
   }
 
-  async function speakGermanBrowser(text, noCancel) {
-    if (!window.speechSynthesis) return;
-    if (!deVoice && !voicesReady) await waitForVoice(1500);
-    if (!deVoice) initVoice();
-    return new Promise((resolve) => {
-      if (!noCancel) speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = (deVoice && deVoice.lang) ? deVoice.lang : 'de-DE';
-      u.rate = 1.18 + Math.random() * 0.07;
-      u.pitch = 0.96 + Math.random() * 0.08;
-      u.volume = 0.92;
-      if (deVoice) u.voice = deVoice;
-      u.onend = () => resolve();
-      u.onerror = () => resolve();
-      speechSynthesis.speak(u);
-      if (text.length > 80) {
-        const keepAlive = setInterval(() => {
-          if (!speechSynthesis.speaking) { clearInterval(keepAlive); return; }
-          speechSynthesis.pause();
-          speechSynthesis.resume();
-        }, 8000);
-        u.onend = () => { clearInterval(keepAlive); resolve(); };
-      }
+  async function speakGermanBrowser(text,noCancel){
+    const epoch=voiceEpoch;
+    const synth=window.speechSynthesis;
+    const voice=synth && await waitForVoice(1600);
+    if(epoch!==voiceEpoch)return;
+    if(!voice){
+      voiceNotice('暂时没有可用的德语声音 · 点击检查');
+      return;
+    }
+    return new Promise(resolve=>{
+      if(!noCancel) synth.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.voice=voice;
+      u.lang=voice.lang.replace('_','-');
+      u.rate=.95; u.pitch=1;
+      const timer=setTimeout(()=>{ finish(); synth.cancel(); },Math.max(15000,text.length*180));
+      function finish(){ clearTimeout(timer); resolve(); }
+      u.onstart=()=>voiceNotice('');
+      u.onend=finish;
+      u.onerror=e=>{
+        if(!['interrupted','canceled'].includes(e.error))voiceNotice('德语朗读失败 · 点击检查');
+        finish();
+      };
+      synth.speak(u);
     });
   }
 
-  async function speakGerman(text, noCancel) {
-    const t = (text || '').trim();
-    if (!t) return;
-    // 优先走 FC（Azure KatjaNeural）。失败 → fallback 到浏览器 TTS
-    if (!fcTtsBroken) {
-      try {
-        const dataUrl = await fetchFcTts(t);
-        // 取到音频前 speechSynthesis 可能已经在念旧句，cancel 一下
-        if (!noCancel && window.speechSynthesis) { try { speechSynthesis.cancel(); } catch(_) {} }
-        return await playFcAudio(dataUrl, noCancel);
-      } catch (e) {
-        console.warn('[Stadt TTS] FC 失败，回退到浏览器 TTS：', e.message);
-        // 一次失败先重试一次（网络抖动很常见）；连续失败标记 fcTtsBroken
-        try {
-          const dataUrl = await fetchFcTts(t);
-          return await playFcAudio(dataUrl, noCancel);
-        } catch (e2) {
-          fcTtsBroken = true;
-          console.warn('[Stadt TTS] FC 二次失败，本次会话切到浏览器 TTS');
-        }
+  let lastQuestion='';
+  async function speakGerman(text,noCancel){
+    const epoch=voiceEpoch;
+    if(!soundReady)return;
+    const t=germanSpeechText(text);
+    if(!t)return;
+    if(ttsMemCache.has(t) || Date.now()>=retryCloudAt){
+      try{
+        const data=await fetchFcTts(t);
+        if(epoch!==voiceEpoch)return;
+        if(!noCancel)window.speechSynthesis?.cancel();
+        await playFcAudio(data,noCancel);
+        voiceNotice('');
+        return;
+      }catch(e){
+        retryCloudAt=Date.now()+30000;
+        console.warn('[Stadt] 云端朗读不可用，尝试德语声音',e.message);
       }
     }
-    return speakGermanBrowser(t, noCancel);
+    if(epoch===voiceEpoch)return speakGermanBrowser(t,noCancel);
   }
-
-  // Queue for sequential speech (no interruption)
-  let speechQueue = Promise.resolve();
-  function speakInOrder(text) {
-    speechQueue = speechQueue.then(() => speakGerman(text, true));
+  let speechQueue=Promise.resolve();
+  function speakInOrder(text){
+    const epoch=voiceEpoch;
+    speechQueue=speechQueue.then(()=>epoch===voiceEpoch?speakGerman(text,true):undefined).catch(()=>{
+      voiceNotice('德语朗读失败 · 点击检查');
+    });
     return speechQueue;
   }
 
@@ -6425,12 +6503,12 @@ ctx.fillStyle = '#e53e3e';
     initVoice();
     const support = !!window.speechSynthesis;
     const voices = support ? speechSynthesis.getVoices() : [];
-    const deVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('de'));
+    const deVoices = voices.filter(isGermanVoice);
     const ua = navigator.userAgent;
     let html = `<div style="font-weight:bold;font-size:1rem;margin-bottom:8px;color:#1a365d">🔊 德语语音诊断</div>`;
     html += `<div style="margin-bottom:8px;padding:8px;background:#f0fdf4;border-left:3px solid #16a34a;font-size:0.82rem">
       <b>🌟 主路径：FC 后端 TTS</b>（Azure KatjaNeural · de-DE）<br>
-      状态：${fcTtsBroken ? '<span style="color:#dc2626">本会话已熔断（连续失败）</span>' : '<span style="color:#16a34a">就绪</span>'}<br>
+      状态：${Date.now()<retryCloudAt ? '<span style="color:#dc2626">暂时不可用，稍后自动重试</span>' : '<span style="color:#16a34a">就绪</span>'}<br>
       本地缓存句子：${ttsMemCache.size} 条
     </div>`;
     html += `<div style="margin-bottom:6px;padding:6px 8px;background:#f9fafb;border-radius:6px;font-size:0.78rem"><b>⚙️ 备用：浏览器 SpeechSynthesis</b>（仅 FC 失败时启用）</div>`;
@@ -6491,7 +6569,7 @@ ctx.fillStyle = '#e53e3e';
       } catch (e) {
         status.style.background = '#fef2f2';
         status.style.borderLeftColor = '#dc2626';
-        status.innerHTML = `❌ FC TTS 失败：${e.message}<br>↓ 回退到浏览器 SpeechSynthesis（可能是英语）`;
+        status.innerHTML = `❌ FC TTS 失败：${e.message}<br>↓ 回退到浏览器 SpeechSynthesis（仅德语声音）`;
         speakGermanBrowser(testText, false);
       }
     };
@@ -6508,7 +6586,7 @@ ctx.fillStyle = '#e53e3e';
 
     const remaining = computePathToDest();
     const remainingBlocks = remaining.length;
-    const art = lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : 'das';
+    const art = lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : lm.name === 'Hauptbahnhof' ? 'der' : 'das';
     const prep = art === 'die' ? 'zur' : 'zum';
 
     let question;
@@ -6552,7 +6630,8 @@ ctx.fillStyle = '#e53e3e';
     }
 
     // Speak the NPC question (queued after any player speech)
-    speakInOrder(question.replace(/🎉.*?!/g, ''));
+    lastQuestion=question;
+    speakInOrder(lastQuestion);
 
     let html = `<div class="stadt-bubble">
       <div class="bubble-avatar">${currentScenario.npcEmoji || '👨'}</div>
@@ -6716,7 +6795,8 @@ ctx.fillStyle = '#e53e3e';
 
     // Speak player's response first, then proceed
     if (expr) {
-      speakInOrder(expr).then(() => {
+      const epoch=voiceEpoch;
+      speakInOrder(expr).then(() => {if(epoch!==voiceEpoch)return;
         setTimeout(doMove, 400);
       });
     } else {
@@ -6736,7 +6816,7 @@ ctx.fillStyle = '#e53e3e';
     const targetNode = remaining[n - 1].to;
     const to3 = nodeTo3D(targetNode.c, targetNode.r);
     const destFeat = getFeature(targetNode.c, targetNode.r);
-    const expr = `Ich gehe ${n} Blocks geradeaus Richtung ${destFeat.de}.`;
+    const expr = `Ich gehe ${n} Straßenblöcke geradeaus Richtung ${destFeat.de}.`;
 
     // Flash button
     const btns = document.querySelectorAll('.stadt-choice');
@@ -6768,7 +6848,8 @@ ctx.fillStyle = '#e53e3e';
     };
 
     if (expr) {
-      speakInOrder(expr).then(() => { setTimeout(doMove, 400); });
+      const epoch=voiceEpoch;
+      speakInOrder(expr).then(() => {if(epoch!==voiceEpoch)return; setTimeout(doMove, 400); });
     } else {
       doMove();
     }
@@ -6789,17 +6870,7 @@ ctx.fillStyle = '#e53e3e';
 
   window._stadtLoadScenario = function(sid) { loadScenario(sid); };
   window._stadtReplay = function() {
-    if (!currentScenario) return;
-    const lm = LANDMARKS[currentScenario.dest];
-    let q;
-    if (pathIndex === 0) {
-      q = `Entschuldigung, wie komme ich ${lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'zur' : 'zum'} ${lm.name}?`;
-    } else {
-      const ns = STREETS_NS[npcNode.c], ew = STREETS_EW[npcNode.r];
-      q = `Ich bin jetzt an der Kreuzung ${ns} / ${ew}. Wohin muss ich jetzt?`;
-    }
-    if (wrongStreak >= 2) q = 'Moment... ich bin verwirrt. Können Sie das noch einmal erklären? ' + q;
-    speakGerman(q);
+    if(lastQuestion) speakGerman(lastQuestion,false);
   };
 
   // ── 折叠/展开对话框（手机端避免遮挡场景）──
@@ -6858,6 +6929,7 @@ ctx.fillStyle = '#e53e3e';
   });
 
   buildScenarioMenu();
+  prepareGermanAudio();
   loadScenario('bahnhof');
 
   // ═══════════════════════════════════════════
@@ -7075,7 +7147,7 @@ ctx.fillStyle = '#e53e3e';
           if (dirKey !== lastAnnouncedDir && performance.now() - lastAnnounceTime > 3000) {
             lastAnnouncedDir = dirKey;
             lastAnnounceTime = performance.now();
-            const art = lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : 'das';
+            const art = lm.name === 'Apotheke' || lm.name === 'Polizeiwache' || lm.name.includes('Kirche') ? 'die' : lm.name === 'Hauptbahnhof' ? 'der' : 'das';
             const phrases = {
               vor: `${art} ${lm.name} ist vor Ihnen.`,
               links: `${art} ${lm.name} ist links von Ihnen.`,
