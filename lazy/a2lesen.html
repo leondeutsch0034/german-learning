@@ -35,6 +35,21 @@
 #page-a2lesen .lr .lr-player input[type=range]{grid-area:2/1/3/3;height:42px}
 #page-a2lesen .lr .lr-player time{grid-area:3/1/4/3}
 }
+#a2l-toc-top .lr-bar #lr-open{position:relative;text-align:left;padding:8px 30px 9px 13px;background:#164e48;color:white;line-height:1.35}
+#lr-open small{display:block;font-size:12px;color:#bce7d9;letter-spacing:.04em;margin-bottom:3px;font-variant-numeric:tabular-nums}
+#lr-open span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#lr-open:after{content:"";position:absolute;right:14px;top:44%;width:7px;height:7px;border:solid #f7d694;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#lr-open[aria-expanded=true]:after{transform:rotate(225deg);top:49%}
+#lr-library{max-height:min(54vh,520px);max-height:min(54dvh,520px);overflow:auto;overscroll-behavior:contain;padding:0 4px 6px;margin-top:10px;scroll-padding-top:68px}
+#lr-library input{position:sticky;top:0;z-index:2;box-shadow:0 7px white}
+#lr-library h3{font-size:13px;line-height:1.5;margin:16px 0 6px}
+#lr-library .lr-items{gap:5px}
+#lr-library button{display:grid;grid-template-columns:24px minmax(0,1fr) 16px;gap:8px;line-height:1.4;padding:10px;background:white;border:1px solid #e4eee9;color:#223e39}
+#lr-library button small{font-size:12px;text-align:center}
+#lr-library button[aria-current=true]{background:#e2f4eb;border-color:#72b29e;color:#134e44;font-weight:650}
+#lr-library button[aria-current=true]:after{content:"✓";color:#167263}
+@media(hover:hover){#lr-library button:hover{background:#eff8f4}}
+@media(max-width:640px){#lr-library .lr-items{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
 #page-a2lesen{background:#edf3ef!important;padding:clamp(10px,3vw,30px) 12px 80px!important;color:#203939!important}
@@ -46,7 +61,7 @@
 .lr-head h1 span{font:600 .55em system-ui}
 .lr-head p{font-size:14px;color:#d6efe9;margin:0}
 #a2l-toc-top{scroll-margin-top:85px;background:white;border-radius:18px;margin:14px 0;padding:14px;border:1px solid var(--line)}
-.lr-bar{display:grid;grid-template-columns:46px minmax(0,1fr) 46px auto;gap:8px}
+.lr-bar{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:8px}
 .lr-bar button,#a2l-article-select,.lr-library input,.lr-items button{box-sizing:border-box;font:600 15px system-ui;color:var(--ink);background:#f6faf7;border:1px solid #ccdfd8;border-radius:11px;padding:8px 12px;min-height:46px;cursor:pointer;min-width:0;width:100%;max-width:100%}
 .lr-bar button{font-size:20px;padding:0}
 .lr-bar button:disabled{opacity:.4;cursor:default}
@@ -82,7 +97,7 @@
 @media(max-width:640px){
 .lr-head svg{opacity:.3;height:76%;right:-10%}
 .lr-bar{grid-template-columns:44px minmax(0,1fr) 44px}
-.lr-bar #lr-open{grid-column:1/-1}
+
 #a2l-toc-top{padding:10px}
 #page-a2lesen .lr .a2l-nav-btn{padding:8px}
 #page-a2lesen .lr .section-body{overflow-x:auto}
@@ -159,10 +174,10 @@
       </optgroup>
     </select>
 <button type="button" aria-label="下一篇" id="lr-next">→</button>
-<button type="button" aria-controls="lr-library" aria-expanded="false" id="lr-open">文章目录</button>
+
 </div>
 <div class="lr-library" id="lr-library" hidden>
-<input type="search" aria-label="搜索文章" placeholder="搜索标题或主题，如 Berlin、柏林、住房">
+<input type="search" aria-label="搜索文章" placeholder="搜索文章，如 Berlin 或柏林">
 <output aria-live="polite"></output>
 </div></div>
 <div class="unit active" id="a2-unit-5">
@@ -4401,17 +4416,34 @@
   window.A2L_SEQ = Object.keys(IDMAP);
 
   var select=document.getElementById('a2l-article-select');
-  var library=document.getElementById('lr-library'), opener=document.getElementById('lr-open');
+  var library=document.getElementById('lr-library'), opener;
   var search=library.querySelector('input'),prev=document.getElementById('lr-prev'),next=document.getElementById('lr-next');
+  opener=document.createElement('button');
+  opener.id='lr-open';opener.type='button';
+  opener.setAttribute('aria-controls','lr-library');
+  opener.innerHTML='<small></small><span></span>';
+  select.before(opener);select.hidden=true;
   var keywords='欧洲桥梁 德国住房居住 德国学校教育体系 伊拉斯谟交换项目 新外籍劳工 移民外籍劳工 互惠生 弗赖堡互惠生 互惠生失踪 失业工作 保罗奶奶 狗拉雪橇 自行车 明斯特 搬家城市生活 魏玛歌德 柏林 汉堡 法兰克福 莱比锡 杜塞尔多夫 斯图加特 歌德文学 被动态 环境目的从句 电影豌豆 演员镜头 两位女性 语法复习 发明 巧克力历史 专利统计 哈瑞宝小熊软糖 语法复习'.split(' ');
   function panel(open){
     library.hidden=!open;
     opener.setAttribute('aria-expanded',String(open));
-    opener.textContent=open?'收起目录':'文章目录 · '+A2L_SEQ.length;
-    if(open)search.focus();
+    if(open){
+      search.value='';search.oninput();
+      var current=library.querySelector('[aria-current=true]');
+      library.scrollTop=current?current.getBoundingClientRect().top-library.getBoundingClientRect().top+library.scrollTop-library.clientHeight/2:0;
+
+    }
+    caption(select.value);
+  }
+  function caption(key){
+    var i=A2L_SEQ.indexOf(key);
+    opener.firstChild.textContent=(library.hidden?'文章目录':'收起目录')+'　'+String(i+1).padStart(2,'0')+' / '+A2L_SEQ.length;
+    var entry=library.querySelector('button[value="'+key+'"]');
+    opener.lastChild.textContent=entry?entry.lastChild.textContent:'选择文章';
   }
   function mark(key){
     var i=A2L_SEQ.indexOf(key);
+    caption(key);
     prev.disabled=i<=0;next.disabled=i>=A2L_SEQ.length-1;
     library.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-current',String(b.value===key))});
   }
@@ -4425,7 +4457,7 @@
       b.type='button';b.value=option.value;
       b.append(num,option.textContent.replace(/^\d+[a-z]? · /,''));
       b.dataset.search=normalize(group.label+' '+option.textContent+' '+(keywords[i]||''));
-      b.onclick=function(){select.focus({preventScroll:true});showA2LesenArticle(b.value)};
+      b.onclick=function(){opener.focus({preventScroll:true});showA2LesenArticle(b.value)};
       items.append(b);
     });
   });
@@ -4435,6 +4467,7 @@
       Array.from(items.children).forEach(function(b){b.hidden=!b.dataset.search.includes(q);if(!b.hidden)found++});
       items.hidden=items.previousElementSibling.hidden=!items.querySelector('button:not([hidden])');
     });
+    library.scrollTop=0;
     library.querySelector('output').textContent=found?'':'没有匹配的文章，请换个关键词。';
   };
   library.onkeydown=function(e){if(e.key==='Escape'){panel(false);opener.focus()}};
