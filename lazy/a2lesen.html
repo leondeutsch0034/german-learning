@@ -14,18 +14,80 @@
   #page-a2lesen .a2l-nav-btn{padding:.45rem .85rem;font-size:.8rem}
 }
 </style>
-<div style="max-width:860px;margin:0 auto">
-  <div style="text-align:center;background:linear-gradient(135deg,#1a3a5c,#2c5f8a);color:#fff;padding:32px 24px 24px;border-radius:20px;margin-bottom:28px;box-shadow:0 6px 20px rgba(44,95,138,.35)">
-    <h1 style="font-size:1.8rem;margin-bottom:6px">A2 阅读</h1>
-    <p style="opacity:.85;font-size:.97rem">Lesen · 《交际德语教程（第二版）A2》</p>
-  </div>
-
-<div id="a2l-toc-top" style="background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:1.6rem;overflow:hidden;max-width:860px;margin-left:auto;margin-right:auto">
-  <div style="background:#2c5f8a;color:#fff;padding:.75rem 1.2rem;font-weight:700;font-size:1rem">📋 选择文章 · Artikel wählen</div>
-  <div style="padding:.8rem 1.2rem">
-    <select id="a2l-article-select" onchange="showA2LesenArticle(this.value)" style="width:100%;padding:.65rem .8rem;border:2px solid #2c5f8a;border-radius:10px;background:#fff;color:#1a3a5c;font-size:.95rem;font-weight:600;cursor:pointer;outline:none;-webkit-appearance:menulist">
-      <option value="">— 请选择文章 · Bitte wählen —</option>
-      <optgroup label="Start-Einheit &amp; Lektion 1">
+<style>
+#page-a2lesen{background:#edf3ef!important;padding:clamp(10px,3vw,30px) 12px 80px!important;color:#203939!important}
+#page-a2lesen .lr{max-width:900px;margin:auto;overflow-wrap:anywhere;--ink:#164e48;--leaf:#167263;--line:#d5e4de}
+.lr .lr-head{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#103b3c,#246a60);border-radius:22px;padding:clamp(22px,4vw,38px);color:white}
+.lr-head svg{position:absolute;right:2%;bottom:0;height:100%;z-index:-1}
+.lr-head b{font:700 12px system-ui;letter-spacing:.15em;color:#ffdc94}
+#page-a2lesen .lr-head h1{font:normal clamp(34px,5vw,52px)/1.1 Georgia,serif;color:#fff9e8;margin:12px 0}
+.lr-head h1 span{font:600 .55em system-ui}
+.lr-head p{font-size:14px;color:#d6efe9;margin:0}
+#a2l-toc-top{scroll-margin-top:85px;background:white;border-radius:18px;margin:14px 0;padding:14px;border:1px solid var(--line)}
+.lr-bar{display:grid;grid-template-columns:46px minmax(0,1fr) 46px auto;gap:8px}
+.lr-bar button,#a2l-article-select,.lr-library input,.lr-items button{box-sizing:border-box;font:600 15px system-ui;color:var(--ink);background:#f6faf7;border:1px solid #ccdfd8;border-radius:11px;padding:8px 12px;min-height:46px;cursor:pointer;min-width:0;width:100%;max-width:100%}
+.lr-bar button{font-size:20px;padding:0}
+.lr-bar button:disabled{opacity:.4;cursor:default}
+.lr-bar #lr-open,#page-a2lesen .lr .btn-check{font-size:15px;padding:9px 18px;background:var(--ink);color:white}
+.lr-library{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.lr-library input{cursor:text;background:white;font-size:16px;font-weight:400}
+.lr-library h3{font-size:14px;margin:20px 0 8px;color:#476962}
+.lr-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:7px}
+.lr-items button{display:flex;align-items:center;text-align:left;font-weight:500;gap:10px}
+.lr-items small{color:#59756d;font:12px monospace}
+.lr-items button[aria-current=true],.lr-items button:hover,.lr-bar button:enabled:hover{background:#d9eee6;border-color:#62a996}
+.lr [hidden]{display:none!important}
+#page-a2lesen .lr .section{max-width:none;border-radius:18px;background:#fff;box-shadow:0 8px 28px #143d3810;border:1px solid var(--line)}
+#page-a2lesen .lr .section-header{background:#e0efe9;color:#123e39;font-size:clamp(18px,3vw,23px);line-height:1.45;padding:20px clamp(16px,4vw,36px)}
+#page-a2lesen .lr .section-header span{display:block;margin-top:5px;color:#355e56}
+#page-a2lesen .lr .section-body{padding:clamp(14px,4vw,36px);line-height:1.85}
+#page-a2lesen .lr .passage{background:#faf8f0;border:1px solid #ece7d7;border-radius:14px;padding:clamp(16px,3vw,26px);font:normal clamp(18px,2.4vw,20px)/1.85 Georgia,serif;color:#243b39}
+#page-a2lesen .lr .a2l-audio{background:#eff6f3;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+#page-a2lesen .lr .a2l-audio-label{color:var(--ink)}
+#page-a2lesen .lr .rule-box{border-radius:10px;line-height:1.85}
+#page-a2lesen .lr .mcq-item{padding:16px 0;border-bottom:1px solid var(--line);margin:0}
+#page-a2lesen .lr .mcq-item>p{font-size:16px;margin-bottom:10px}
+#page-a2lesen .lr .mcq-options{gap:8px;flex-wrap:wrap}
+#page-a2lesen .lr .mcq-options label{padding:10px 14px;min-height:44px;border-radius:11px;cursor:pointer;white-space:normal}
+#page-a2lesen .lr .mcq-options label:not(.correct-ans):not(.wrong-ans):has(input:checked){background:#e0f3eb;color:var(--ink);border-color:var(--leaf)}
+#page-a2lesen .lr input{accent-color:var(--leaf)}
+#page-a2lesen .lr .btn,#page-a2lesen .lr .a2l-nav-btn{min-height:44px;border-radius:11px;white-space:normal;max-width:100%}
+#page-a2lesen .lr :is(.btn-show,.a2l-nav-btn){background:#ebf5f1;color:#15594d;border:1px solid #badbd0}
+#page-a2lesen .lr .answer-box{line-height:1.9;border-radius:12px}
+.lr .section-body :is(audio,img,select,input){max-width:100%;box-sizing:border-box}
+.lr .lr-table{overflow-x:auto;max-width:100%}
+.lr :focus-visible{outline:3px solid #bb7629;outline-offset:2px}
+@media(max-width:640px){
+.lr-head svg{opacity:.3;height:76%;right:-10%}
+.lr-bar{grid-template-columns:44px minmax(0,1fr) 44px}
+.lr-bar #lr-open{grid-column:1/-1}
+#a2l-toc-top{padding:10px}
+#page-a2lesen .lr .a2l-nav-btn{padding:8px}
+#page-a2lesen .lr .section-body{overflow-x:auto}
+}
+</style>
+<div class="lr">
+<header class="lr-head">
+<svg viewBox="0 0 320 200" aria-hidden="true">
+<circle cx="176" cy="109" r="85" fill="#f7cf86"/>
+<path fill="#d69454" d="M90 114l36-32 40 37 32-27 63 37v42H90"/>
+<path fill="#286058" d="M77 149v-24h57v-23h13V81l6-36 6 36v31h24V98h22v24h67v43H77"/>
+<path fill="#122f35" d="M32 180l24-60q69-10 112 26 52-34 111-25l24 59q-73-11-135 10Q105 168 32 180"/>
+<path fill="#f5dcac" d="M45 171l13-60 109 32 106-32 17 60q-67-8-123 14-57-21-122-14"/>
+<path fill="#fff6de" d="M52 164l15-62q64 0 100 41v39q-52-22-115-18"/>
+<path fill="#f9e8bf" d="M167 182v-39q37-40 99-41l16 62q-59-4-115 18"/>
+<path fill="none" stroke="#c49d68" stroke-width="2" d="M77 118q42 3 74 26m-77-15q46 3 77 24m36-9q26-22 69-26m-69 35q26-21 72-24"/>
+<path fill="#c0583b" d="M217 164l16-3 6 31-10-5-7 9z"/>
+</svg>
+<b>A2　 /　 LESEVERSTEHEN</b>
+<h1>Lesen　<span>阅读</span></h1>
+<p>《交际德语教程（第二版）A2》</p>
+</header>
+<div id="a2l-toc-top">
+<div class="lr-bar">
+<button type="button" aria-label="上一篇" id="lr-prev">←</button>
+<select id="a2l-article-select" aria-label="选择阅读文章" onchange="showA2LesenArticle(this.value)">
+<optgroup label="Start-Einheit &amp; Lektion 1">
         <option value="s0">0 · Brücken in Europa</option>
         <option value="s0b">0b · Wohnen in Deutschland</option>
         <option value="s1">1 · Das deutsche Schulsystem</option>
@@ -74,9 +136,13 @@
         <option value="review16">16e · 📝 语法表达复习</option>
       </optgroup>
     </select>
-  </div>
+<button type="button" aria-label="下一篇" id="lr-next">→</button>
+<button type="button" aria-controls="lr-library" aria-expanded="false" id="lr-open">文章目录</button>
 </div>
-
+<div class="lr-library" id="lr-library" hidden>
+<input type="search" aria-label="搜索文章" placeholder="搜索标题或主题，如 Berlin、柏林、住房">
+<output aria-live="polite"></output>
+</div></div>
 <div class="unit active" id="a2-unit-5">
 
   <!-- 阅读理解 0 · Brücken in Europa -->
@@ -3064,7 +3130,6 @@
         <div class="t-row-click" onclick="var n=this.querySelector('.umwe');n.style.display=n.style.display==='none'?'inline':'none'">3. Sie pflanzen Bäume, <input type="text" style="width:100px;border:none;border-bottom:2px solid #2c5f8a;padding:2px 6px;font-size:.9rem;outline:none;background:transparent" placeholder="______"> die Luft sauberer wird. <span class="umwe t-fb-ok">→ damit</span></div>
         <div style="cursor:pointer;padding:.4rem 0" onclick="var n=this.querySelector('.umwe');n.style.display=n.style.display==='none'?'inline':'none'">4. Sie reparieren alte Dinge, <input type="text" style="width:100px;border:none;border-bottom:2px solid #2c5f8a;padding:2px 6px;font-size:.9rem;outline:none;background:transparent" placeholder="______"> sie nicht wegzuwerfen. <span class="umwe t-fb-ok">→ um</span></div>
         </div>
-      </div>
 
       <!-- 语法速查：damit / um...zu -->
       <div style="margin-top:1.2rem;background:linear-gradient(135deg,#e8f0f8,#f5f0f8);border:2px solid #b0c4de;border-radius:12px;padding:1rem 1.2rem">
@@ -4313,6 +4378,53 @@
   };
   window.A2L_SEQ = Object.keys(IDMAP);
 
+  var select=document.getElementById('a2l-article-select');
+  var library=document.getElementById('lr-library'), opener=document.getElementById('lr-open');
+  var search=library.querySelector('input'),prev=document.getElementById('lr-prev'),next=document.getElementById('lr-next');
+  var keywords='欧洲桥梁 德国住房居住 德国学校教育体系 伊拉斯谟交换项目 新外籍劳工 移民外籍劳工 互惠生 弗赖堡互惠生 互惠生失踪 失业工作 保罗奶奶 狗拉雪橇 自行车 明斯特 搬家城市生活 魏玛歌德 柏林 汉堡 法兰克福 莱比锡 杜塞尔多夫 斯图加特 歌德文学 被动态 环境目的从句 电影豌豆 演员镜头 两位女性 语法复习 发明 巧克力历史 专利统计 哈瑞宝小熊软糖 语法复习'.split(' ');
+  function panel(open){
+    library.hidden=!open;
+    opener.setAttribute('aria-expanded',String(open));
+    opener.textContent=open?'收起目录':'文章目录 · '+A2L_SEQ.length;
+    if(open)search.focus();
+  }
+  function mark(key){
+    var i=A2L_SEQ.indexOf(key);
+    prev.disabled=i<=0;next.disabled=i>=A2L_SEQ.length-1;
+    library.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-current',String(b.value===key))});
+  }
+  function normalize(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss')}
+  Array.from(select.querySelectorAll('optgroup')).forEach(function(group){
+    var h=document.createElement('h3'),items=document.createElement('div');
+    h.textContent=group.label;items.className='lr-items';library.append(h,items);
+    Array.from(group.children).forEach(function(option){
+      var i=A2L_SEQ.indexOf(option.value),b=document.createElement('button'),num=document.createElement('small');
+      num.textContent=String(i+1).padStart(2,'0');
+      b.type='button';b.value=option.value;
+      b.append(num,option.textContent.replace(/^\d+[a-z]? · /,''));
+      b.dataset.search=normalize(group.label+' '+option.textContent+' '+(keywords[i]||''));
+      b.onclick=function(){select.focus({preventScroll:true});showA2LesenArticle(b.value)};
+      items.append(b);
+    });
+  });
+  search.oninput=function(){
+    var found=0,q=normalize(search.value.trim());
+    library.querySelectorAll('.lr-items').forEach(function(items){
+      Array.from(items.children).forEach(function(b){b.hidden=!b.dataset.search.includes(q);if(!b.hidden)found++});
+      items.hidden=items.previousElementSibling.hidden=!items.querySelector('button:not([hidden])');
+    });
+    library.querySelector('output').textContent=found?'':'没有匹配的文章，请换个关键词。';
+  };
+  library.onkeydown=function(e){if(e.key==='Escape'){panel(false);opener.focus()}};
+  opener.onclick=function(){panel(library.hidden)};
+  prev.onclick=function(){showA2LesenArticle(A2L_SEQ[A2L_SEQ.indexOf(select.value)-1])};
+  next.onclick=function(){showA2LesenArticle(A2L_SEQ[A2L_SEQ.indexOf(select.value)+1])};
+  panel(false);
+  document.querySelectorAll('#page-a2lesen .lr table').forEach(function(table){
+    if(table.closest('.lr-table'))return;
+    var wrap=document.createElement('div');wrap.className='lr-table';
+    table.before(wrap);wrap.append(table);
+  });
   function getEl(key){ return document.getElementById(IDMAP[key]); }
 
   function hideAll(){
@@ -4325,6 +4437,7 @@
     hideAll();
     var sec = getEl(n);
     if(!sec) return;
+    panel(false);mark(n);
     sec.style.display = '';
     if(sel && String(sel.value)!==String(n)) sel.value = String(n);
     /* 更新所有导航按钮状态 */
@@ -4347,6 +4460,7 @@
     if(first) first.style.display = '';
     var sel = document.getElementById('a2l-article-select');
     if(sel) sel.value = 's0';
+    mark('s0');
     /* 给每个 section 尾部注入导航按钮 */
     window.A2L_SEQ.forEach(function(key, idx){
       var sec = getEl(key);
