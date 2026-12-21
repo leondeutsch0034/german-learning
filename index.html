@@ -12645,31 +12645,103 @@ function brToggleSample4() {
 <!-- ══════════════════════════════════════════════
      阅读朗读页 HTML
 ══════════════════════════════════════════════ -->
+<style id="a1-reader-ui">
+#ls-toc-top{scroll-margin-top:85px;background:white;border-radius:18px;margin:14px 0;padding:14px;border:1px solid var(--line)}
+.a1dir-bar{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:8px}
+.a1dir-bar button,#lesen-article-select,.a1dir-library input,.a1dir-items button{box-sizing:border-box;font:600 15px system-ui;color:var(--ink);background:#f6faf7;border:1px solid #ccdfd8;border-radius:11px;padding:8px 12px;min-height:46px;cursor:pointer;min-width:0;width:100%;max-width:100%}
+.a1dir-bar button{font-size:20px;padding:0}
+.a1dir-bar button:disabled{opacity:.4;cursor:default}
+.a1dir-bar #a1dir-open{font-size:15px;padding:9px 18px;background:var(--ink);color:white}
+.a1dir-library{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.a1dir-library input{cursor:text;background:white;font-size:16px;font-weight:400}
+.a1dir-library h3{font-size:14px;margin:20px 0 8px;color:#476962}
+.a1dir-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:7px}
+.a1dir-items button{display:flex;align-items:center;text-align:left;font-weight:500;gap:10px}
+.a1dir-items small{color:#59756d;font:12px monospace}
+.a1dir-items button[aria-current=true],.a1dir-items button:hover,.a1dir-bar button:enabled:hover{background:#d9eee6;border-color:#62a996}
+.lr [hidden]{display:none!important}
+#ls-toc-top .a1dir-bar #a1dir-open{position:relative;text-align:left;padding:8px 30px 9px 13px;background:#164e48;color:white;line-height:1.35}
+#a1dir-open small{display:block;font-size:12px;color:#bce7d9;letter-spacing:.04em;margin-bottom:3px;font-variant-numeric:tabular-nums}
+#a1dir-open span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#a1dir-open:after{content:"";position:absolute;right:14px;top:44%;width:7px;height:7px;border:solid #f7d694;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#a1dir-open[aria-expanded=true]:after{transform:rotate(225deg);top:49%}
+#a1dir-library{max-height:min(54vh,520px);max-height:min(54dvh,520px);overflow:auto;overscroll-behavior:contain;padding:0 4px 6px;margin-top:10px;scroll-padding-top:68px}
+#a1dir-library input{position:sticky;top:0;z-index:2;box-shadow:0 7px white}
+#a1dir-library h3{font-size:13px;line-height:1.5;margin:16px 0 6px}
+#a1dir-library .a1dir-items{gap:5px}
+#a1dir-library button{display:grid;grid-template-columns:24px minmax(0,1fr) 16px;gap:8px;line-height:1.4;padding:10px;background:white;border:1px solid #e4eee9;color:#223e39}
+#a1dir-library button small{font-size:12px;text-align:center}
+#a1dir-library button[aria-current=true]{background:#e2f4eb;border-color:#72b29e;color:#134e44;font-weight:650}
+#a1dir-library button[aria-current=true]:after{content:"✓";color:#167263}
+@media(hover:hover){#a1dir-library button:hover{background:#eff8f4}}
+@media(max-width:640px){#a1dir-library .a1dir-items{grid-template-columns:minmax(0,1fr)}}
+#page-lesen{background:#edf3ef;color:#203939;padding:clamp(10px,3vw,30px) 12px 76px;--ink:#164e48;--line:#d5e4de}
+#page-lesen .a1dir{max-width:900px;margin:auto;overflow-wrap:anywhere}
+#page-lesen header.a1dir-head{text-align:left;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#103b3c,#246a60);border-radius:22px!important;padding:clamp(22px,4vw,38px)!important;color:white;margin:0!important}
+.a1dir-head svg{position:absolute;right:2%;bottom:0;height:100%;z-index:-1}
+.a1dir-head b{font:700 12px system-ui;letter-spacing:.15em;color:#ffdc94}
+#page-lesen .a1dir-head h1{font:normal clamp(32px,5vw,48px)/1.12 Georgia,serif!important;color:#fff9e8;letter-spacing:-.02em;margin:12px 0}
+#page-lesen .a1dir-head p{color:#d6efe9;margin:0}
+#page-lesen [hidden]{display:none!important}
+#page-lesen .ls-section{border-radius:18px;border:1px solid var(--line);box-shadow:0 8px 28px #143d3810}
+#page-lesen .ls-section-header{background:#dfefe8;color:#143f3b;font-size:clamp(18px,3vw,22px);line-height:1.5;padding:18px clamp(15px,4vw,32px)}
+#page-lesen .ls-section-body{padding:clamp(14px,4vw,32px)!important}
+#page-lesen .ls-passage{background:#fbf9f1;border:1px solid #ece6d6;border-radius:14px;padding:clamp(15px,3vw,26px)!important;font:normal clamp(18px,2.4vw,20px)/1.95 Georgia,serif!important;color:#203936;margin:14px 0}
+#page-lesen .a1s.a1on{background:#c5efdf;color:#104f46;box-shadow:0 0 0 2px #c5efdf}
+#page-lesen .a1lp{margin:0 0 16px;background:#eff7f4;border:1px solid #d5e8e0;border-radius:14px;padding:13px}
+#page-lesen .a1lp-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px}
+#page-lesen .a1lp-btn,#a1lp-sheet .a1lp-btn,#page-lesen .ls-btn{border-radius:11px;min-height:44px;background:#145c51;color:white;border:0;padding:9px 14px;font:600 14px system-ui;cursor:pointer}
+#page-lesen .a1lp-spd,#page-lesen :is(.ls-btn-show,.ls-btn-reset),#a1lp-sheet .a1lp-loop:not(.on),#a1lp-sheet .a1lp-x{background:white;color:#15594d;border:1px solid #badbd0}
+#page-lesen :is(.a1lp-time,.a1lp-hint),#a1lp-sheet .a1lp-q{color:#446660}
+#page-lesen .a1lp-hint{margin-top:6px;font-size:13px}
+#page-lesen .a1lp-range{appearance:none;-webkit-appearance:none;border:none;background:transparent;margin:0;width:100%;min-width:0;height:42px;touch-action:pan-y;cursor:pointer;accent-color:#147567}
+.a1lp-range::-webkit-slider-runnable-track{height:6px;border-radius:8px;background:linear-gradient(to right,#167263 var(--pos,0%),#bfd6d0 var(--pos,0%))}
+.a1lp-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:18px;height:18px;border:2px solid white;border-radius:50%;margin-top:-6px;background:#147567;box-shadow:0 1px 4px #163c3866}
+.a1lp-range::-moz-range-track{background:#bfd6d0;height:6px;border-radius:8px}
+.a1lp-range::-moz-range-progress{background:#167263;height:6px}
+#page-lesen .ls-mcq-options label{padding:10px 14px;border-radius:10px;min-height:44px;accent-color:#147567}
+#page-lesen .ls-mcq-options label:not(.correct):not(.wrong):has(input:checked){background:#e0f3eb;border-color:#167263}
+#page-lesen .ls-answer-box{border-radius:12px;line-height:1.9}
+#page-lesen .a1dir-source{font-size:13px;line-height:1.8;color:#47645f;margin:18px 6px}
+#page-lesen :focus-visible{outline:3px solid #b87822;outline-offset:2px}
+#a1lp-sheet{border-color:#bdd9d3}
+@media(max-width:680px){
+.a1dir-head svg{opacity:.25;height:80%;right:-10%}
+#page-lesen .a1lp-bar{grid-template-columns:1fr auto;gap:2px 8px}
+#page-lesen .a1lp-spd{grid-area:1/2}
+#page-lesen .a1lp-range{grid-area:2/1/3/3}
+#page-lesen .a1lp-time{grid-area:3/1/4/3;text-align:center}
+#page-lesen .a1dir-bar{grid-template-columns:44px minmax(0,1fr) 44px}
+}
+.a1dir-foot{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#page-lesen .a1dir-foot button{padding:10px;white-space:nowrap}
+.a1dir-foot button:disabled{opacity:.38}
+@media print{#page-lesen :is(.a1dir-foot,#ls-toc-top,.a1lp,.a1dir-head,.ls-backtotoc){display:none!important}}
+</style>
 <div id="page-lesen" class="page">
-
-<header>
-  <h1>📖 阅读朗读</h1>
-  <p>Lesen &amp; Vorlesen · A1 短文精读 · 点句朗读 · 理解练习</p>
+<div class="a1dir">
+<header class="a1dir-head">
+<svg viewBox="0 0 320 200" aria-hidden="true">
+<circle cx="176" cy="109" r="85" fill="#f7cf86"/>
+<path fill="#d69454" d="M90 114l36-32 40 37 32-27 63 37v42H90"/>
+<path fill="#286058" d="M77 149v-24h57v-23h13V81l6-36 6 36v31h24V98h22v24h67v43H77"/>
+<path fill="#122f35" d="M32 180l24-60q69-10 112 26 52-34 111-25l24 59q-73-11-135 10Q105 168 32 180"/>
+<path fill="#f5dcac" d="M45 171l13-60 109 32 106-32 17 60q-67-8-123 14-57-21-122-14"/>
+<path fill="#fff6de" d="M52 164l15-62q64 0 100 41v39q-52-22-115-18"/>
+<path fill="#f9e8bf" d="M167 182v-39q37-40 99-41l16 62q-59-4-115 18"/>
+<path fill="none" stroke="#c49d68" stroke-width="2" d="M77 118q42 3 74 26m-77-15q46 3 77 24m36-9q26-22 69-26m-69 35q26-21 72-24"/>
+<path fill="#c0583b" d="M217 164l16-3 6 31-10-5-7 9z"/>
+</svg>
+<b>A1　 /　 阅读与朗读</b>
+<h1>Lesen &amp; Vorlesen</h1>
+<p>短文精读 · 逐句跟读 · Goethe A1 阅读 Teil 1–3</p>
 </header>
-
-<div class="ls-info-bar">
-  <span>🎯 <strong>目标：</strong>训练朗读语感，同步提升阅读理解</span>
-  <span>🔊 <strong>用法：</strong>双击任意一句，可从该句起读或循环；长按可复制原文、查词</span>
-  <span>📌 <strong>考点：</strong>Goethe A1 阅读部分 Teil 1–3</span>
-</div>
-
-<div style="text-align:center;font-size:.82rem;color:#92400e;margin-bottom:1.2rem;padding:10px 18px;background:#fefce8;border:1px solid #fde68a;border-radius:10px;max-width:860px;margin-left:auto;margin-right:auto">
-  📚 <strong>内容来源：</strong>本栏目多数短文与对话选自《<strong>交际德语教程</strong>》（Studio [21]）第二版及第三版，由教师整理编排，仅供课堂教学使用。
-</div>
-<!-- ══════════════════════ 目录 Inhaltsverzeichnis ══════════════════════ -->
-<div id="ls-toc-top" style="background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:1.6rem;overflow:hidden;max-width:860px;margin-left:auto;margin-right:auto">
-  <div style="background:linear-gradient(90deg,#b45309,#d97706);color:#fff;padding:.75rem 1.2rem;font-weight:700;font-size:1rem">📋 目录 Inhaltsverzeichnis &nbsp;<span style="font-weight:400;opacity:.85;font-size:.85rem">· 共 34 篇</span></div>
-  <div style="padding:1rem 1.2rem">
-    <label for="lesen-article-select" style="display:block;font-size:.85rem;color:#92400e;font-weight:600;margin-bottom:.5rem">选择文章 · Artikel wählen：</label>
-    <select id="lesen-article-select" onchange="showLesenArticle(this.value)"
-            style="width:100%;padding:.7rem .9rem;border:2px solid #d97706;border-radius:10px;background:#fffbeb;color:#7c2d12;font-size:.98rem;font-weight:600;cursor:pointer;outline:none;-webkit-appearance:menulist">
-      <option value="">— 请选择一篇文章 —</option>
-      <option value="1">① Zaira Franca</option>
+<div id="ls-toc-top">
+<div class="a1dir-bar">
+<button type="button" id="a1dir-prev" aria-label="上一篇">←</button>
+<button type="button" id="a1dir-open" hidden aria-expanded="false" aria-controls="a1dir-library"><small></small><span></span></button>
+<select id="lesen-article-select" aria-label="选择文章" onchange="showLesenArticle(this.value)">
+<option value="1">① Zaira Franca</option>
       <option value="2">② Vedat Arslan</option>
       <option value="3">③ Hong Cai</option>
       <option value="4">④ Zahlen im Alltag</option>
@@ -12704,19 +12776,22 @@ function brToggleSample4() {
       <option value="33">㉝ Krankenpfleger</option>
       <option value="34">㉞ Beim türkischen Friseur</option>
     </select>
-    <div style="font-size:.8rem;color:#a16207;margin-top:.6rem;line-height:1.5">💡 选择后只显示该篇，方便单独阅读或打印；想换文章再用上面的下拉框。</div>
-  </div>
+<button type="button" id="a1dir-next" aria-label="下一篇">→</button>
 </div>
-<!-- ══════════════════════ 目录结束 ══════════════════════ -->
-
+<div class="a1dir-library" id="a1dir-library" hidden>
+<input type="search" aria-label="搜索文章" placeholder="搜索文章，如 Café 或问路">
+<output aria-live="polite"></output>
+</div>
+</div>
 <div class="ls-section">
   <div class="ls-section-header">① 阅读理解 · Zaira Franca</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s1-zaira-franca-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.312],[3.312,6.187],[6.187,11.062],[11.062,14.112],[14.112,19.525],[19.525,22.312],[22.312,28.937]]</script></div>
 
     <div class="ls-passage"><strong>Zaira Franca</strong><br><br>
       <span class="a1s" data-i="0">Zaira Franca lebt in Sao Paulo.</span><span class="a1s" data-i="1"> Sie arbeitet bei BASF.</span><span class="a1s" data-i="2"> Sie lernt Deutsch im Goethe-Institut, im A1-Kurs.</span><span class="a1s" data-i="3"> Sie lebt allein und hat ein Kind.</span><span class="a1s" data-i="4"> Luisa ist 12 und geht in das Colégio Visconde in Porto Seguro.</span><span class="a1s" data-i="5"> Zaira möchte Deutsch lernen.</span><span class="a1s" data-i="6"> Sie sagt: „Deutsch ist wichtig für meine Arbeit und die Kurse im Goethe-Institut machen Spaß."
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s1-zaira-franca-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.312],[3.312,6.187],[6.187,11.062],[11.062,14.112],[14.112,19.525],[19.525,22.312],[22.312,28.937]]</script></div>
+
 
     <button class="ls-btn ls-btn-show" onclick="lsToggle('zaira-trans')">显示/隐藏 中文翻译</button>
     <div class="ls-answer-box" id="zaira-trans">
@@ -12803,11 +12878,12 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">② 阅读理解 · Vedat Arslan</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s1-vedat-arslan-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,4.512],[4.512,8.487],[8.487,11.3],[11.3,15.537],[15.537,18.687],[18.687,21.775],[21.775,25.912],[25.912,28.85],[28.85,33.05],[33.05,37.8]]</script></div>
 
     <div class="ls-passage"><strong>Vedat Arslan</strong><br><br>
       <span class="a1s" data-i="0">Vedat Arslan kommt aus der Türkei, aus Erzurum.</span><span class="a1s" data-i="1"> Er lernt Deutsch an der Volkshochschule in Köln.</span><span class="a1s" data-i="2"> Er ist verheiratet mit Seval.</span><span class="a1s" data-i="3"> Sie haben zwei Kinder, Yasemin und Volkan.</span><span class="a1s" data-i="4"> Vedat hat im Moment keine Arbeit.</span><span class="a1s" data-i="5"> Seval arbeitet bei der Telekom.</span><span class="a1s" data-i="6"> Die Arslans wohnen seit 2009 in Köln.</span><span class="a1s" data-i="7"> Sie sprechen Türkisch und Deutsch.</span><span class="a1s" data-i="8"> Yasemin und Volkan lernen Englisch in der Schule.</span><span class="a1s" data-i="9"> Die Arslans sagen: „Deutschland ist unsere neue Heimat."
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s1-vedat-arslan-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,4.512],[4.512,8.487],[8.487,11.3],[11.3,15.537],[15.537,18.687],[18.687,21.775],[21.775,25.912],[25.912,28.85],[28.85,33.05],[33.05,37.8]]</script></div>
+
 
 
     
@@ -12894,11 +12970,12 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">③ 阅读理解 · Hong Cai</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s1-hong-cai-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,2.537],[2.537,7.175],[7.175,13.225],[13.225,16.562],[16.562,18.737],[18.737,21.887],[21.887,24.312],[24.312,27.162],[27.162,31.125]]</script></div>
 
     <div class="ls-passage"><strong>Hong Cai</strong><br><br>
       <span class="a1s" data-i="0">Hong Cai ist Studentin.</span><span class="a1s" data-i="1"> Sie lebt in Shanghai und studiert an der Tongji Universität.</span><span class="a1s" data-i="2"> Sie ist 21 und möchte in Deutschland Biologie oder Chemie studieren.</span><span class="a1s" data-i="3"> Ihre Hobbys sind Musik und Sport.</span><span class="a1s" data-i="4"> Sie spielt Gitarre.</span><span class="a1s" data-i="5"> Ihre Freundin Jin studiert Englisch.</span><span class="a1s" data-i="6"> Sie möchte nach Kanada.</span><span class="a1s" data-i="7"> Deutsch ist für Hong Cai Musik.</span><span class="a1s" data-i="8"> Sie sagt: „Ich liebe Beethoven und Schubert."
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s1-hong-cai-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,2.537],[2.537,7.175],[7.175,13.225],[13.225,16.562],[16.562,18.737],[18.737,21.887],[21.887,24.312],[24.312,27.162],[27.162,31.125]]</script></div>
+
 
     <button class="ls-btn ls-btn-show" onclick="lsToggle('hong-trans')">显示/隐藏 中文翻译</button>
     <div class="ls-answer-box" id="hong-trans">
@@ -12987,6 +13064,7 @@ function brToggleSample4() {
   <div class="ls-section">
     <div class="ls-section-header">④ 阅读理解 · Zahlen im Alltag</div>
     <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s2-zahlen-im-alltag-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,5.625],[5.625,11.225],[11.225,15.362],[15.362,18.762],[18.762,24.55],[24.55,29.325],[29.325,35.25],[35.25,38.8],[38.8,42.65],[42.65,46.875],[46.875,52.175],[52.175,56.375],[56.375,60.062],[60.062,63.8]]</script></div>
       <div class="ls-passage"><strong>Zahlen im Alltag</strong><br><br>
         <span class="a1s" data-i="0">Ich bin zwanzig Jahre alt und wohne in einer Stadt mit dreihundert Einwohnern.</span><span class="a1s" data-i="1"> Mein Freund ist vierundzwanzig und arbeitet seit zwei Jahren in einem Büro.<br><br></span><span class="a1s" data-i="2">
         Im Supermarkt kostet das Brot einundzwanzig Cent.</span><span class="a1s" data-i="3"> Die Milch kostet neunundneunzig Cent.</span><span class="a1s" data-i="4"> Ich bezahle mit einem Fünfzig-Euro-Schein und bekomme achtundzwanzig Euro zurück.<br><br></span><span class="a1s" data-i="5">
@@ -12994,7 +13072,7 @@ function brToggleSample4() {
         Der Bus kommt um achtzehn Uhr fünfundvierzig.</span><span class="a1s" data-i="9"> Der Zug fährt um neunzehn Uhr dreißig ab.</span><span class="a1s" data-i="10"> Ich warte fünfzehn Minuten am Bahnhof und lese ein Buch.<br><br></span><span class="a1s" data-i="11">
         In meiner Klasse lernen zweiundzwanzig Schüler Deutsch.</span><span class="a1s" data-i="12"> Unser Lehrer unterrichtet seit dreißig Jahren.</span><span class="a1s" data-i="13"> Er kennt hundert deutsche Lieder und singt sie gern.
       </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s2-zahlen-im-alltag-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,5.625],[5.625,11.225],[11.225,15.362],[15.362,18.762],[18.762,24.55],[24.55,29.325],[29.325,35.25],[35.25,38.8],[38.8,42.65],[42.65,46.875],[46.875,52.175],[52.175,56.375],[56.375,60.062],[60.062,63.8]]</script></div>
+
 
       
       <button class="ls-btn ls-btn-show" onclick="lsToggle('zahlen-trans')">显示/隐藏 中文翻译</button>
@@ -13080,6 +13158,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑤ 对话朗读 · Gespräche im Café &nbsp;<span style="font-size:.82rem;font-weight:400;opacity:.85">Lektion 1 · Ü1–2</span></div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s3-gespraeche-im-cafe-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.025],[3.025,5.35],[5.35,7.975],[7.975,11.8],[11.8,14.312],[14.312,15.725],[15.725,18.25],[18.25,20.75],[20.75,23.337],[23.337,25.3],[25.3,27.012],[27.012,29.275],[29.275,31.712],[31.712,34.4],[34.4,37.675],[37.675,40.212],[40.212,41.575],[41.575,43.525],[43.525,45.25],[45.25,47.75],[47.75,49.712],[49.712,52.075],[52.075,53.637],[53.637,57.712]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🎯 <strong>Situation:</strong> Im Deutschkurs — Leute kennenlernen und Getränke bestellen
@@ -13113,7 +13192,7 @@ function brToggleSample4() {
       </div>
 
     </div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s3-gespraeche-im-cafe-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.025],[3.025,5.35],[5.35,7.975],[7.975,11.8],[11.8,14.312],[14.312,15.725],[15.725,18.25],[18.25,20.75],[20.75,23.337],[23.337,25.3],[25.3,27.012],[27.012,29.275],[29.275,31.712],[31.712,34.4],[34.4,37.675],[37.675,40.212],[40.212,41.575],[41.575,43.525],[43.525,45.25],[45.25,47.75],[47.75,49.712],[49.712,52.075],[52.075,53.637],[53.637,57.712]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7">
@@ -13133,6 +13212,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑥ 朗读短文 · Nachbarn von Deutschland</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s4-nachbarn-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,4.3],[4.3,6.825],[6.825,10.85],[10.85,15.687],[15.687,20.05],[20.05,24.012],[24.012,27.45],[27.45,34.45],[34.45,37.662],[37.662,40.837],[40.837,46.837],[46.837,53.312],[53.312,57.012],[57.012,63.237],[63.237,67.525],[67.525,70.912],[70.912,74.562]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🌍 <strong>Thema:</strong> Deutschlands Nachbarländer und ihre Sprachen
@@ -13141,7 +13221,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Deutschland liegt im Zentrum von (West-)Europa.</span><span class="a1s" data-i="1"> Es hat <strong>neun Nachbarländer</strong>.</span><span class="a1s" data-i="2"> Im Osten liegt <strong>Polen</strong>, hier spricht man Polnisch.</span><span class="a1s" data-i="3"> Südlich von Polen liegt <strong>Tschechien</strong>, dort spricht man Tschechisch.</span><span class="a1s" data-i="4"> Südlich von Deutschland liegen <strong>Österreich</strong> und die <strong>Schweiz</strong>.</span><span class="a1s" data-i="5"> In Österreich spricht man Deutsch und Slowenisch.</span><span class="a1s" data-i="6"> Westlich von Österreich liegt die Schweiz.</span><span class="a1s" data-i="7"> Hier spricht man vier Sprachen: Deutsch, Italienisch, Französisch und Rätoromanisch.</span><span class="a1s" data-i="8"> Französisch spricht man in <strong>Frankreich</strong>.</span><span class="a1s" data-i="9"> Das liegt südwestlich von Deutschland.</span><span class="a1s" data-i="10"> Im Westen und Nordwesten sind <strong>Luxemburg</strong>, <strong>Belgien</strong> und die <strong>Niederlande</strong>.</span><span class="a1s" data-i="11"> In Luxemburg spricht man drei Sprachen: Deutsch, Französisch und Luxemburgisch.</span><span class="a1s" data-i="12"> Das ist die Nationalsprache in Luxemburg.</span><span class="a1s" data-i="13"> In Belgien spricht man auch drei Sprachen: Niederländisch, Deutsch und Französisch.</span><span class="a1s" data-i="14"> In den Niederlanden spricht man Niederländisch und Friesisch.</span><span class="a1s" data-i="15"> Nördlich von Deutschland liegt <strong>Dänemark</strong>.</span><span class="a1s" data-i="16"> In Dänemark spricht man Dänisch und Deutsch.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s4-nachbarn-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,4.3],[4.3,6.825],[6.825,10.85],[10.85,15.687],[15.687,20.05],[20.05,24.012],[24.012,27.45],[27.45,34.45],[34.45,37.662],[37.662,40.837],[40.837,46.837],[46.837,53.312],[53.312,57.012],[57.012,63.237],[63.237,67.525],[67.525,70.912],[70.912,74.562]]</script></div>
+
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
       <strong>📌 Schlüsselwörter 关键词：</strong><br>
@@ -13157,6 +13237,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑦ 朗读短文 · Mein Tag</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s5-mein-tag-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.837],[3.837,7.225],[7.225,10.775],[10.775,15.037],[15.037,19.275],[19.275,22.675],[22.675,25.5],[25.5,29.15],[29.15,32.7],[32.7,35.587],[35.587,38.912],[38.912,41.937],[41.937,44.862],[44.862,49.137]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       ⏰ <strong>Thema:</strong> Tagesablauf — 日常作息
@@ -13165,7 +13246,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Ich heiße <strong>Laura</strong> und bin Studentin in München.</span><span class="a1s" data-i="1"> Ich stehe jeden Tag um <strong>sieben Uhr</strong> auf.</span><span class="a1s" data-i="2"> Zuerst dusche ich und dann frühstücke ich.</span><span class="a1s" data-i="3"> Zum Frühstück esse ich Brot mit Käse und trinke Kaffee.</span><span class="a1s" data-i="4"> Um <strong>halb neun</strong> fahre ich mit der U-Bahn zur Universität.</span><span class="a1s" data-i="5"> Der Unterricht beginnt um <strong>neun Uhr</strong>.</span><span class="a1s" data-i="6"> Mittags esse ich in der <strong>Mensa</strong>.</span><span class="a1s" data-i="7"> Das Essen ist günstig und schmeckt gut.</span><span class="a1s" data-i="8"> Am Nachmittag lerne ich in der <strong>Bibliothek</strong>.</span><span class="a1s" data-i="9"> Um <strong>fünf Uhr</strong> gehe ich nach Hause.</span><span class="a1s" data-i="10"> Abends koche ich oder bestelle Pizza.</span><span class="a1s" data-i="11"> Manchmal treffe ich Freunde im Café.</span><span class="a1s" data-i="12"> Um <strong>elf Uhr</strong> gehe ich ins Bett.</span><span class="a1s" data-i="13"> Am Wochenende schlafe ich lange und gehe gern spazieren.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s5-mein-tag-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.837],[3.837,7.225],[7.225,10.775],[10.775,15.037],[15.037,19.275],[19.275,22.675],[22.675,25.5],[25.5,29.15],[29.15,32.7],[32.7,35.587],[35.587,38.912],[38.912,41.937],[41.937,44.862],[44.862,49.137]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
@@ -13182,6 +13263,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑧ 朗读短文 · Einkaufen auf dem Markt</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s6-einkaufen-auf-dem-markt-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.65],[3.65,8.075],[8.075,11.562],[11.562,16.487],[16.487,20.712],[20.712,25.025],[25.025,31.237],[31.237,33.9],[33.9,37.925],[37.925,42.0],[42.0,46.6],[46.6,49.675]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🛒 <strong>Thema:</strong> Auf dem Markt einkaufen — 市场购物
@@ -13190,7 +13272,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Jeden Samstag gehe ich auf den <strong>Wochenmarkt</strong>.</span><span class="a1s" data-i="1"> Der Markt ist in der Stadtmitte, direkt am <strong>Marktplatz</strong>.</span><span class="a1s" data-i="2"> Dort kaufe ich frisches Obst und Gemüse.</span><span class="a1s" data-i="3"> Heute brauche ich <strong>Tomaten</strong>, <strong>Kartoffeln</strong>, <strong>Äpfel</strong> und <strong>Brot</strong>.</span><span class="a1s" data-i="4"> Ein Kilo Tomaten kostet <strong>zwei Euro fünfzig</strong>.</span><span class="a1s" data-i="5"> Die Kartoffeln kosten <strong>einen Euro neunzig</strong> pro Kilo.</span><span class="a1s" data-i="6"> Die Äpfel sind heute im Angebot: ein Kilo für <strong>einen Euro fünfundsiebzig</strong>.</span><span class="a1s" data-i="7"> Das Brot kaufe ich beim <strong>Bäcker</strong>.</span><span class="a1s" data-i="8"> Ein Vollkornbrot kostet <strong>drei Euro zwanzig</strong>.</span><span class="a1s" data-i="9"> Ich bezahle zusammen <strong>neun Euro fünfunddreißig</strong>.</span><span class="a1s" data-i="10"> Der Verkäufer sagt: „Danke, und schönes Wochenende!"</span><span class="a1s" data-i="11"> Ich sage: „Danke, Ihnen auch!"
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s6-einkaufen-auf-dem-markt-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.65],[3.65,8.075],[8.075,11.562],[11.562,16.487],[16.487,20.712],[20.712,25.025],[25.025,31.237],[31.237,33.9],[33.9,37.925],[37.925,42.0],[42.0,46.6],[46.6,49.675]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
@@ -13207,6 +13289,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑨ 朗读短文 · Meine Wohnung</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s7-meine-wohnung-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,4.587],[4.587,8.65],[8.65,14.05],[14.05,16.45],[16.45,21.687],[21.687,25.425],[25.425,29.15],[29.15,32.812],[32.812,37.762],[37.762,47.512]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🏠 <strong>Thema:</strong> Wohnung beschreiben — 描述住所
@@ -13215,7 +13298,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Ich wohne in einer <strong>Zweizimmerwohnung</strong> in Berlin-Kreuzberg.</span><span class="a1s" data-i="1"> Die Wohnung ist nicht groß, aber gemütlich.</span><span class="a1s" data-i="2"> Sie hat ein <strong>Wohnzimmer</strong>, ein <strong>Schlafzimmer</strong>, eine <strong>Küche</strong> und ein <strong>Bad</strong>.</span><span class="a1s" data-i="3"> Das Wohnzimmer ist hell.</span><span class="a1s" data-i="4"> Dort stehen ein <strong>Sofa</strong>, ein <strong>Tisch</strong> und ein <strong>Regal</strong> mit vielen Büchern.</span><span class="a1s" data-i="5"> Im Schlafzimmer steht ein <strong>Bett</strong> und ein <strong>Schrank</strong>.</span><span class="a1s" data-i="6"> Die Küche ist klein, aber ich koche gern.</span><span class="a1s" data-i="7"> Im Bad gibt es eine <strong>Dusche</strong> und ein <strong>Waschbecken</strong>.</span><span class="a1s" data-i="8"> Die Wohnung kostet <strong>650 Euro</strong> Miete pro Monat.</span><span class="a1s" data-i="9"> Das ist für Berlin nicht billig, aber die Lage ist super: der Supermarkt ist um die Ecke und die U-Bahn-Station ist nur <strong>fünf Minuten</strong> zu Fuß.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s7-meine-wohnung-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,4.587],[4.587,8.65],[8.65,14.05],[14.05,16.45],[16.45,21.687],[21.687,25.425],[25.425,29.15],[29.15,32.812],[32.812,37.762],[37.762,47.512]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
@@ -13233,7 +13316,8 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑩ 对话朗读 · Beim Arzt</div>
   <div class="ls-section-body">
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s8-beim-arzt-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.337],[3.337,6.8],[6.8,9.187],[9.187,12.162],[12.162,14.25],[14.25,15.65],[15.65,18.762],[18.762,21.425],[21.425,23.375],[23.375,28.1],[28.1,30.287],[30.287,33.025],[33.025,35.787],[35.787,38.7],[38.7,41.975],[41.975,44.362],[44.362,47.2],[47.2,51.337],[51.337,53.312],[53.312,56.05]]</script></div>
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s8-beim-arzt-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.337],[3.337,6.8],[6.8,9.187],[9.187,12.162],[12.162,14.25],[14.25,15.65],[15.65,18.762],[18.762,21.425],[21.425,23.375],[23.375,28.1],[28.1,30.287],[30.287,33.025],[33.025,35.787],[35.787,38.7],[38.7,41.975],[41.975,44.362],[44.362,47.2],[47.2,51.337],[51.337,53.312],[53.312,56.05]]</script></div>
+
 
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
@@ -13272,6 +13356,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑪ 朗读短文 · Regina Werner, Deutschlehrerin</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s9-regina-werner-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.337],[3.337,7.5],[7.5,11.575],[11.575,16.125],[16.125,19.712],[19.712,25.712],[25.712,29.375],[29.375,33.875],[33.875,40.15],[40.15,47.2],[47.2,51.375],[51.375,57.525],[57.525,61.0]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       👩‍🏫 <strong>Thema:</strong> Berufe — 大学里的职业
@@ -13280,7 +13365,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       <strong>Regina Werner</strong> ist Deutschlehrerin.</span><span class="a1s" data-i="1"> Sie hat in Jena <strong>Germanistik</strong> und <strong>Anglistik</strong> studiert.</span><span class="a1s" data-i="2"> Seit 20 Jahren arbeitet sie als Deutschlehrerin.</span><span class="a1s" data-i="3"> Sie hat Kurse an der <strong>Universität</strong> und in einem <strong>Sprachinstitut</strong>.</span><span class="a1s" data-i="4"> Im Sprachinstitut hat sie vier Kolleginnen.</span><span class="a1s" data-i="5"> „Viele Stunden Unterricht, abends korrigieren, und kein fester Job.</span><span class="a1s" data-i="6"> Aber der Beruf macht Spaß", sagt sie.</span><span class="a1s" data-i="7"> Sie arbeitet gern mit Menschen und mag fremde Kulturen.</span><span class="a1s" data-i="8"> Ihre Studenten kommen aus <strong>China</strong>, <strong>Russland</strong>, aus der <strong>Türkei</strong> und <strong>Südamerika</strong>.</span><span class="a1s" data-i="9"> Sie arbeitet mit Lehrbüchern, Wörterbüchern, mit Video, dem Whiteboard und dem Internet.</span><span class="a1s" data-i="10"> Frau Werner und die Studenten machen oft <strong>Projekte</strong>.</span><span class="a1s" data-i="11"> Sie besuchen den Bahnhof, ein Kaufhaus, das Theater – dort kann man Deutsch lernen.</span><span class="a1s" data-i="12"> Die Studenten finden die Projekte gut.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s9-regina-werner-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.337],[3.337,7.5],[7.5,11.575],[11.575,16.125],[16.125,19.712],[19.712,25.712],[25.712,29.375],[29.375,33.875],[33.875,40.15],[40.15,47.2],[47.2,51.375],[51.375,57.525],[57.525,61.0]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
@@ -13297,6 +13382,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑫ 朗读短文 · Andrick Razandry, Student</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s10-andrick-razandry-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,2.6],[2.6,6.512],[6.512,11.325],[11.325,14.55],[14.55,18.062],[18.062,23.5],[23.5,27.425],[27.425,30.612],[30.612,36.437],[36.437,39.387],[39.387,42.787],[42.787,45.962],[45.962,53.8],[53.8,57.787],[57.787,59.987],[59.987,64.1],[64.1,70.837]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🎓 <strong>Thema:</strong> Internationales Studium — 国际化的大学生活
@@ -13305,7 +13391,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Das ist <strong>Andrick Razandry</strong>.</span><span class="a1s" data-i="1"> Er kommt aus <strong>Madagaskar</strong>, aus Tamatave.</span><span class="a1s" data-i="2"> Das ist im Osten von Madagaskar, am <strong>Indischen Ozean</strong>.</span><span class="a1s" data-i="3"> Er hat dort an der Universität studiert.</span><span class="a1s" data-i="4"> Seit zwei Jahren lebt er in Deutschland.</span><span class="a1s" data-i="5"> Er studiert <strong>Deutsch als Fremdsprache</strong> an der <strong>Friedrich-Schiller-Universität</strong> in Jena.</span><span class="a1s" data-i="6"> Andrick hat 18 Stunden Unterricht pro Woche.</span><span class="a1s" data-i="7"> Er arbeitet gern in der <strong>Bibliothek</strong>.</span><span class="a1s" data-i="8"> Er sagt: „In der Bibliothek kann ich meine E-Mails lesen und gut arbeiten.</span><span class="a1s" data-i="9"> Abends ist es dort sehr ruhig."</span><span class="a1s" data-i="10"> Er kennt viele Studenten und Studentinnen.</span><span class="a1s" data-i="11"> Die Universität ist international.</span><span class="a1s" data-i="12"> In den <strong>Seminaren</strong> sind Studenten und Studentinnen aus vielen Ländern, aus Indien, Brasilien und dem Iran.</span><span class="a1s" data-i="13"> „Am Anfang war für mich alles sehr fremd hier.</span><span class="a1s" data-i="14"> Jetzt ist es okay.</span><span class="a1s" data-i="15"> Ich habe viele Freunde und wir lernen oft zusammen."</span><span class="a1s" data-i="16"> Andrick spricht vier Sprachen: <strong>Madagassisch</strong>, <strong>Französisch</strong>, <strong>Deutsch</strong> und <strong>Englisch</strong>.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s10-andrick-razandry-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,2.6],[2.6,6.512],[6.512,11.325],[11.325,14.55],[14.55,18.062],[18.062,23.5],[23.5,27.425],[27.425,30.612],[30.612,36.437],[36.437,39.387],[39.387,42.787],[42.787,45.962],[45.962,53.8],[53.8,57.787],[57.787,59.987],[59.987,64.1],[64.1,70.837]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
@@ -13322,6 +13408,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑬ 朗读短文 · Wer wohnt wo?</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s11-wer-wohnt-wo-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,7.237],[7.237,12.525],[12.525,15.55],[15.55,18.812],[18.812,30.862],[30.862,33.462],[33.462,41.437],[41.437,45.487],[45.487,49.262],[49.262,54.15],[54.15,59.775],[59.775,63.525],[63.525,68.3],[68.3,76.687],[76.687,79.212],[79.212,83.1],[83.1,85.775]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🏠 <strong>Thema:</strong> Wohnen — 不同的居住方式
@@ -13332,7 +13419,7 @@ function brToggleSample4() {
       <div class="ls-passage" style="line-height:2;border-left:4px solid #d97706;padding-left:14px"><span class="a1s" data-i="0">
         <strong>1.</strong> <strong>Petra Galle</strong> (39) und ihr Mann <strong>Guido</strong> (41) wohnen in Olpe.</span><span class="a1s" data-i="1"> Sie haben zwei Kinder: Mia (9) und Annika (5).</span><span class="a1s" data-i="2"> Sie haben ein <strong>Haus mit Garten</strong>.</span><span class="a1s" data-i="3"> Petra findet den Garten zu groß.
       </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s11-wer-wohnt-wo-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,7.237],[7.237,12.525],[12.525,15.55],[15.55,18.812],[18.812,30.862],[30.862,33.462],[33.462,41.437],[41.437,45.487],[45.487,49.262],[49.262,54.15],[54.15,59.775],[59.775,63.525],[63.525,68.3],[68.3,76.687],[76.687,79.212],[79.212,83.1],[83.1,85.775]]</script></div>
+
 
 
       <div class="ls-passage" style="line-height:2;border-left:4px solid #2b6cb0;padding-left:14px"><span class="a1s" data-i="4">
@@ -13368,6 +13455,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑭ 朗读短文 · Unsere Wohnung</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s12-unsere-wohnung-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,5.962],[5.962,9.275],[9.275,13.512],[13.512,15.7],[15.7,19.437],[19.437,23.462],[23.462,29.175],[29.175,31.65],[31.65,34.937],[34.937,38.087],[38.087,40.537],[40.537,45.475],[45.475,50.75]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🏠 <strong>Thema:</strong> Wohnungsbeschreibung — 描述公寓布局
@@ -13376,7 +13464,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Unsere Wohnung hat <strong>vier Zimmer</strong>, eine <strong>Küche</strong>, ein <strong>Bad</strong> und einen <strong>Balkon</strong>.</span><span class="a1s" data-i="1"> Hier links ist das Zimmer von David.</span><span class="a1s" data-i="2"> Sein Zimmer ist groß, aber was für ein Chaos!</span><span class="a1s" data-i="3"> Rechts ist die Küche.</span><span class="a1s" data-i="4"> Unsere Küche ist wirklich schön – groß und hell.</span><span class="a1s" data-i="5"> Das Bad hat kein Fenster und ist <strong>klein und dunkel</strong>.</span><span class="a1s" data-i="6"> Unser Wohnzimmer hat nur <strong>17 qm</strong>, aber es hat einen Balkon!</span><span class="a1s" data-i="7"> Der Balkon ist groß.</span><span class="a1s" data-i="8"> Hier rechts ist das Zimmer von Lena.</span><span class="a1s" data-i="9"> Ihr Zimmer ist auch groß und hell!</span><span class="a1s" data-i="10"> Mein Zimmer ist sehr klein.</span><span class="a1s" data-i="11"> Der <strong>Flur</strong> ist lang und meine <strong>Bücherregale</strong> haben hier viel Platz!</span><span class="a1s" data-i="12"> Unsere Wohnung kostet <strong>750 Euro</strong>, das ist billig!
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s12-unsere-wohnung-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,5.962],[5.962,9.275],[9.275,13.512],[13.512,15.7],[15.7,19.437],[19.437,23.462],[23.462,29.175],[29.175,31.65],[31.65,34.937],[34.937,38.087],[38.087,40.537],[40.537,45.475],[45.475,50.75]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
@@ -13394,6 +13482,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑮ 朗读短文 · Wohngemeinschaft (WG)</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s13-wohngemeinschaft-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,2.0],[2.0,6.5],[6.5,9.65],[9.65,13.55],[13.55,26.237],[26.237,29.487],[29.487,33.612],[33.612,36.5],[36.5,40.387],[40.387,43.587],[43.587,50.487],[50.487,55.637],[55.637,61.6]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       👩‍👩‍👩 <strong>Thema:</strong> Wohngemeinschaft — 合租生活
@@ -13402,7 +13491,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Das ist Julia.</span><span class="a1s" data-i="1"> Sie lebt mit Paula und Viola zusammen in einer Wohnung.</span><span class="a1s" data-i="2"> Sie sind Studentinnen und Freundinnen.</span><span class="a1s" data-i="3"> Die Wohnung ist in der Nähe von der Universität.</span><span class="a1s" data-i="4"> Sie ist <strong>120 qm</strong> groß und hat vier Zimmer: die Zimmer von Julia, Paula und Viola, eine <strong>Küche</strong>, ein <strong>Wohnzimmer</strong>, ein <strong>Bad</strong> und eine extra <strong>Toilette</strong>.</span><span class="a1s" data-i="5"> Die Küche ist groß – eine <strong>Wohnküche</strong>.</span><span class="a1s" data-i="6"> Hier kochen Julia, Paula und Viola gerne.</span><span class="a1s" data-i="7"> Sie essen sehr gerne zusammen.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s13-wohngemeinschaft-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,2.0],[2.0,6.5],[6.5,9.65],[9.65,13.55],[13.55,26.237],[26.237,29.487],[29.487,33.612],[33.612,36.5],[36.5,40.387],[40.387,43.587],[43.587,50.487],[50.487,55.637],[55.637,61.6]]</script></div>
+
 
 
     <div class="ls-passage" style="line-height:2;margin-top:.8rem"><span class="a1s" data-i="8">
@@ -13427,6 +13516,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑯ 朗读短文 · Sind die Deutschen pünktlich?</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s14-sind-die-deutschen-puenktlich-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.962],[3.962,6.287],[6.287,8.487],[8.487,16.075],[16.075,21.137],[21.137,27.087],[27.087,33.25],[33.25,40.2]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       ⏰ <strong>Thema:</strong> Pünktlichkeit — 德国人真的那么准时吗？
@@ -13435,7 +13525,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Alle sagen, die Deutschen sind sehr <strong>pünktlich</strong>.</span><span class="a1s" data-i="1"> Aber ich glaube das nicht.</span><span class="a1s" data-i="2"> Ich fahre oft Bahn.</span><span class="a1s" data-i="3"> Die Züge sind modern und meistens pünktlich, aber manchmal haben sie auch zwanzig Minuten <strong>Verspätung</strong>.</span><span class="a1s" data-i="4"> In Frankreich sind die Züge nicht so modern, aber sie sind pünktlich.</span><span class="a1s" data-i="5"> In Deutschland hast du um zwei einen <strong>Termin</strong> beim Zahnarzt und du wartest bis drei.</span><span class="a1s" data-i="6"> Viele Partys beginnen um acht, aber die Leute kommen erst um halb neun oder neun.</span><span class="a1s" data-i="7"> Ich glaube, die Deutschen sind genauso pünktlich oder <strong>unpünktlich</strong> wie die anderen Europäer auch.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s14-sind-die-deutschen-puenktlich-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.962],[3.962,6.287],[6.287,8.487],[8.487,16.075],[16.075,21.137],[21.137,27.087],[27.087,33.25],[33.25,40.2]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
@@ -13452,6 +13542,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑰ 朗读短文 · Leipzig</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s15-leipzig-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.55],[3.55,12.987],[12.987,19.325],[19.325,23.812],[23.812,30.075],[30.075,34.987],[34.987,38.312],[38.312,42.212],[42.212,46.512],[46.512,54.175],[54.175,60.237],[60.237,65.1],[65.1,69.225],[69.225,72.937]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🎵 <strong>Thema:</strong> Stadtporträt Leipzig — 莱比锡城市介绍
@@ -13460,7 +13551,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Leipzig ist eine <strong>Großstadt mit Tradition</strong>.</span><span class="a1s" data-i="1"> Seit 1497 finden hier <strong>Messen</strong> statt und seit 1409 gibt es die <strong>Leipziger Universität</strong>.</span><span class="a1s" data-i="2"> Viele berühmte Leute waren in Leipzig: <strong>Johann Wolfgang von Goethe</strong> war hier Student.</span><span class="a1s" data-i="3"> Der Komponist <strong>Richard Wagner</strong> war Schüler in der Nikolaischule.</span><span class="a1s" data-i="4"> <strong>Johann Sebastian Bach</strong> war Kantor an der <strong>Thomaskirche</strong> und war Leiter vom <strong>Thomanerchor</strong>.</span><span class="a1s" data-i="5"> Der Chor existiert auch heute noch und gibt international Konzerte.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s15-leipzig-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.55],[3.55,12.987],[12.987,19.325],[19.325,23.812],[23.812,30.075],[30.075,34.987],[34.987,38.312],[38.312,42.212],[42.212,46.512],[46.512,54.175],[54.175,60.237],[60.237,65.1],[65.1,69.225],[69.225,72.937]]</script></div>
+
 
 
     <div class="ls-passage" style="line-height:2;margin-top:.8rem"><span class="a1s" data-i="6">
@@ -13493,6 +13584,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑱ 朗读短文 · Sarah Herbst, Sekretärin</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s16-sarah-herbst-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,2.412],[2.412,6.987],[6.987,10.737],[10.737,15.7],[15.7,29.525],[29.525,35.162],[35.162,41.287],[41.287,45.075],[45.075,52.825],[52.825,59.312]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       💼 <strong>Thema:</strong> Berufe — 秘书的工作日常
@@ -13501,7 +13593,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Ich bin <strong>Sarah Herbst</strong>.</span><span class="a1s" data-i="1"> Ich arbeite als <strong>Sekretärin</strong> bei der Firma <strong>Steiff</strong> in Giengen.</span><span class="a1s" data-i="2"> Steiff produziert <strong>Teddybären</strong> und <strong>Stofftiere</strong>.</span><span class="a1s" data-i="3"> Meine Arbeit ist sehr interessant und ich habe immer viel zu tun.</span><span class="a1s" data-i="4"> Ich mache alle typischen <strong>Büroarbeiten</strong>: Texte am Computer schreiben, Telefonate führen, E-Mails schreiben und beantworten, Faxe senden, für meinen Chef Termine machen und viel organisieren.</span><span class="a1s" data-i="5"> Unsere Firma kooperiert mit vielen nationalen und internationalen Partnern.</span><span class="a1s" data-i="6"> Für die <strong>Geschäftsreisen</strong> muss ich Termine koordinieren und Flüge und Hotelzimmer buchen.</span><span class="a1s" data-i="7"> Oft kommen die Geschäftspartner auch in unsere Firma.</span><span class="a1s" data-i="8"> Ich organisiere dann die <strong>Besprechungen</strong> mit meinem Chef, begrüße und betreue die Gäste und schreibe die <strong>Protokolle</strong>.</span><span class="a1s" data-i="9"> Kommunikation, Organisation und <strong>Fremdsprachenkenntnisse</strong> sind wichtig für die Karriere.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s16-sarah-herbst-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,2.412],[2.412,6.987],[6.987,10.737],[10.737,15.7],[15.7,29.525],[29.525,35.162],[35.162,41.287],[41.287,45.075],[45.075,52.825],[52.825,59.312]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
@@ -13518,6 +13610,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑲ 朗读短文 · Klaus Stephan, Mechatroniker</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s17-klaus-stephan-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.025],[3.025,8.112],[8.112,13.325],[13.325,18.437],[18.437,22.687],[22.687,25.85],[25.85,30.525],[30.525,32.712],[32.712,36.412],[36.412,43.55],[43.55,46.112],[46.112,52.1],[52.1,55.712],[55.712,60.475],[60.475,65.537],[65.537,70.462],[70.462,79.162],[79.162,81.712],[81.712,85.4],[85.4,92.537],[92.537,95.1],[95.1,101.087],[101.087,104.425],[104.425,109.162]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🔧 <strong>Thema:</strong> Berufe — 汽车修理技师（两版对比）
@@ -13538,7 +13631,7 @@ function brToggleSample4() {
       </div>
 
     </div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s17-klaus-stephan-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.025],[3.025,8.112],[8.112,13.325],[13.325,18.437],[18.437,22.687],[22.687,25.85],[25.85,30.525],[30.525,32.712],[32.712,36.412],[36.412,43.55],[43.55,46.112],[46.112,52.1],[52.1,55.712],[55.712,60.475],[60.475,65.537],[65.537,70.462],[70.462,79.162],[79.162,81.712],[81.712,85.4],[85.4,92.537],[92.537,95.1],[95.1,101.087],[101.087,104.425],[104.425,109.162]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7">
@@ -13555,13 +13648,14 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">⑳ 朗读短文 · Call-Center-Agentin</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s18-call-center-agentin-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,6.05],[6.05,9.237],[9.237,18.3],[18.3,22.525],[22.525,30.262],[30.262,35.275],[35.275,41.35],[41.35,45.0],[45.0,52.675]]</script></div>
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       📞 <strong>Thema:</strong> Berufe — 呼叫中心客服
     </div>
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Ich arbeite im <strong>Lufthansa-Call-Center</strong> in Brünn (Brno) in der Tschechischen Republik.</span><span class="a1s" data-i="1"> Ich muss beruflich viel telefonieren.</span><span class="a1s" data-i="2"> Ich kann Tschechisch, Deutsch und Englisch sprechen, also bekomme ich die Anrufe aus Großbritannien, den USA und Deutschland.</span><span class="a1s" data-i="3"> Meine Kolleginnen und ich sitzen zusammen in einem Büro.</span><span class="a1s" data-i="4"> Wir <strong>beraten</strong> unsere Kunden am Telefon, informieren sie über <strong>Flugzeiten</strong> und reservieren <strong>Flugtickets</strong>.</span><span class="a1s" data-i="5"> Wir müssen am Telefon immer <strong>freundlich</strong> sein, das ist nicht leicht.</span><span class="a1s" data-i="6"> Unsere Arbeitszeit ist <strong>flexibel</strong> und wir müssen manchmal auch am Wochenende arbeiten.</span><span class="a1s" data-i="7"> Ich habe dann wenig Zeit für meine Familie.</span><span class="a1s" data-i="8"> Meine Tochter ist leider keine Hilfe im <strong>Haushalt</strong>, sie kann stundenlang telefonieren, aber sie kann nicht kochen!
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s18-call-center-agentin-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,6.05],[6.05,9.237],[9.237,18.3],[18.3,22.525],[22.525,30.262],[30.262,35.275],[35.275,41.35],[41.35,45.0],[45.0,52.675]]</script></div>
+
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
       <strong>📌 Schlüsselwörter：</strong><br>
@@ -13576,13 +13670,14 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉑ 朗读短文 · Fitnesskaufmann</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s19-fitnesskaufmann-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.925],[3.925,6.75],[6.75,10.325],[10.325,15.412],[15.412,19.6],[19.6,26.525],[26.525,32.4],[32.4,36.175],[36.175,39.037],[39.037,45.6]]</script></div>
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🏋️ <strong>Thema:</strong> Berufe — 健身行业
     </div>
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Ich arbeite in einem <strong>Fitness-Studio</strong> in Berlin.</span><span class="a1s" data-i="1"> Mein Beruf ist interessant.</span><span class="a1s" data-i="2"> Ich bin <strong>Trainer</strong> und leite <strong>Aerobic-Kurse</strong>.</span><span class="a1s" data-i="3"> Ich muss die <strong>Sportgeräte</strong> kontrollieren und unsere <strong>Mitglieder</strong> beraten.</span><span class="a1s" data-i="4"> Ich plane die Sportkurse und organisiere Partys.</span><span class="a1s" data-i="5"> Meine Arbeitszeit ist von 10 bis 20 Uhr mit zwei Stunden Mittagspause.</span><span class="a1s" data-i="6"> Ich arbeite oft am Samstag, aber am Sonntag muss ich nicht arbeiten.</span><span class="a1s" data-i="7"> Leider kann ich meine Freundin nicht oft treffen.</span><span class="a1s" data-i="8"> Sie ist auch Aerobic-Trainerin.</span><span class="a1s" data-i="9"> Im nächsten Jahr können wir zusammen als <strong>Animateure</strong> in einem Sportclub in Spanien arbeiten.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s19-fitnesskaufmann-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.925],[3.925,6.75],[6.75,10.325],[10.325,15.412],[15.412,19.6],[19.6,26.525],[26.525,32.4],[32.4,36.175],[36.175,39.037],[39.037,45.6]]</script></div>
+
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
       <strong>📌 Schlüsselwörter：</strong><br>
@@ -13597,7 +13692,8 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉒ 对话朗读 · Nach dem Weg fragen</div>
   <div class="ls-section-body">
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s20-nach-dem-weg-fragen-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.587],[3.587,5.512],[5.512,7.837],[7.837,12.8],[12.8,17.337],[17.337,18.612],[18.612,22.85],[22.85,26.225],[26.225,30.612],[30.612,32.475],[32.475,34.975],[34.975,39.537],[39.537,47.837],[47.837,50.45],[50.45,52.425],[52.425,54.212],[54.212,55.637]]</script></div>
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s20-nach-dem-weg-fragen-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.587],[3.587,5.512],[5.512,7.837],[7.837,12.8],[12.8,17.337],[17.337,18.612],[18.612,22.85],[22.85,26.225],[26.225,30.612],[30.612,32.475],[32.475,34.975],[34.975,39.537],[39.537,47.837],[47.837,50.45],[50.45,52.425],[52.425,54.212],[54.212,55.637]]</script></div>
+
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🗺️ <strong>Thema:</strong> Wegbeschreibung — 问路与指路
@@ -13629,6 +13725,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉓ 朗读短文 · Familie Mertens im Urlaub</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s21-familie-mertens-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,5.537],[5.537,8.1],[8.1,13.725],[13.725,22.15],[22.15,27.562],[27.562,31.637],[31.637,34.65],[34.65,40.087],[40.087,43.962],[43.962,47.05],[47.05,50.025],[50.025,55.175],[55.175,58.5],[58.5,62.962],[62.962,70.525],[70.525,73.7],[73.7,78.45],[78.45,82.587],[82.587,85.425],[85.425,88.837],[88.837,94.912],[94.912,99.987],[99.987,104.425],[104.425,112.562],[112.562,114.562],[114.562,116.837]]</script></div>
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🚴 <strong>Thema:</strong> Urlaub &amp; Reisetagebuch — 多瑙河骑行日记
     </div>
@@ -13636,7 +13733,7 @@ function brToggleSample4() {
       <div class="ls-passage" style="line-height:2;border-left:4px solid #d97706;padding-left:14px"><span class="a1s" data-i="0">
         <strong>1. Tag: 29. Juni</strong><br>Vormittags Ankunft in <strong>Passau</strong>.</span><span class="a1s" data-i="1"> Unsere <strong>Radtour</strong> beginnt.</span><span class="a1s" data-i="2"> Die erste Etappe ist kurz, 27 km.
       </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s21-familie-mertens-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,5.537],[5.537,8.1],[8.1,13.725],[13.725,22.15],[22.15,27.562],[27.562,31.637],[31.637,34.65],[34.65,40.087],[40.087,43.962],[43.962,47.05],[47.05,50.025],[50.025,55.175],[55.175,58.5],[58.5,62.962],[62.962,70.525],[70.525,73.7],[73.7,78.45],[78.45,82.587],[82.587,85.425],[85.425,88.837],[88.837,94.912],[94.912,99.987],[99.987,104.425],[104.425,112.562],[112.562,114.562],[114.562,116.837]]</script></div>
+
 
       <div class="ls-passage" style="line-height:2;border-left:4px solid #2b6cb0;padding-left:14px"><span class="a1s" data-i="3">
         <strong>2. Tag: 30. Juni</strong><br>Heute haben wir 71,5 km geschafft – von Engelhartszell nach <strong>Linz</strong>.</span><span class="a1s" data-i="4"> Mittags haben wir eingekauft und dann an der <strong>Donau</strong> ein Picknick gemacht.</span><span class="a1s" data-i="5"> In Linz haben wir in einer <strong>Pension</strong> übernachtet.</span><span class="a1s" data-i="6"> Meine Eltern waren sehr müde!
@@ -13667,13 +13764,14 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉔ 朗读短文 · Jenny Manteufel</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s22-jenny-manteufel-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,4.887],[4.887,10.462],[10.462,17.025],[17.025,21.125],[21.125,24.85],[24.85,30.25],[30.25,36.875],[36.875,44.7],[44.7,51.837],[51.837,55.7]]</script></div>
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       ✈️ <strong>Thema:</strong> Berufe — 旅行社职员
     </div>
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       <strong>Jenny Manteufel</strong> arbeitet im Reisebüro Ikarus in Kassel.</span><span class="a1s" data-i="1"> Sie ist <strong>Reiseverkehrskauffrau</strong> und organisiert Urlaubs- und Geschäftsreisen.</span><span class="a1s" data-i="2"> Reiseverkehrskaufleute reservieren Zimmer in Hotels und informieren Kunden über <strong>Reiseziele</strong>.</span><span class="a1s" data-i="3"> Frau Manteufel muss viele Länder sehr gut kennen.</span><span class="a1s" data-i="4"> Sie ist Spezialistin für Reisen nach <strong>Kanada</strong>.</span><span class="a1s" data-i="5"> Mit dem Computer recherchiert sie Reiseziele, Preise oder <strong>Fahrpläne</strong>.</span><span class="a1s" data-i="6"> Sie muss viel organisieren, z. B. <strong>Exkursionen</strong> planen und dann die Hotels buchen.</span><span class="a1s" data-i="7"> Manchmal macht sie auch eine <strong>Qualitätskontrolle</strong> in Hotels oder sie informiert sich über neue Reisetrends auf einer <strong>Messe</strong>.</span><span class="a1s" data-i="8"> Letzte Woche war sie in Friedrichshafen zur Internationalen Touristikmesse „Reisen und Freizeit".</span><span class="a1s" data-i="9"> Im Trend sind <strong>Trekking-Touren</strong> und <strong>Städte-Trips</strong>.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s22-jenny-manteufel-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,4.887],[4.887,10.462],[10.462,17.025],[17.025,21.125],[21.125,24.85],[24.85,30.25],[30.25,36.875],[36.875,44.7],[44.7,51.837],[51.837,55.7]]</script></div>
+
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
       <strong>📌 Schlüsselwörter：</strong><br>
@@ -13688,13 +13786,14 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉕ 朗读短文 · Bademeister/in</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s23-bademeister-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,4.325],[4.325,11.65],[11.65,17.687],[17.687,27.937],[27.937,32.875],[32.875,42.462]]</script></div>
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🏊 <strong>Thema:</strong> Berufe — 游泳池管理员
     </div>
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Sie arbeiten, wo andere ihre Freizeit verbringen.</span><span class="a1s" data-i="1"> Badegäste nennen die „<strong>Fachangestellten für Bäderbetriebe</strong>" meistens „Schwimmmeister" oder „<strong>Bademeister</strong>".</span><span class="a1s" data-i="2"> Bademeister/innen stehen nicht nur cool am <strong>Beckenrand</strong>, sie haben auch viele Aufgaben.</span><span class="a1s" data-i="3"> Sie kontrollieren die <strong>Wasserqualität</strong>, betreuen die Badegäste, geben <strong>Schwimmunterricht</strong> und überwachen die Technik und die Sauberkeit in Schwimmbädern.</span><span class="a1s" data-i="4"> Sie haben eine Ausbildung in <strong>Erste Hilfe</strong> und als <strong>Rettungsschwimmer</strong>.</span><span class="a1s" data-i="5"> Bademeister/innen arbeiten oft in Frei- und Hallenbädern, an Seen und am Strand, in Fitnesszentren oder in Wellness-Hotels.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s23-bademeister-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,4.325],[4.325,11.65],[11.65,17.687],[17.687,27.937],[27.937,32.875],[32.875,42.462]]</script></div>
+
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
       <strong>📌 Schlüsselwörter：</strong><br>
@@ -13709,13 +13808,14 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉖ 朗读短文 · Currywurst oder Schnitzel?</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s24-currywurst-oder-schnitzel-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,5.35],[5.35,12.912],[12.912,19.575],[19.575,24.937],[24.937,30.875],[30.875,34.462],[34.462,42.875],[42.875,52.5],[52.5,56.35],[56.35,60.837],[60.837,66.95]]</script></div>
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🍽️ <strong>Thema:</strong> Essen in der Kantine — 食堂最受欢迎的菜
     </div>
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       Jeden Tag essen ca. 6 Mio. Deutsche in einer <strong>Kantine</strong> zu Mittag.</span><span class="a1s" data-i="1"> Markt-Info hat 1000 Gäste in einer Kantine in Frankfurt/Main gefragt: Was ist Ihr <strong>Lieblingsessen</strong>?</span><span class="a1s" data-i="2"> Das Ergebnis überrascht nicht: Pizza, Nudeln und Fleischgerichte sind sehr beliebt.</span><span class="a1s" data-i="3"> 29 Prozent erklären die <strong>Currywurst</strong> zu ihrem Lieblingsessen.</span><span class="a1s" data-i="4"> <strong>Spaghetti</strong> mit Tomatensoße landen mit 22 Prozent auf dem zweiten Platz.</span><span class="a1s" data-i="5"> Danach folgt <strong>Pizza</strong> mit 16 Prozent.</span><span class="a1s" data-i="6"> Mit 13 Prozent ist das <strong>Schnitzel mit Pommes</strong> nicht mehr so beliebt wie früher (2007: 20 Prozent).</span><span class="a1s" data-i="7"> Kalorien sind beim Lieblingsessen nicht wichtig: Kantinenbesucher essen lieber <strong>Hamburger</strong> (9 Prozent) als <strong>Fisch</strong> (7 Prozent).</span><span class="a1s" data-i="8"> Gemüse und Salat sind auch nicht sehr beliebt.</span><span class="a1s" data-i="9"> Nur 4 Prozent essen mittags am liebsten einen Salat.</span><span class="a1s" data-i="10"> Das Umfrage-Ergebnis: Kantinenessen muss <strong>lecker</strong>, aber nicht gesund sein.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s24-currywurst-oder-schnitzel-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,5.35],[5.35,12.912],[12.912,19.575],[19.575,24.937],[24.937,30.875],[30.875,34.462],[34.462,42.875],[42.875,52.5],[52.5,56.35],[56.35,60.837],[60.837,66.95]]</script></div>
+
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
       <strong>📌 Schlüsselwörter：</strong><br>
@@ -13730,6 +13830,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉗ 朗读短文 · Nudelauflauf</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s25-nudelauflauf-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,1.825],[1.825,7.362],[7.362,10.55],[10.55,20.75],[20.75,23.362],[23.362,26.025],[26.025,31.912],[31.912,37.075]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🍝 <strong>Thema:</strong> Kochen &amp; Rezept — 烹饪食谱
@@ -13738,7 +13839,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       <strong>Nudeln</strong> kochen.</span><span class="a1s" data-i="1"> <strong>Schinken</strong> in Streifen schneiden, <strong>Zwiebeln</strong> und <strong>Tomaten</strong> in Würfel schneiden.</span><span class="a1s" data-i="2"> Zwiebeln in einer <strong>Pfanne</strong> anbraten.</span><span class="a1s" data-i="3"> Drei Viertel (3/4) der Nudeln in eine <strong>Form</strong> geben, dann Schinken, Zwiebeln und Tomaten dazu geben (ohne Schinken ist es vegetarisch).</span><span class="a1s" data-i="4"> Mit etwas <strong>Käse</strong> bestreuen.</span><span class="a1s" data-i="5"> Den Rest Nudeln darauf geben.</span><span class="a1s" data-i="6"> <strong>Sahne</strong>, Salz und Pfeffer und den Käse verrühren und auf den Auflauf geben.</span><span class="a1s" data-i="7"> Im <strong>Backofen</strong> bei 200 Grad ca. 30 Minuten backen.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s25-nudelauflauf-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,1.825],[1.825,7.362],[7.362,10.55],[10.55,20.75],[20.75,23.362],[23.362,26.025],[26.025,31.912],[31.912,37.075]]</script></div>
+
 
 
     <div style="text-align:center;font-size:1.1rem;font-weight:700;color:#b45309;margin-top:1rem">Guten Appetit!</div>
@@ -13758,6 +13859,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉘ 朗读短文 · Essenszeiten in Deutschland</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s26-essenszeiten-in-deutschland-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,12.725],[12.725,21.925],[21.925,30.85],[30.85,36.687],[36.687,39.6],[39.6,46.462],[46.462,54.162],[54.162,61.737]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🍽️ <strong>Thema:</strong> Essen &amp; Kultur — 德国人的三餐习惯
@@ -13766,7 +13868,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       In Deutschland gibt es drei <strong>Hauptmahlzeiten</strong>: das <strong>Frühstück</strong> zwischen 6 und 10 Uhr, das <strong>Mittagessen</strong> zwischen 12 und 14 Uhr und das <strong>Abendessen</strong> zwischen 18 und 20 Uhr.</span><span class="a1s" data-i="1"> Zum Frühstück gibt es Kaffee oder Tee, <strong>Müsli</strong>, Brot oder <strong>Brötchen</strong>, Butter, Marmelade, Käse und Wurst.</span><span class="a1s" data-i="2"> Wer früh aufsteht und zur Arbeit geht, macht oft ein <strong>zweites Frühstück</strong> zwischen 9 und 10 Uhr am Arbeitsplatz.</span><span class="a1s" data-i="3"> Mittags isst man gern <strong>warm</strong>, zum Beispiel Fleisch mit Kartoffeln und Gemüse.</span><span class="a1s" data-i="4"> Abends essen viele lieber <strong>kalt</strong>.</span><span class="a1s" data-i="5"> Dann gibt es Brot, Butter, Käse oder Wurst und Tee, Saft oder ein Bier.</span><span class="a1s" data-i="6"> In vielen Familien gibt es am Sonntag zwischen 15 und 17 Uhr Kaffee oder Tee und <strong>Kuchen</strong>.</span><span class="a1s" data-i="7"> Zum Essen in einem Restaurant oder bei Freunden zu Hause trifft man sich meistens zwischen 19 und 20 Uhr.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s26-essenszeiten-in-deutschland-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,12.725],[12.725,21.925],[21.925,30.85],[30.85,36.687],[36.687,39.6],[39.6,46.462],[46.462,54.162],[54.162,61.737]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
@@ -13784,7 +13886,8 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉙ 对话朗读 · Shoppen gehen</div>
   <div class="ls-section-body">
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s27-shoppen-gehen-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.237],[3.237,6.675],[6.675,8.95],[8.95,12.3],[12.3,14.462],[14.462,19.75],[19.75,23.962],[23.962,27.7],[27.7,30.762],[30.762,35.287],[35.287,37.087],[37.087,39.25],[39.25,41.975],[41.975,44.287],[44.287,46.012]]</script></div>
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s27-shoppen-gehen-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.237],[3.237,6.675],[6.675,8.95],[8.95,12.3],[12.3,14.462],[14.462,19.75],[19.75,23.962],[23.962,27.7],[27.7,30.762],[30.762,35.287],[35.287,37.087],[37.087,39.25],[39.25,41.975],[41.975,44.287],[44.287,46.012]]</script></div>
+
 
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
@@ -13820,7 +13923,8 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉚ 对话朗读 · Anmeldung in der Arztpraxis</div>
   <div class="ls-section-body">
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s28-anmeldung-in-der-arztpraxis-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.65],[3.65,6.087],[6.087,8.612],[8.612,12.275],[12.275,15.437],[15.437,18.612],[18.612,20.525],[20.525,22.437],[22.437,24.887],[24.887,28.237],[28.237,30.812]]</script></div>
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s28-anmeldung-in-der-arztpraxis-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,3.65],[3.65,6.087],[6.087,8.612],[8.612,12.275],[12.275,15.437],[15.437,18.612],[18.612,20.525],[20.525,22.437],[22.437,24.887],[24.887,28.237],[28.237,30.812]]</script></div>
+
 
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
@@ -13850,6 +13954,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉛ 朗读短文 · Jeans-Mode</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s29-jeans-mode-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,6.85],[6.85,13.45],[13.45,19.437],[19.437,23.112],[23.112,27.362],[27.362,33.687],[33.687,38.175],[38.175,45.287],[45.287,57.437]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       👗 <strong>Thema:</strong> Mode &amp; Kleidung — 时尚穿搭描述
@@ -13859,7 +13964,7 @@ function brToggleSample4() {
       <div class="ls-passage" style="line-height:2;border-left:4px solid #f59e0b;padding-left:14px"><span class="a1s" data-i="0">
         <strong>Denise</strong> kombiniert eine <strong>gelbe Jacke</strong>, ein <strong>weißes T-Shirt</strong> und eine enge, <strong>dunkelblaue Jeans</strong>.
       </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s29-jeans-mode-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,6.85],[6.85,13.45],[13.45,19.437],[19.437,23.112],[23.112,27.362],[27.362,33.687],[33.687,38.175],[38.175,45.287],[45.287,57.437]]</script></div>
+
 
       <div class="ls-passage" style="line-height:2;border-left:4px solid #2b6cb0;padding-left:14px"><span class="a1s" data-i="1">
         <strong>Jöran</strong> trägt eine <strong>blaue Jeans</strong>, eine dunkelblaue <strong>Kapuzenjacke</strong> und einen <strong>bunten Schal</strong>.
@@ -13898,7 +14003,8 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉜ 对话朗读 · Im Sprechzimmer</div>
   <div class="ls-section-body">
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s30-im-sprechzimmer-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,2.6],[2.6,4.762],[4.762,11.225],[11.225,13.45],[13.45,15.312],[15.312,17.075],[17.075,19.5],[19.5,21.1],[21.1,23.8],[23.8,26.425],[26.425,30.25],[30.25,34.537],[34.537,36.275],[36.275,38.687],[38.687,41.862],[41.862,45.412],[45.412,49.925],[49.925,53.675],[53.675,55.65],[55.65,58.012],[58.012,61.037]]</script></div>
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s30-im-sprechzimmer-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,2.6],[2.6,4.762],[4.762,11.225],[11.225,13.45],[13.45,15.312],[15.312,17.075],[17.075,19.5],[19.5,21.1],[21.1,23.8],[23.8,26.425],[26.425,30.25],[30.25,34.537],[34.537,36.275],[36.275,38.687],[38.687,41.862],[41.862,45.412],[45.412,49.925],[49.925,53.675],[53.675,55.65],[55.65,58.012],[58.012,61.037]]</script></div>
+
 
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
@@ -13931,6 +14037,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉝ 朗读短文 · Krankenpfleger</div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s31-krankenpfleger-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,7.1],[7.1,13.012],[13.012,16.512],[16.512,22.137],[22.137,30.225],[30.225,33.9],[33.9,38.162],[38.162,45.837]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       🏥 <strong>Thema:</strong> Berufe — 医疗护理员
@@ -13939,7 +14046,7 @@ function brToggleSample4() {
     <div class="ls-passage" style="line-height:2"><span class="a1s" data-i="0">
       <strong>Gesundheits- und Krankenpfleger</strong> pflegen, versorgen und beraten Patientinnen und Patienten.</span><span class="a1s" data-i="1"> Wir müssen z. B. die Patienten <strong>waschen</strong> oder Essen und <strong>Medikamente</strong> verteilen.</span><span class="a1s" data-i="2"> Wir helfen den Ärzten auch bei <strong>Untersuchungen</strong>.</span><span class="a1s" data-i="3"> Bei <strong>Operationen</strong> kontrollieren wir medizinische Apparate und Instrumente.</span><span class="a1s" data-i="4"> Meistens arbeiten wir in <strong>Krankenhäusern</strong>, aber auch in <strong>ambulanten Stationen</strong>, dann pflegen wir die Patienten zu Hause.</span><span class="a1s" data-i="5"> Meine <strong>Ausbildung</strong> hat drei Jahre gedauert.</span><span class="a1s" data-i="6"> Im Moment arbeite ich im <strong>Schichtbetrieb</strong> im Krankenhaus.</span><span class="a1s" data-i="7"> Meine Arbeit beginnt mal um sechs Uhr morgens, mal um zwei Uhr mittags oder um zehn Uhr abends.
     </span></div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s31-krankenpfleger-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,7.1],[7.1,13.012],[13.012,16.512],[16.512,22.137],[22.137,30.225],[30.225,33.9],[33.9,38.162],[38.162,45.837]]</script></div>
+
 
 
     <div style="background:#fffbeb;border:1px solid #fef3c7;border-radius:10px;padding:12px 16px;font-size:.88rem;line-height:1.7;margin-top:1rem">
@@ -13957,6 +14064,7 @@ function brToggleSample4() {
 <div class="ls-section">
   <div class="ls-section-header">㉞ 对话朗读 · Beim türkischen Friseur &nbsp;<span style="font-size:.82rem;font-weight:400;opacity:.85">beim Barbier</span></div>
   <div class="ls-section-body">
+<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 朗读</button><input type="range" class="a1lp-range" aria-label="朗读进度" min="0" max="1000" value="0"><span class="a1lp-time">0:00 / 0:00</span><select class="a1lp-btn a1lp-spd" aria-label="朗读速度"><option value="0.75">0.75×</option><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="none" src="audio/a1-lesen-s32-beim-tuerkischen-friseur-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,1.412],[1.412,2.95],[2.95,4.875],[4.875,6.275],[6.275,9.375],[9.375,10.687],[10.687,12.312],[12.312,14.762],[14.762,16.9],[16.9,18.625],[18.625,20.637],[20.637,22.387],[22.387,24.937],[24.937,26.512],[26.512,28.237],[28.237,30.6],[30.6,32.275],[32.275,35.375],[35.375,37.812],[37.812,39.475],[39.475,40.962],[40.962,43.85],[43.85,45.525],[45.525,50.062],[50.062,51.837],[51.837,54.025],[54.025,55.975],[55.975,58.012],[58.012,59.7],[59.7,61.1],[61.1,62.837],[62.837,64.837],[64.837,66.662],[66.662,68.6],[68.6,70.65],[70.65,73.3],[73.3,74.9],[74.9,76.3],[76.3,79.175],[79.175,80.512],[80.512,82.45]]</script></div>
 
     <div style="font-size:.88rem;color:#805ad5;background:#f5f0ff;border-radius:8px;padding:10px 14px;margin-bottom:1rem">
       💈 <strong>Thema:</strong> Beim Friseur — 在德国土耳其理发店 · 双方德语都不太好时怎么沟通
@@ -14020,7 +14128,7 @@ function brToggleSample4() {
       </div>
 
     </div>
-<div class="a1lp"><div class="a1lp-bar"><button class="a1lp-btn a1lp-play" type="button">▶ 从头播放</button><div class="a1lp-prog" role="slider" aria-label="播放进度"><i></i></div><span class="a1lp-time">0:00 / 0:00</span><button class="a1lp-btn a1lp-spd" type="button">1×</button></div><div class="a1lp-hint">双击任意一句 → 从这句读 / 循环这句 · 长按可复制原文、查词</div><audio preload="metadata" src="audio/a1-lesen-s32-beim-tuerkischen-friseur-v2.mp3"></audio><script type="application/json" class="a1lp-s">[[0.05,1.412],[1.412,2.95],[2.95,4.875],[4.875,6.275],[6.275,9.375],[9.375,10.687],[10.687,12.312],[12.312,14.762],[14.762,16.9],[16.9,18.625],[18.625,20.637],[20.637,22.387],[22.387,24.937],[24.937,26.512],[26.512,28.237],[28.237,30.6],[30.6,32.275],[32.275,35.375],[35.375,37.812],[37.812,39.475],[39.475,40.962],[40.962,43.85],[43.85,45.525],[45.525,50.062],[50.062,51.837],[51.837,54.025],[54.025,55.975],[55.975,58.012],[58.012,59.7],[59.7,61.1],[61.1,62.837],[62.837,64.837],[64.837,66.662],[66.662,68.6],[68.6,70.65],[70.65,73.3],[73.3,74.9],[74.9,76.3],[76.3,79.175],[79.175,80.512],[80.512,82.45]]</script></div>
+
 
 
     <div style="background:#f5f0ff;border:1px solid #ddd6fe;border-radius:10px;padding:12px 16px;font-size:.85rem;line-height:1.7;margin-top:.5rem">
@@ -14032,6 +14140,10 @@ function brToggleSample4() {
 </div>
 <!-- ===== /Beim türkischen Friseur ===== -->
 
+<nav class="a1dir-foot" aria-label="文章翻页"><button type="button" class="ls-btn">← 上一篇</button><button type="button" class="ls-btn ls-btn-show">目录</button><button type="button" class="ls-btn">下一篇 →</button></nav>
+<div class="a1dir-source">📚 <strong>内容来源：</strong>本栏目多数短文与对话选自《<strong>交际德语教程</strong>》（Studio [21]）第二版及第三版，由教师整理编排，仅供课堂教学使用。
+</div>
+</div>
 <a href="#ls-toc-top" class="ls-backtotoc" title="回到目录">📋</a>
 
 <script>
@@ -14065,6 +14177,62 @@ function brToggleSample4() {
 <script>
 (function(){
   // 确保 34 篇 ls-section 都有 id（ls-s1..ls-s33）；与 applyGuestLocks 注入规则一致，兜底
+  var select=document.getElementById('lesen-article-select');
+  var opener=document.getElementById('a1dir-open'), library=document.getElementById('a1dir-library');
+  var search=library.querySelector('input'), prev=document.getElementById('a1dir-prev'), next=document.getElementById('a1dir-next');
+  var entries=Array.from(select.options).filter(function(o){return o.value});
+  var keywords='自我介绍巴西 自我介绍土耳其 自我介绍中国 日常数字 咖啡馆对话 德国邻国 一天作息 市场购物 我的住房 看医生 德语老师 大学生 住在哪里 我们的公寓 合租 守时 莱比锡 秘书 机电技师 呼叫中心 健身销售 问路 家庭度假 珍妮 救生员 咖喱香肠炸肉排 烤意面 用餐时间 购物 诊所挂号 牛仔裤时尚 诊室 护士护理 土耳其理发店'.split(' ');
+  function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss')}
+  function title(o){return o.textContent.replace(/^\S+\s+/,'')}
+  var groups={1:'认识彼此与日常生活',11:'人物、居住与城市',18:'工作与出行',26:'饮食、购物与健康'};
+  var list;
+  entries.forEach(function(o,i){
+    if(groups[o.value]){
+      var h=document.createElement('h3');h.textContent=groups[o.value];
+      list=document.createElement('div');list.className='a1dir-items';library.append(h,list);
+    }
+    var b=document.createElement('button'),num=document.createElement('small');
+    b.type='button';b.value=o.value;num.textContent=o.value.padStart(2,'0');
+    b.dataset.search=norm(num.textContent+' '+title(o)+' '+(keywords[i]||'')+' '+list.previousElementSibling.textContent);
+    b.append(num,title(o));list.append(b);
+    b.onclick=function(){opener.focus({preventScroll:true});window.showLesenArticle(o.value)};
+  });
+  function filter(){
+    var q=norm(search.value.trim()),count=0;
+    library.querySelectorAll('.a1dir-items').forEach(function(g){
+      Array.from(g.children).forEach(function(b){b.hidden=!b.dataset.search.includes(q);if(!b.hidden)count++});
+      g.hidden=g.previousElementSibling.hidden=!g.querySelector('button:not([hidden])');
+    });
+    library.querySelector('output').textContent=count?'':'没有匹配的文章，请换个关键词。';
+    library.scrollTop=0;
+  }
+  var foot=document.querySelectorAll('.a1dir-foot button');
+  foot[0].onclick=function(){step(-1)};
+  foot[2].onclick=function(){step(1)};
+  foot[1].onclick=function(){directory(true);opener.focus({preventScroll:true});document.getElementById('ls-toc-top').scrollIntoView({block:'start'})};
+  function directory(open){
+    var i=entries.findIndex(function(o){return o.value===select.value});
+    library.hidden=!open;
+    opener.setAttribute('aria-expanded',String(open));
+    opener.firstChild.textContent=(open?'收起目录':'文章目录')+'　'+String(i+1).padStart(2,'0')+' / '+entries.length;
+    opener.lastChild.textContent=i<0?'选择文章':title(entries[i]);
+    foot[0].disabled=prev.disabled=i<=0;foot[2].disabled=next.disabled=i>=entries.length-1;
+    library.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-current',String(b.value===select.value))});
+    if(open){
+      search.value='';filter();
+      var current=library.querySelector('[aria-current=true]');
+      if(current)library.scrollTop=current.getBoundingClientRect().top-library.getBoundingClientRect().top-library.clientHeight/2;
+    }
+  }
+  function step(delta){
+    var i=entries.findIndex(function(o){return o.value===select.value});
+    if(entries[i+delta])window.showLesenArticle(entries[i+delta].value);
+  }
+  prev.onclick=function(){step(-1)};next.onclick=function(){step(1)};
+  search.oninput=filter;
+  opener.onclick=function(){directory(library.hidden)};
+  library.onkeydown=function(e){if(e.key==='Escape'){directory(false);opener.focus()}};
+  select.hidden=true;opener.hidden=false;
   function ensureIds(){
     document.querySelectorAll('#page-lesen .ls-section').forEach(function(s,i){
       if(!s.id) s.id='ls-s'+(i+1);
@@ -14088,7 +14256,8 @@ function brToggleSample4() {
     if(!sec){ return; }
     sec.style.display='';
     if(sel && String(sel.value)!==String(n)) sel.value=String(n);
-    // 滚动到文章顶部（让下拉框和文章都在视野上方）
+    directory(false);
+    select.dispatchEvent(new Event('a1change'));
     var toc=document.getElementById('ls-toc-top');
     var target=toc||sec;
     try{ target.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ target.scrollIntoView(); }
@@ -14102,6 +14271,8 @@ function brToggleSample4() {
     if(first) first.style.display='';
     var sel=document.getElementById('lesen-article-select');
     if(sel) sel.value='1';
+    directory(false);
+    select.dispatchEvent(new Event('a1change'));
   }
   // 首次就绪时初始化
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initLesen);}
@@ -22608,15 +22779,13 @@ window.jumpKulturEp = function(n) {
       pauseOthers(p);
       p.loop = asLoop ? i : -1;
       p.pendingSeek = p.S[i][0] + 0.02;
-      if(p.audio.preload !== 'auto') p.audio.preload = 'auto';
+      if(p.audio.error)p.audio.load();
       // 必须在点击手势内同步 play()，否则 iOS 会拦截
       var pr = p.audio.play();
       if(pr && pr.catch) pr.catch(function(){});
       if(p.audio.readyState >= 1){
         try{ p.audio.currentTime = p.pendingSeek; }catch(e){}
         p.pendingSeek = null;
-      } else {
-        try{ p.audio.load(); }catch(e){}
       }
       mark(p, i);
     }
@@ -22624,21 +22793,22 @@ window.jumpKulturEp = function(n) {
       var sec = closest(root, '.ls-section');
       if(!sec) return;
       var p = { root: root, sec: sec, audio: root.querySelector('audio'), cur: -1, loop: -1,
-                spans: {}, rateI: 0, rates: [1, 0.8], sel: -1 };
+                spans: {}, sel: -1 };
       p.S = JSON.parse(root.querySelector('.a1lp-s').textContent);
       Array.prototype.forEach.call(sec.querySelectorAll('.a1s'), function(sp){
         p.spans[+sp.getAttribute('data-i')] = sp;
       });
       players.push(p);
       var playBtn = root.querySelector('.a1lp-play');
-      var prog = root.querySelector('.a1lp-prog');
-      var fill = prog.querySelector('i');
+      var prog = root.querySelector('.a1lp-range');
       var timeEl = root.querySelector('.a1lp-time');
       var spdBtn = root.querySelector('.a1lp-spd');
 
       playBtn.addEventListener('click', function(){
         if(p.audio.paused){
           pauseOthers(p);
+          if(p.audio.error)p.audio.load();
+          closeSheet();
           if(!isFinite(p.audio.duration) || p.audio.currentTime >= (p.audio.duration||0) - 0.2){
             try{ p.audio.currentTime = 0; }catch(e){}
           }
@@ -22648,25 +22818,34 @@ window.jumpKulturEp = function(n) {
           p.audio.pause();
         }
       });
-      spdBtn.addEventListener('click', function(){
-        p.rateI = (p.rateI + 1) % p.rates.length;
-        p.audio.playbackRate = p.rates[p.rateI];
-        spdBtn.textContent = p.rates[p.rateI] + '×';
-      });
-      prog.addEventListener('click', function(e){
-        if(!isFinite(p.audio.duration) || p.audio.duration <= 0) return;
-        var r = prog.getBoundingClientRect();
-        var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-        try{ p.audio.currentTime = ratio * p.audio.duration; }catch(err){}
-        if(p.audio.paused){ var pr = p.audio.play(); if(pr && pr.catch) pr.catch(function(){}); }
-      });
+      spdBtn.onchange=function(){p.audio.playbackRate=Number(spdBtn.value)};
+      function progress(ratio){
+        prog.value=Math.round(ratio*1000);
+        prog.style.setProperty('--pos',ratio*100+'%');
+        prog.setAttribute('aria-valuetext',timeEl.textContent);
+      }
+      prog.oninput=function(){
+        p.loop=-1;closeSheet();
+        var duration=p.audio.duration||p.S[p.S.length-1][1];
+        var ratio=Number(prog.value)/1000;
+        var target=ratio*duration;
+        if(p.audio.readyState>=1)p.audio.currentTime=target;
+        else {p.pendingSeek=target;p.audio.preload='metadata'}
+        timeEl.textContent=fmt(target)+' / '+fmt(duration);
+        progress(ratio);
+      };
+      p.audio.addEventListener('error',function(){playBtn.textContent='↻ 重试';timeEl.textContent='加载失败'});
+      p.audio.addEventListener('waiting',function(){if(!p.audio.paused)playBtn.textContent='加载中…'});
+      p.audio.addEventListener('playing',function(){playBtn.textContent='⏸ 暂停'});
+      timeEl.textContent='0:00 / '+fmt(p.S[p.S.length-1][1]);
       p.audio.addEventListener('timeupdate', function(){
         var t = p.audio.currentTime || 0, i = -1;
         for(var k=0;k<p.S.length;k++){ if(t >= p.S[k][0] && t < p.S[k][1]){ i = k; break; } }
         if(p.S.length && t >= p.S[p.S.length-1][1]) i = -1;
         mark(p, i);
-        fill.style.width = (p.audio.duration ? Math.min(100, t / p.audio.duration * 100) : 0) + '%';
+
         timeEl.textContent = fmt(t) + ' / ' + fmt(p.audio.duration || 0);
+        progress(p.audio.duration ? Math.min(1,t/p.audio.duration) : 0);
         if(p.loop >= 0 && t >= p.S[p.loop][1] - 0.03){
           try{ p.audio.currentTime = p.S[p.loop][0] + 0.02; }catch(e){}
         }
@@ -22681,6 +22860,7 @@ window.jumpKulturEp = function(n) {
       });
       p.audio.addEventListener('pause', function(){ playBtn.textContent = '▶ 继续'; });
       p.audio.addEventListener('loadedmetadata', function(){
+        p.audio.playbackRate=Number(spdBtn.value);
         timeEl.textContent = '0:00 / ' + fmt(p.audio.duration);
         if(p.pendingSeek != null){
           try{ p.audio.currentTime = p.pendingSeek; }catch(e){}
@@ -22729,10 +22909,15 @@ window.jumpKulturEp = function(n) {
       closeSheet();
     });
     var selEl = document.getElementById('lesen-article-select');
-    if(selEl) selEl.addEventListener('change', function(){
-      players.forEach(function(p){ p.audio.pause(); });
+    function syncArticle(){
+      players.forEach(function(p){
+        if(p.sec.id==='ls-s'+selEl.value){
+          if(p.audio.preload==='none')p.audio.preload='metadata';
+        }else{p.audio.pause();p.loop=-1}
+      });
       closeSheet();
-    });
+    }
+    if(selEl){selEl.addEventListener('a1change',syncArticle);syncArticle()}
     var page = document.getElementById('page-lesen');
     if(page && window.MutationObserver){
       new MutationObserver(function(){
