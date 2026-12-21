@@ -1,13 +1,68 @@
+<style>
+#page-kultur:not(.kst-on-serie){background:#0c1c23!important}
+#kst-pane-kultur :is(.kultur-hero,.kultur-sec-title){display:none}
+#kst-pane-kultur .kultur-sec{max-width:888px;margin:auto;padding:16px clamp(12px,3vw,24px)}
+#page-kultur-reader .kd-wrap{max-width:840px;--card:#162e36;--gold:#ffda95;--text:#e5efed;--dim:#b0c8c8;overflow-wrap:anywhere}
+#page-kultur-reader .kd-mast{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#153f43,#32726a);border-radius:22px;padding:clamp(22px,4vw,36px);color:#ffda95;font:700 12px system-ui;letter-spacing:.16em}
+.kd-mast svg{position:absolute;height:100%;right:0;bottom:0;z-index:-1}
+#page-kultur-reader .kd-mast h1{font-size:clamp(25px,5vw,40px);margin:12px 0;color:#fff8e8;letter-spacing:.02em}
+#page-kultur-reader .kd-mast p{font:15px/1.7 system-ui;color:#def1eb;letter-spacing:0;margin:0}
+.kd-library{margin:12px 0;border:1px solid #315058;border-radius:14px;padding:0 16px;background:#122931}
+.kd-library summary{cursor:pointer;line-height:48px;color:#9be1ce;font-size:15px}
+.kd-library h3{font-size:15px;color:#ffda95;margin:12px 0 8px}
+.kd-library div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:6px;margin-bottom:20px}
+.kd-library button,#page-kultur .kultur-sec #page-kultur-reader .kd-topbar :is(button,select){background:#1b3941;color:#f0f9f5;border:1px solid #36565e;min-height:46px;border-radius:10px;font:500 15px system-ui;cursor:pointer;padding:6px 10px;min-width:0;width:auto;max-width:none;appearance:auto}
+.kd-library button{text-align:left;font-size:14px}
+.kd-library small{color:#95d5c4;margin-right:7px}
+.kd-library button:hover,#page-kultur-reader .kd-nav-btn:hover{background:#285950}
+#page-kultur .kultur-sec #page-kultur-reader .kd-topbar{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;padding:0;margin:0 0 14px;gap:8px}
+#page-kultur-reader .kd-topbar:has(option[value="1"]:checked) button:first-of-type,#page-kultur-reader .kd-topbar:has(option[value="59"]:checked) button:last-of-type{opacity:.4}
+#page-kultur-reader .kd-wrap .kd-episode{padding:0;max-width:none}
+#page-kultur-reader .kd-wrap .cover{margin:0;border-radius:20px;height:auto;min-height:clamp(280px,42vh,410px);padding:clamp(20px,4vw,36px);background:linear-gradient(140deg,#326964,#102f39)}
+#page-kultur-reader .kd-episode .cover-overlay{background:linear-gradient(transparent,#06161bbd 65%,#06161bf5)}
+#page-kultur-reader .kd-episode .cover .sub{color:#e1eeeb;line-height:1.65}
+#page-kultur-reader .kd-wrap .story{margin:22px auto;border:1px solid #27444c;border-radius:20px;padding:clamp(16px,4vw,34px);background:#142b33}
+#page-kultur-reader .kd-episode .story .story-img-wrap{aspect-ratio:16/9;background:#21454a;margin-bottom:22px}
+#page-kultur-reader .kd-episode .story h2{line-height:1.5;color:#fff0cb;font-size:clamp(20px,3vw,25px)}
+#page-kultur-reader .kd-episode .story p{font-size:16px;line-height:1.95;color:#dce8e8;margin-bottom:14px}
+#page-kultur-reader .kd-episode .story :is(.funfact,.german-block){font-size:15px;line-height:1.85;border-radius:4px 12px 12px 4px;padding:14px 16px}
+#page-kultur-reader .kd-episode .story .german-block{background:#193f3e;border-color:#72d7b7;color:#e0faf2}
+#page-kultur-reader .kd-episode .story .german-block .de-label{color:#91e1c9}
+#page-kultur-reader .kd-episode .wort-item,#page-kultur-reader .kd-nav-btn{background:#193940;border:1px solid #36595b;border-radius:12px;color:#ace7d5}
+@media(max-width:720px){
+.kd-mast svg{height:74%;opacity:.28}
+#page-kultur-reader .kd-mast p{max-width:15em}
+.kd-library div{grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-kultur-reader .kd-episode .story .story-img-wrap{aspect-ratio:4/3}
+#page-kultur-reader .kd-nav-btn{padding:10px;font-size:14px}
+}
+</style>
 
   <div class="kd-wrap">
     <div class="kd-header">
       <div class="kd-show">DU WEISST ES NICHT</div>
       <h2>🏰 你不知道的德国</h2>
-      <div class="kd-sub" id="kdSubTitle">49 期第一视角德国真相 · 下拉选择阅读</div>
+      <div class="kd-sub" id="kdSubTitle">59 期第一视角德国真相 · 下拉选择阅读</div>
     </div>
-    <div class="kd-topbar">
+    <header class="kd-mast">
+<svg viewBox="0 0 310 190" aria-hidden="true"><circle cx="192" cy="89" r="68" fill="#ffda95"/>
+<path fill="#32706c" d="M0 190L32 130H68V107L84 91 100 107V133H229V103L251 81 273 103V136H310V190"/>
+<path fill="#12383c" d="M0 190V165H42V146H72L77 62 82 146H95V190M218 190V155H254L261 12 268 155H310V190"/>
+<circle cx="261" cy="83" r="13" fill="#12383c"/>
+<path stroke="#143438" stroke-width="10" d="M108 179v-60m20 60v-60m20 60v-60m20 60v-60m20 60v-60m20 60v-60"/>
+<path fill="#143438" d="M84 190V174H230V190M95 124V114H88L102 105H214L228 114H221V124M144 107V99H154L158 85 162 99H172V107"/>
+</svg>
+<div>DEUTSCHE KULTUR</div><h1>你不知道的德国</h1><p>从超市小票到柏林街头，读懂德国人的日常。</p>
+</header><details class="kd-library"><summary>按主题选读　·　59 期</summary><h3>城市与旅行</h3><div><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(39)"><small>39</small>柏林vs慕尼黑</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(41)"><small>41</small>柏林</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(42)"><small>42</small>法兰克福</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(43)"><small>43</small>慕尼黑</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(44)"><small>44</small>汉堡</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(45)"><small>45</small>科隆</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(46)"><small>46</small>黑森林</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(16)"><small>16</small>度假与休闲</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(5)"><small>05</small>交通与出行</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(27)"><small>27</small>高速不限速</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(52)"><small>52</small>自行车</button></div>
+<h3>居住与日常</h3><div><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(1)"><small>01</small>超市与生活</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(3)"><small>03</small>住与行</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(6)"><small>06</small>落地德国</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(12)"><small>12</small>数字生活</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(19)"><small>19</small>德国空调为什么这么少？</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(20)"><small>20</small>德国租房全攻略</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(23)"><small>23</small>德国供暖与通风</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(29)"><small>29</small>安静时间</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(30)"><small>30</small>现金社会</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(31)"><small>31</small>电视费</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(32)"><small>32</small>超市为什么便宜</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(54)"><small>54</small>租房与买房</button></div>
+<h3>饮食与社交</h3><div><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(7)"><small>07</small>饮食与社交</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(8)"><small>08</small>节日与庆祝</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(18)"><small>18</small>社交密码</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(24)"><small>24</small>德国面包文化</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(25)"><small>25</small>德国足球文化</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(26)"><small>26</small>啤酒纯净法</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(35)"><small>35</small>德式幽默</button></div>
+<h3>学校与语言</h3><div><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(9)"><small>09</small>育儿与教育</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(17)"><small>17</small>高考后留学德国</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(21)"><small>21</small>德国大学体系</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(28)"><small>28</small>冠词性别</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(34)"><small>34</small>双元制</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(36)"><small>36</small>德语长词</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(37)"><small>37</small>10岁分流</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(47)"><small>47</small>成绩单</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(48)"><small>48</small>教育理念</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(59)"><small>59</small>小学课程</button></div>
+<h3>职场与保障</h3><div><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(4)"><small>04</small>工作与职场</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(11)"><small>11</small>医疗与健康</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(14)"><small>14</small>理财与储蓄</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(40)"><small>40</small>德国公务员</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(50)"><small>50</small>工资</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(51)"><small>51</small>养老金</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(53)"><small>53</small>到点下班</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(55)"><small>55</small>35 岁门槛</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(56)"><small>56</small>养老与护理</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(57)"><small>57</small>看病</button></div>
+<h3>社会与环境</h3><div><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(2)"><small>02</small>规则与习惯</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(10)"><small>10</small>环保与能源</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(13)"><small>13</small>历史记忆</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(15)"><small>15</small>宠物与动物</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(22)"><small>22</small>德国垃圾分类</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(33)"><small>33</small>小花园</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(38)"><small>38</small>德国警察</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(49)"><small>49</small>无障碍</button><button type="button" onclick="this.closest('details').open=false;document.getElementById('kdEpSelect').focus({preventScroll:true});showKulturEp(58)"><small>58</small>示威游行</button></div>
+</details><div class="kd-topbar">
       <span class="kd-ep-label" id="kdEpLabel">超市与生活</span>
-      <select class="kd-ep-select" id="kdEpSelect" onchange="showKulturEp(this.value)">
+      <button type="button" aria-label="上一期" onclick="let s=this.nextElementSibling;if(s.selectedIndex>0)showKulturEp(s.options[s.selectedIndex-1].value)">←</button>
+<select aria-label="选择期数" class="kd-ep-select" id="kdEpSelect" onchange="showKulturEp(this.value)">
               <option value="1">第 1 集 · 超市与生活</option>
               <option value="2">第 2 集 · 规则与习惯</option>
               <option value="3">第 3 集 · 住与行</option>
@@ -68,6 +123,7 @@
               <option value="58">第 58 集 · 示威游行</option>
               <option value="59">第 59 集 · 小学课程</option>
       </select>
+<button type="button" aria-label="下一期" onclick="let s=this.previousElementSibling;if(s.selectedIndex+1<s.length)showKulturEp(s.options[s.selectedIndex+1].value)">→</button>
     </div>
           <!-- ══ 第 1 集 · 超市与生活 ══ -->
           <div class="kd-episode" data-ep="1">
@@ -220,7 +276,7 @@
 
           </div>
           <!-- ══ 第 2 集 · 规则与习惯 ══ -->
-          <div class="kd-episode" data-ep="2" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="2">
             <!-- ═══ 封面 ═══ -->
               <div class="cover">
                 <img class="cover-img" src="https://images.pexels.com/photos/31078521/pexels-photo-31078521.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Altbaufassade mit Bogenfenstern in Düsseldorf" loading="eager">
@@ -450,7 +506,7 @@
 
           </div>
           <!-- ══ 第 3 集 · 住与行 ══ -->
-          <div class="kd-episode" data-ep="3" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="3">
             <!-- ═══ 封面 ═══ -->
               <div class="cover">
                 <img class="cover-img" src="https://images.pexels.com/photos/31991339/pexels-photo-31991339.jpeg?auto=compress&cs=tinysrgb&w=800" alt="German old town street Bremen" loading="eager" onerror="this.style.opacity='0'">
@@ -688,7 +744,7 @@
 
           </div>
           <!-- ══ 第 4 集 · 工作与职场 ══ -->
-          <div class="kd-episode" data-ep="4" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="4">
             <!-- ═══ 封面 ═══ -->
               <div class="cover">
                 <img class="cover-img" src="images/b64-c0672260ad887d8787dda11cd97322f9.jpg" alt="Modern glass office building" loading="eager" onerror="this.style.opacity='0'">
@@ -896,7 +952,7 @@
 
           </div>
           <!-- ══ 第 5 集 · 交通与出行 ══ -->
-          <div class="kd-episode" data-ep="5" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="5">
             <!-- ═══ 封面 ═══ -->
               <div class="cover">
                 <img class="cover-img" src="images/b64-8920da2b0f66bc36ae46737f8ee923a3.jpg" alt="Highway road travel Germany" loading="eager" onerror="this.style.opacity='0'" style="background:linear-gradient(160deg,#1e3a5f 0%,#0f1e3a 40%,#152840 100%);">
@@ -1104,7 +1160,7 @@
 
           </div>
           <!-- ══ 第 6 集 · 落地德国 ══ -->
-          <div class="kd-episode" data-ep="6" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="6">
             <!-- ═══ 封面 ═══ -->
               <div class="cover">
                 <img class="cover-img" src="images/b64-314260b9e3e731d6ce4eaf98d7feec73.jpg" alt="Airplane landing Munich airport Germany" loading="eager" onerror="this.style.opacity='0'" style="background:linear-gradient(160deg,#1e3a5f 0%,#0f1e3a 40%,#152840 100%);">
@@ -1310,7 +1366,7 @@
 
           </div>
           <!-- ══ 第 7 集 · 饮食与社交 ══ -->
-          <div class="kd-episode" data-ep="7" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="7">
             <div class="cover">
                 <img class="cover-img" src="images/b64-9ae433a06ad364b1c862fb2846d88de2.jpg" alt="German food dinner table" loading="eager" onerror="this.style.opacity='0'" style="background:linear-gradient(160deg,#1e3a5f 0%,#0f1e3a 40%,#152840 100%);">
                 <div class="cover-overlay"></div>
@@ -1523,7 +1579,7 @@
 
           </div>
           <!-- ══ 第 8 集 · 节日与庆祝 ══ -->
-          <div class="kd-episode" data-ep="8" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="8">
             <div class="cover">
                 <img class="cover-img" src="images/b64-1ca23994b37e29b8de89158aae362523.jpg" alt="German festival celebration" loading="eager" onerror="this.style.opacity='0'" style="background:linear-gradient(160deg,#1e3a5f,#0a1428);">
                 <div class="cover-overlay"></div>
@@ -1736,7 +1792,7 @@
 
           </div>
           <!-- ══ 第 9 集 · 育儿与教育 ══ -->
-          <div class="kd-episode" data-ep="9" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="9">
             <div class="cover">
                 <img class="cover-img" src="images/b64-3cad2dbb173137e7916d48e3094d14e3.jpg" alt="Children school education" loading="eager" onerror="this.style.opacity='0'" style="background:linear-gradient(160deg,#1e3a5f,#0a1428);">
                 <div class="cover-overlay"></div>
@@ -1951,7 +2007,7 @@
 
           </div>
           <!-- ══ 第 10 集 · 环保与能源 ══ -->
-          <div class="kd-episode" data-ep="10" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="10">
             <!-- ═══ 封面 ═══ -->
               <div class="cover">
                 <img class="cover-img" src="images/b64-a2d8b27f6377b87bfe3e07da9e01dc89.jpg" alt="Windmühle in Deutschland" loading="lazy">
@@ -2169,7 +2225,7 @@
 
           </div>
           <!-- ══ 第 11 集 · 医疗与健康 ══ -->
-          <div class="kd-episode" data-ep="11" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="11">
             <div class="cover" style="background:linear-gradient(160deg,#1a3050,#0f1e3a,#0a1428)">
                 <img class="cover-img" src="images/b64-2395206c6c1121370f600ad747ebe394.jpg" alt="医疗与健康" loading="lazy">
                 <div class="cover-overlay"></div>
@@ -2344,7 +2400,7 @@
 
           </div>
           <!-- ══ 第 12 集 · 数字生活 ══ -->
-          <div class="kd-episode" data-ep="12" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="12">
             <div class="cover" style="background:linear-gradient(160deg,#1a3050,#0f1e3a,#0a1428)">
                 <img class="cover-img" src="images/b64-931fe3ad0b51d6992d589f98ddfd31bc.jpg" alt="数字生活" loading="lazy">
                 <div class="cover-overlay"></div>
@@ -2513,7 +2569,7 @@
 
           </div>
           <!-- ══ 第 13 集 · 历史记忆 ══ -->
-          <div class="kd-episode" data-ep="13" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="13">
             <div class="cover" style="background:linear-gradient(160deg,#1a3050,#0f1e3a,#0a1428)">
                 <img class="cover-img" src="images/b64-46d5bc919fcfe59446a116ab61e4ce30.jpg" alt="历史记忆" loading="lazy">
                 <div class="cover-overlay"></div>
@@ -2682,7 +2738,7 @@
 
           </div>
           <!-- ══ 第 14 集 · 理财与储蓄 ══ -->
-          <div class="kd-episode" data-ep="14" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="14">
             <div class="cover" style="background:linear-gradient(160deg,#1a3050,#0f1e3a,#0a1428)">
                 <img class="cover-img" src="images/b64-4cfe01529e976f7df74a59a7ca56eecd.jpg" alt="理财与储蓄" loading="lazy">
                 <div class="cover-overlay"></div>
@@ -2851,7 +2907,7 @@
 
           </div>
           <!-- ══ 第 15 集 · 宠物与动物 ══ -->
-          <div class="kd-episode" data-ep="15" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="15">
             <div class="cover" style="background:linear-gradient(160deg,#1a3050,#0f1e3a,#0a1428)">
                 <img class="cover-img" src="images/b64-5a1fcfe33a0350cf7ecf4df226ebb5b2.jpg" alt="宠物与动物" loading="lazy">
                 <div class="cover-overlay"></div>
@@ -3020,7 +3076,7 @@
 
           </div>
           <!-- ══ 第 16 集 · 度假与休闲 ══ -->
-          <div class="kd-episode" data-ep="16" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="16">
             <div class="cover" style="background:linear-gradient(160deg,#1a3050,#0f1e3a,#0a1428)">
                 <img class="cover-img" src="images/b64-dd80604839d1fa33980f0c252bbe73ef.jpg" alt="度假与休闲" loading="lazy">
                 <div class="cover-overlay"></div>
@@ -3189,7 +3245,7 @@
 
           </div>
           <!-- ══ 第 17 集 · 高考后留学德国 ══ -->
-          <div class="kd-episode" data-ep="17" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="17">
             <div class="story">
               <div class="story-img-wrap">
                 <img class="story-img" src="images/b64-5c23b6e7b92de71efbe14dcc4ec6597a.jpg" alt="德国高考Abitur" loading="lazy">
@@ -3371,7 +3427,7 @@
 
           </div>
           <!-- ══ 第 18 集 · 社交密码 ══ -->
-          <div class="kd-episode" data-ep="18" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="18">
             <!-- ═══ 封面 ═══ -->
               <div class="cover">
                 <img class="cover-img" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80" alt="People socializing" loading="eager" onerror="this.style.opacity='0'">
@@ -3524,7 +3580,7 @@
           </div>
 
           <!-- ═══ Episode 19 · 德国空调为什么这么少 ═══ -->
-          <div class="kd-episode" data-ep="19" class="t-dn">
+          <div class="kd-episode t-dn" data-ep="19">
             <!-- 封面 -->
               <div class="cover">
                 <img class="cover-img" src="https://images.pexels.com/photos/33615152/pexels-photo-33615152.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Heiße Sommerstadtstraße" loading="eager" onerror="this.style.opacity='0'">
@@ -3689,7 +3745,7 @@
           </div>
 
     <!-- ══ 第 20 集 · 德国租房全攻略 ══ -->
-    <div class="kd-episode" data-ep="20" class="t-dn">
+    <div class="kd-episode t-dn" data-ep="20">
       <div class="cover"><img class="cover-img" src="images/kultur/k20_0.jpg" alt="Wohnhäuser in einer deutschen Stadt" loading="eager" onerror="this.style.opacity='0'"><div class="cover-overlay"></div><div class="cover-text"><div class="series">你不知道的德国 · 20</div><h1>🏠 德国租房全攻略</h1><div class="sub">WG合租、Kaltmiete冷租、Kaution押金、Mietvertrag合同——在德国租房你必须知道的6件事</div></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k20_1.jpg" alt="Mitbewohner im Gespräch in einer WG" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">01</div></div><h2>WG合租：德国年轻人的生活方式</h2><p>在德国，WG（Wohngemeinschaft，合租公寓）是大学生和年轻人的主流居住方式。超过40%的德国大学生住在WG里，比住学生宿舍的比例还高。找WG不是"租房"那么简单，而是一场社交面试——WG-Casting。</p><p>WG-Casting通常由现有室友组织，候选人要和所有室友聊天，展示自己的性格和生活方式。你是否整洁？会不会做饭？喜欢安静还是热闹？这些都是决定因素。很多中国人第一次面对这种面试时都感到震惊：我只是想租个房，为什么要被盘问人生？</p><div class="funfact">💡 德国人把"室友"叫Mitbewohner，不是简单地"室友"而已——你们共享厨房、浴室，有时还一起买菜做饭。WG生活本身就是一种文化融入。</div><div class="german-block"><div class="de-label">🇩🇪 Deutsche Originalfassung / 德语原文</div><p>In Deutschland ist die WG (Wohngemeinschaft) eine der beliebtesten Wohnformen für Studierende und junge Berufstätige. Über 40% der Studierenden wohnen in einer WG. Anders als in vielen anderen Ländern ist die Wohnungssuche oft mit einem "WG-Casting" verbunden — einem persönlichen Gespräch mit allen Bewohnern, bei dem es nicht nur um die Miete geht, sondern auch um die Persönlichkeit.</p><p>Typische Fragen beim WG-Casting: "Was machst du beruflich oder studierst du?", "Wie verbringst du deine Freizeit?", "Kochst du gerne?", "Bist du eher ordentlich oder chaotisch?" — Es geht darum, ob die Chemie stimmt.</p></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/b64-0bfee5c13629337ad82b911646b7e0e9.jpg" alt="Unterschrift unter einem Mietvertrag" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">02</div></div><h2>Kaltmiete vs Warmmiete：租金的秘密</h2><p>在德国租房，你首先需要理解两个核心概念：Kaltmiete（冷租）和Warmmiete（暖租）。冷租是纯粹的房租，不包含任何附加费用。暖租则包含了Nebenkosten（附加费用），比如暖气、水费、垃圾费、公共区域清洁等。</p><p>很多初到德国的中国人会被网上的"低价"吸引，结果签完合同才发现：暖租比冷租高出30%-50%！看房时一定要问清楚："Ist das die Kaltmiete oder die Warmmiete?"</p><div class="german-block"><div class="de-label">🇩🇪 Deutsche Originalfassung / 德语原文</div><p>Die Kaltmiete ist die reine Miete für die Wohnung ohne Nebenkosten. Die Warmmiete enthält zusätzlich die Nebenkosten wie Heizung, Wasser, Müllgebühren und Hausreinigung. Der Unterschied zwischen Kalt- und Warmmiete kann 30-50% betragen. Fragen Sie immer: "Ist das die Kaltmiete oder die Warmmiete?"</p></div></div>
@@ -3714,7 +3770,7 @@
     </div>
 
     <!-- ══ 第 21 集 · 德国大学体系 ══ -->
-    <div class="kd-episode" data-ep="21" class="t-dn">
+    <div class="kd-episode t-dn" data-ep="21">
       <div class="cover"><img class="cover-img" src="images/kultur/k21_0.jpg" alt="Dozent in einem Hörsaal" loading="eager" onerror="this.style.opacity='0'"><div class="cover-overlay"></div><div class="cover-text"><div class="series">你不知道的德国 · 21</div><h1>🎓 德国大学体系</h1><div class="sub">Uni vs FH、Semesterticket学期票、BAföG助学金、Mensa食堂——在德国上大学和你想的不一样</div></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k21_1.jpg" alt="Universitätsgebäude auf dem Campus" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">01</div></div><h2>Uni vs FH：两种大学，两种人生</h2><p>德国高等教育体系分为两大类：Universität（综合性大学，简称Uni）和Fachhochschule（应用科学大学，简称FH）。Uni偏重理论研究和学术，可以授予博士学位；FH偏重实践应用，和企业合作紧密，教授通常有丰富的行业经验。</p><p>德国人对Uni和FH没有高低贵贱之分——FH毕业生因为动手能力强，在就业市场上同样受欢迎。很多德国高中毕业生会根据职业规划选择FH而不是Uni。对于中国留学生来说，如果你未来想做研究或读博，选Uni；如果你想尽快进入职场，FH可能更适合。</p><div class="german-block"><div class="de-label">🇩🇪 Deutsche Originalfassung / 德语原文</div><p>Das deutsche Hochschulsystem unterscheidet zwischen Universität (Uni) und Fachhochschule (FH). Die Uni legt den Schwerpunkt auf theoretische Forschung und kann Doktortitel verleihen. Die FH ist praxisorientiert, arbeitet eng mit der Industrie zusammen und die Professoren haben meist langjährige Berufserfahrung außerhalb der Hochschule.</p></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k21_2.jpg" alt="Zug am Bahnhof" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">02</div></div><h2>Semesterticket：一张票坐遍全州</h2><p>德国大学的Semesterticket（学期票）是全世界最划算的学生福利之一。每学期交约200-400欧的"注册费"包含了一张可以在整个联邦州（甚至跨州）乘坐公交、地铁、区域火车（RE/RB）的学期票。你可以在周末坐慢车从慕尼黑到汉堡，不用多花一分钱。</p><p>不过学期票通常不包含ICE（高铁），只适用于Nahverkehr（近程交通）。2024年起，德国还推出了Deutschlandticket（49欧月票），很多大学的学期票也升级成了全国通用的模式。</p><div class="funfact">💡 Semesterticket本质是一种"强制团购"——所有学生必须交钱，换来的是极低的单价。这体现了德国大学自治和学生团结的传统。</div></div>
@@ -3739,7 +3795,7 @@
     </div>
 
     <!-- ══ 第 22 集 · 德国垃圾分类 ══ -->
-    <div class="kd-episode" data-ep="22" class="t-dn">
+    <div class="kd-episode t-dn" data-ep="22">
       <div class="cover"><img class="cover-img" src="images/kultur/k22_0.jpg" alt="Mülltrennung: farbige Sammelbehälter" loading="eager" onerror="this.style.opacity='0'"><div class="cover-overlay"></div><div class="cover-text"><div class="series">你不知道的德国 · 22</div><h1>♻️ 德国垃圾分类</h1><div class="sub">Gelber Sack、Bio-Tonne、Glascontainer、Restmüll——扔错垃圾可能被罚款！6个德国垃圾秘密</div></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k22_1.jpg" alt="Grau-gelber Metallcontainer für Wertstoffe" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">01</div></div><h2>Gelber Sack / Gelbe Tonne：包装垃圾的神奇归宿</h2><p>黄袋（Gelber Sack）或黄桶（Gelbe Tonne）是德国最独特的垃圾类别之一。所有带有"Grüner Punkt"（绿点标志）的包装材料——塑料瓶、酸奶杯、铝罐、牛奶盒——都扔进黄袋。这些包装垃圾会被回收再利用。</p><p>黄袋通常每两周收一次，免费发放。你可以去市政厅或超市领取新的黄袋。但注意：只有带绿点标志的包装才能扔进黄袋——普通塑料袋和塑料玩具不属于这里！</p><div class="german-block"><div class="de-label">🇩🇪 Deutsche Originalfassung / 德语原文</div><p>Der Gelbe Sack (oder die Gelbe Tonne) ist für Verpackungsabfälle mit dem Grünen Punkt bestimmt — Plastikflaschen, Joghurtbecher, Aluminiumdosen und Getränkekartons. Diese Abfälle werden recycelt. Der Gelbe Sack wird alle zwei Wochen abgeholt und kann kostenlos bei der Stadtverwaltung oder im Supermarkt abgeholt werden.</p></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k22_2.jpg" alt="Kompost aus Küchenabfällen" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">02</div></div><h2>Bio-Tonne：生物垃圾变肥料</h2><p>棕色或绿色的Bio-Tonne专门收集有机垃圾：剩菜剩饭、果皮菜叶、咖啡渣和滤纸、蛋壳、花园剪枝等。这些有机垃圾被送到堆肥厂，变成高质量的有机肥料。在德国，Bio-Tonne通常是收费最低的垃圾桶。</p><p>但要注意：熟食和肉类在有些地方不能扔进Bio-Tonne（各地规定不同）。另外，所谓的"可降解塑料袋"也不能放入Bio-Tonne，因为它们降解得太慢，会污染堆肥过程。正确做法是用报纸包裹或直接倒入。</p><div class="funfact">💡 德国人甚至在厨房里放一个小的Bio垃圾桶（Biomülleimer），每天把厨余倒进院子里的Bio-Tonne。这是德国厨房的标准配置之一。</div></div>
@@ -3763,7 +3819,7 @@
     </div>
 
     <!-- ══ 第 23 集 · 德国供暖与通风 ══ -->
-    <div class="kd-episode" data-ep="23" class="t-dn">
+    <div class="kd-episode t-dn" data-ep="23">
       <div class="cover"><img class="cover-img" src="images/kultur/k23_0.jpg" alt="Heizkörper in einem alten Raum" loading="eager" onerror="this.style.opacity='0'"><div class="cover-overlay"></div><div class="cover-text"><div class="series">你不知道的德国 · 23</div><h1>🌡️ 德国供暖与通风</h1><div class="sub">Heizung暖气片、Stoßlüften冲击通风、Schimmel霉菌——德国房子的6个生存秘密</div></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k23_1.jpg" alt="Heizkörperthermostate" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">01</div></div><h2>Heizung：德国暖气怎么开？</h2><p>德国房子的暖气片（Heizkörper）上有一个白色的小圆钮——Thermostat（温控阀），上面标着数字1到5（有的有雪花标志❄️）。这不是温度，而是"档位"：1约12°C，2约16°C，3约20°C，4约24°C，5约28°C。雪花标志是防冻模式（约6°C）。</p><p>新来的中国人常常把温控阀拧到5，觉得这样"暖得更快"——这是完全错误的。Thermostat不是开关，而是恒温器：拧到3就是目标20°C，暖气会自动加热到20°C然后保持。拧到5不会暖得更快，只会让房间最终变成28°C的桑拿房。</p><div class="german-block"><div class="de-label">🇩🇪 Deutsche Originalfassung / 德语原文</div><p>Der Thermostat am Heizkörper regelt die gewünschte Raumtemperatur, nicht die Heizgeschwindigkeit. Stufe 3 entspricht etwa 20°C — die ideale Wohnzimmertemperatur. Auf Stufe 5 zu drehen macht den Raum nicht schneller warm, sondern heizt ihn nur auf 28°C auf. Das Thermostat arbeitet als Temperaturregler, nicht als Ein-Aus-Schalter.</p></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k23_2.jpg" alt="Altbaufassade mit Fenstern" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">02</div></div><h2>Stoßlüften：冲击通风法</h2><p>Stoßlüften（冲击通风）可能是德国人最执着的生活习惯。它指的是：每天多次、每次5-10分钟，把窗户完全打开（不是微开），让室内外空气迅速交换。然后关窗，让暖气重新加热新鲜空气。</p><p>德国人认为"窗户一直微开着"（Dauerkipplüftung）是最愚蠢的通风方式——暖气不断流失，墙壁冷却，但空气交换效率极低。冬天Stoßlüften时建议关掉暖气片的温控阀，开窗5分钟，关窗后再打开。租房合同里通常明文规定租客有Stoßlüften的义务！</p><div class="funfact">💡 Stoßlüften这个词无法简单翻译成"开窗通风"——它特指"猛地打开窗户进行短暂而强烈的空气交换"。在德国，不执行Stoßlüften可能导致你因Schimmel（霉菌）而损失押金。</div></div>
@@ -3787,7 +3843,7 @@
     </div>
 
     <!-- ══ 第 24 集 · 德国面包文化 ══ -->
-    <div class="kd-episode" data-ep="24" class="t-dn">
+    <div class="kd-episode t-dn" data-ep="24">
       <div class="cover"><img class="cover-img" src="images/kultur/k24_0.jpg" alt="Aufgeschnittenes dunkles Brot" loading="eager" onerror="this.style.opacity='0'"><div class="cover-overlay"></div><div class="cover-text"><div class="series">你不知道的德国 · 24</div><h1>🥨 德国面包文化</h1><div class="sub">300+种面包UNESCO世界遗产、Brötchen方言地图、Abendbrot冷晚餐——德国人是面包做的</div></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k24_1.jpg" alt="Brot auf einem Teller" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">01</div></div><h2>300+种面包：UNESCO世界文化遗产</h2><p>德国面包文化在2014年被联合国教科文组织列入人类非物质文化遗产。德国注册在案的面包种类超过300种，从黑麦面包（Roggenbrot）到混合面包（Mischbrot），从葵花籽面包（Sonnenblumenkernbrot）到土豆面包（Kartoffelbrot），每个地区都有自己的特色。</p><p>德国人对面包的严肃态度体现在"Deutsches Brotinstitut"（德国面包研究所）的存在——这个机构专门制定面包质量标准、认证传统面包店、推广面包文化。德国人年均消费面包约85公斤，位居欧洲前列。早餐、Abendbrot、甚至午餐的三明治，面包无处不在。</p><div class="german-block"><div class="de-label">🇩🇪 Deutsche Originalfassung / 德语原文</div><p>Die deutsche Brotkultur wurde 2014 von der UNESCO als immaterielles Kulturerbe anerkannt. Über 300 Brotsorten sind offiziell registriert — vom Roggenbrot bis zum Mischbrot, vom Sonnenblumenkernbrot bis zum Kartoffelbrot. Das Deutsche Brotinstitut setzt Qualitätsstandards und zertifiziert traditionelle Bäckereien. Jeder Deutsche isst im Durchschnitt etwa 85 Kilogramm Brot pro Jahr.</p></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k24_2.jpg" alt="Verkauf in einer Bäckerei" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">02</div></div><h2>Bäckerei：德国面包店的一天</h2><p>德国的传统面包店（Bäckerei）的一天从凌晨3点开始。面包师（Bäcker）凌晨到店，揉面、发酵、烘烤，确保早上6点开门时架子上摆满新鲜面包。周末早上，面包店门口排长队是德国小镇的常见景象——买新鲜Brötchen和Brezel是德国人的周末仪式。</p><p>但传统面包店正在被超市面包柜和连锁面包店挤压。像"Backwerk"、"Kamps"这样的连锁店用中央工厂+门店烘焙模式降低成本。不过德国还有大量Bio-Bäckerei（有机面包店），坚持用有机面粉和传统发酵工艺。</p><div class="funfact">💡 德国有一个职业叫"Bäckermeister"（面包师傅），需要通过严格的Meisterprüfung（师傅考试）。考试内容包括烘焙技术、食品化学、甚至企业管理——通过率只有约60%。</div></div>
@@ -3811,7 +3867,7 @@
     </div>
 
     <!-- ══ 第 25 集 · 德国足球文化 ══ -->
-    <div class="kd-episode" data-ep="25" class="t-dn">
+    <div class="kd-episode t-dn" data-ep="25">
       <div class="cover"><img class="cover-img" src="images/kultur/k25_0.jpg" alt="Fußballstadion mit Zuschauern" loading="eager" onerror="this.style.opacity='0'"><div class="cover-overlay"></div><div class="cover-text"><div class="series">你不知道的德国 · 25</div><h1>⚽ 德国足球文化</h1><div class="sub">50+1规则、Stehplatz站席、Südkurve南看台、Dorfverein乡村俱乐部——足球是德国人的信仰</div></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k25_1.jpg" alt="Kind im Fußballtrikot" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">01</div></div><h2>Vereinsfarben：穿一辈子的颜色</h2><p>德国球迷对俱乐部颜色的忠诚度近乎宗教。出生在哪个城市，就支持哪个俱乐部——这不是选择，是宿命。多特蒙德是黄黑（Schwarz-Gelb）、拜仁是红白（Rot-Weiß）、不来梅是绿白（Grün-Weiß）。每个比赛日，整个城市变成俱乐部的颜色海洋。</p><p>这种"地方俱乐部认同"在德国根深蒂固。即使一个俱乐部降级到乙级甚至丙级联赛，真正的球迷也不会"转会"支持别的队。德国足球文化中有一句话："Man wechselt nicht die Farben."（不换颜色。）这和某些国家"谁强支持谁"的球迷文化截然不同。</p><div class="german-block"><div class="de-label">🇩🇪 Deutsche Originalfassung / 德语原文</div><p>Die Vereinsfarben sind für deutsche Fußballfans fast eine Religion. Man wird in eine Farbe hineingeboren — ob Schwarz-Gelb (Dortmund), Rot-Weiß (Bayern) oder Grün-Weiß (Bremen). Ein echter Fan wechselt niemals die Farben, selbst wenn der Verein absteigt. "Man wechselt nicht die Farben" ist ein Grundsatz der deutschen Fankultur.</p></div></div>
       <div class="story"><div class="story-img-wrap"><img class="story-img" src="images/kultur/k25_2.jpg" alt="Fan hebt ein Trikot in die Höhe" loading="lazy" onerror="this.style.opacity='0'"><div class="story-num">02</div></div><h2>Stehplatz & Südkurve：站票与南看台</h2><p>多特蒙德的Signal Iduna Park有"黄墙"（Gelbe Wand）——欧洲最大的站立看台，可容纳25000名站立的球迷。在德国，站席（Stehplatz）票价可以低至15欧，是英国球场最便宜票价的三分之一。站席文化让足球保持"工人阶级运动"的本色。</p><p>Südkurve（南看台）是每个德国球场的"心脏"——死忠球迷聚集的地方。这里有大鼓、旗帜、持续90分钟的歌声。如果你第一次去德国看球，建议别坐南看台——除非你准备好站全场、唱全场、被啤酒淋到头发。</p><div class="funfact">💡 多特蒙德的"黄墙"不是黄色的墙，而是25000名穿着黄色球衣的球迷形成的视觉奇观。球场的声浪可以达到129分贝——相当于喷气式飞机起飞的噪音水平。</div></div>
@@ -5925,7 +5981,7 @@
     <!-- ═══ 上下集导航 ═══ -->
     <div class="kd-ep-nav">
       <button class="kd-nav-btn" id="kdNavPrev" onclick="navKulturEp(-1)">← 上一集</button>
-      <span class="kd-nav-info" id="kdNavInfo">1 / 46</span>
+      <span class="kd-nav-info" id="kdNavInfo">1 / 59</span>
       <button class="kd-nav-btn" id="kdNavNext" onclick="navKulturEp(1)">下一集 →</button>
     </div>
 
