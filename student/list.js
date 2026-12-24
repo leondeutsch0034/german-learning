@@ -4,8 +4,8 @@ window.STUDENT_LINKS = [
     "slug": "liaoxin",
     "name": "廖同学",
     "level": "A1",
-    "tagline": "第四单元收尾 · 家具与复合词 · WG · 搬家邮件 · 形容词词尾",
-    "updated": "2026-12-18"
+    "tagline": "第五单元 Termine · 可分动词、变音与报时",
+    "updated": "2026-12-24"
   },
   {
     "slug": "yizimeng",
