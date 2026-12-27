@@ -11,8 +11,8 @@ window.STUDENT_LINKS = [
     "slug": "yizimeng",
     "name": "易同学",
     "level": "A1",
-    "tagline": "A1 第 1–7 单元 · Berufe / 职业与租房广告 + 读书百遍",
-    "updated": "2026-12-13"
+    "tagline": "A1 第 1–8 单元 · Berufe / Visitenkarte / Berlin sehen",
+    "updated": "2026-12-27"
   },
   {
     "slug": "lixiangqin",
